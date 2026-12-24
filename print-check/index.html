@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Will this book print twice? | Offline Helpers</title>
+<meta name="description" content="Replay a paid order, missing artwork and a printer timeout using a fictional coloring book order. An offline test for personalized print workflows.">
+<meta property="og:title" content="Will this book print twice?">
+<meta property="og:description" content="Try three failure cases for a personalized book order. No real files, payments or printing.">
+<link rel="canonical" href="https://pankov-d.github.io/print-check/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f36;--sub:#415f66;--rule:#ccdad9;--teal:#086054;--tint:#d9f3e8;--alert:#874114}
+body{background:#fcfdfb;color:var(--ink);font:17px/1.49 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;margin:0 auto;width:min(1100px,91%)}
+a{color:inherit;text-underline-offset:4px}h1,h2,p{margin:0}header,footer,.actions,.tools,.stat,li,.mark{display:flex;align-items:center;gap:12px}
+header,footer,.stat{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.mark{font-size:21px;font-weight:650;letter-spacing:-.04em;text-decoration:none}
+header span,footer{font-size:14px;color:var(--sub)}
+main{padding:44px 0 30px}
+h1{font-size:clamp(38px,5.5vw,71px);letter-spacing:-.058em;line-height:1.04;font-weight:670;text-wrap:balance}
+.intro{margin:15px 0 30px;font-size:clamp(17px,1.8vw,20px);color:var(--sub);max-width:69ch;text-wrap:pretty}
+.work{display:grid;grid-template-columns:32% auto;gap:5%;align-items:start}
+.mock{background:#fce5b2;border-radius:20px;position:relative;overflow:hidden}
+svg{display:block;max-width:100%}.mock svg{width:100%;height:auto}.job{padding:17px 18px;font-size:15px;background:#193b43;color:white;line-height:1.4}
+.job strong{font-size:17px;display:block}.job span{color:#d6ecea}
+h2{line-height:1.15;letter-spacing:-.035em;font-weight:650;font-size:24px}
+.tabs{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:0 0 21px}
+button{font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:white;border:0;border-radius:12px;padding:12px 18px;line-height:1.3}
+button:hover{background:var(--teal)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2c70a9;outline-offset:3px}
+.tabs button{background:none;color:var(--sub);font-size:16px;padding:7px 0 12px;border-radius:0;border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:var(--teal);border-color:var(--teal)}.tabs button:hover{color:var(--teal)}
+.stat{background:var(--tint);color:#144c44;padding:18px 23px;border-radius:14px;align-items:center}
+.stat.hold{background:#ffefd6;color:#783908}
+.stat span{font-size:15px;display:block;max-width:39ch}
+.figure{flex:0 0 auto;min-width:110px;text-align:right}
+.figure b{display:block;font-size:39px;font-weight:640;line-height:1}
+.stat strong{font-size:20px;display:block;line-height:1.25;margin-bottom:4px}
+.actions{margin:18px 0;flex-wrap:wrap}
+.plain{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding-inline:8px;font-size:15px}
+.plain:hover{color:var(--teal);background:transparent}
+li{align-items:baseline;gap:12px;padding:11px 0;font-size:15px;border-bottom:1px solid var(--rule)}
+li b{flex:0 0 102px;font-size:14px;color:var(--teal)}li b.pause{color:var(--alert)}
+ol{padding:0;margin:6px 0 0;list-style:none}
+.tools{margin-top:24px;justify-content:space-between;flex-wrap:wrap}
+.info{margin-top:36px;border-block:1px solid var(--rule);padding:20px 0}
+summary{font-size:18px;font-weight:610;cursor:pointer}
+.info p{max-width:80ch;font-size:16px;color:var(--sub);margin-top:12px}
+footer{flex-wrap:wrap;padding:0 0 30px}footer p{max-width:78ch}
+@media(max-width:850px){.work{grid-template-columns:29% auto;gap:3%}.tabs{gap:12px}.tabs button{font-size:14px}.stat{padding:16px}.stat strong{font-size:18px}.figure{min-width:88px}.figure span{font-size:13px}}
+@media(max-width:720px){body{max-width:550px}header{padding:15px 0}.mark{font-size:18px;gap:7px}header span{font-size:13px}main{padding:26px 0}.work{display:block}.mock{display:flex;align-items:stretch;margin-bottom:18px;border-radius:12px}.mock svg{width:102px;height:100px;align-self:center}.job{flex:1;display:grid;align-content:center;padding:11px 13px}.intro{margin-bottom:20px}.figure b{font-size:32px}.stat span,li{font-size:14px}li{gap:8px}li b{flex-basis:87px}.actions{gap:8px}.actions button{font-size:15px}.tools{margin-top:18px;gap:4px}.tools h2{font-size:22px}.info{margin-top:26px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button{padding-bottom:8px}.stat{gap:6px}}
+@media(max-width:390px){.mark{font-size:16px}.mark svg{width:30px}.stat{padding:12px}.figure{min-width:69px}.figure span{font-size:12px}.job strong{font-size:15px}.job{font-size:13px}.tabs button{font-size:13px}.tools .plain{padding-left:0}}
+</style></head>
+<body>
+<header><a class="mark" href="../"><svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#152f38" rx="11"/><rect width="15" height="21" x="9" y="12" rx="2" fill="#ffc776" transform="rotate(-16 16 22)"/><rect width="16" height="22" x="18" y="9" rx="2" fill="#a4e7d0" transform="rotate(12 25 20)"/></svg>Offline Helpers</a><span>Offline simulation</span></header>
+<main>
+<h1>Will this book print twice?</h1>
+<p class="intro">A customer paid for one coloring book. Replay a payment notice, delay the artwork or lose the printer’s reply. See when the order should pause.</p>
+<div class="work">
+<div class="mock">
+<svg viewBox="0 0 360 360" role="img" aria-label="Sample cover of a fictional space coloring book, Moon Mail">
+<path d="M22 76l16-9m261 234 28-14M42 283l-13 9m261-246 29-19" stroke="#dc985a" stroke-width="3" stroke-linecap="round"/>
+<g transform="rotate(-8 180 180)">
+<rect x="82" y="46" width="216" height="286" rx="8" fill="#deb375"/>
+<rect x="74" y="37" width="216" height="286" rx="7" fill="#314e53"/>
+<rect x="69" y="32" width="216" height="286" rx="6" fill="#fffdf7" stroke="#193b43" stroke-width="3"/>
+<path d="M75 33h12v284H75q-6 0-6-6V39q0-6 6-6" fill="#108776"/>
+<g fill="#18383e" text-anchor="middle" font-family="Georgia,serif"><text x="185" y="84" font-size="32" font-weight="bold" letter-spacing="-1.7">Moon Mail</text><text x="185" y="105" font-size="14">A coloring adventure</text></g>
+<g fill="#fffdf7" stroke="#18383e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<path d="M94 278Q174 222 280 271M102 302Q143 262 205 283T280 287"/>
+<ellipse cx="149" cy="266" rx="16" ry="5" transform="rotate(-9 149 266)"/>
+<g transform="rotate(29 182 194)"><path d="M160 184q-27 21-15 58l18-16m40-42q27 21 15 58l-18-16"/><path d="M181 126q-32 31-20 99h40q12-68-20-99Z"/><path d="M168 151h26M161 211h41M168 226q0 18 13 29 13-11 13-29" fill="#ffd276"/><circle cx="181" cy="179" r="13" fill="#bce9df"/></g>
+<path d="M116 132l3 11 11 4-11 3-3 12-4-12-10-3 10-4Z M244 200l3 11 11 3-11 4-3 11-3-11-11-4 11-3Z" fill="#ffd276"/>
+<circle cx="248" cy="134" r="13" fill="#fffdf7"/><path d="M229 147q49-16 34-21m-32 21q-9-1 5-10"/>
+<path d="M112 200h14m-7-7v14m119-43h10m-5-5v10" stroke-width="2"/>
+</g></g></svg>
+<div class="job"><strong>Moon Mail · 1 copy</strong><span>Sample order #1042 · Item 01</span></div>
+</div>
+<section aria-label="Order simulator">
+<div role="group" aria-label="Choose a test" class="tabs">
+<button type="button" data-test="repeat" aria-pressed="true">Repeat payment</button>
+<button type="button" data-test="art" aria-pressed="false">Missing PDF</button>
+<button type="button" data-test="timeout" aria-pressed="false">Printer timeout</button>
+</div>
+<div class="stat" role="status" aria-live="polite">
+<div><strong id="status"></strong><span id="reason"></span></div>
+<div class="figure"><b id="count"></b><span>Print requests</span></div>
+</div>
+<div class="actions"><button type="button" id="step"></button><button type="button" class="plain" id="reset">Reset test</button></div>
+<div class="tools"><h2>Order history</h2><button class="plain" id="download" type="button">Save test log</button></div>
+<ol id="history"></ol>
+</section>
+</div>
+<details class="info"><summary>What would a live store need?</summary>
+<p>Verify the store’s payment notification, then keep a persistent record of the shop, order and item. Store the intended quantity and artwork version. Before placing a print request, validate both PDFs against the selected book’s specifications and claim the item in a single database transaction.</p>
+<p>If the printer’s response disappears, check the provider’s job history against the original reference. When you cannot confirm the result, ask an operator to investigate before sending anything again. Route later edits, cancellations and intentional reprints to their own review process.</p>
+<p>This demo uses a single fictional item and simulated responses in browser memory. Refreshing starts over. It does not validate PDFs, send orders, connect to Shopify or Lulu, or provide production safeguards. A live integration needs tested storage, access controls, alerts and a supplier sandbox run.</p>
+</details>
+</main>
+<footer><p>No customer files, payments or print jobs. This sample runs entirely in your tab.</p><a href="../handoff-sheet/sample-guide.html">Sample handoff checklist</a></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+let test,state;
+function note(label,detail,pause=false){state.log.push({label,detail,pause});}
+function submit(){
+ if(state.job!=='ready'){note('Duplicate','Order #1042 already has a print request. No second request sent.');return}
+ if(!state.interior){note('On hold','Cover received. Waiting for the interior PDF.',true);return}
+ state.job='pending';state.requests++;
+ note('Sent','One request for order #1042, item 01, quantity 1.');
+ if(test==='timeout'){
+  state.job='unknown';note('Check needed','The printer did not reply. The order may already exist.',true);
+ }else{
+  state.job='confirmed';note('Accepted','The simulated printer returned job P-731.');
+ }
+}
+function start(mode){
+ test=mode;state={job:'ready',requests:0,interior:mode!=='art',log:[]};
+ note('Paid','Payment confirmed for one book.');submit();render();
+}
+function advance(){
+ if(!state.interior){state.interior=true;note('Files ready','Both simulated PDF checks passed.');submit();}
+ else if(state.job==='unknown'){state.job='review';note('Retry blocked','A repeat payment notice arrived. Check the original request first.',true);}
+ else if(state.job==='review'){state.job='confirmed';note('Reconciled','The simulated printer already has job P-731 for this item. Kept the original.');}
+ else{note('Replay','The same paid item arrived again.');submit()}
+ render();
+}
+function render(){
+ const copy={
+  ready:['Waiting for artwork','The interior PDF is missing. Hold the book until both files pass.','Supply missing PDF'],
+  unknown:['Reply lost','A timeout leaves the result unknown. Try another payment notice.','Replay paid notice'],
+  review:['Check the original','The retry is blocked. Look up this item at the printer.','Check printer records'],
+  confirmed:[state.log.at(-1).label==='Duplicate'?'Duplicate blocked':'One print job confirmed','The item is linked to job P-731. Replaying a paid notice should leave the count at one.','Replay paid notice']
+ }[state.job];
+ document.querySelectorAll('[data-test]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.test===test)));
+ document.querySelector('.stat').classList.toggle('hold',state.job!=='confirmed');
+ by('status').textContent=copy[0];by('reason').textContent=copy[1];by('step').textContent=copy[2];by('count').textContent=state.requests;
+ const history=by('history');history.replaceChildren();
+ for(const row of state.log.slice(-6).reverse()){
+  const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');
+  b.textContent=row.label;if(row.pause)b.className='pause';s.textContent=row.detail;li.append(b,s);history.append(li);
+ }
+}
+for(const b of document.querySelectorAll('[data-test]'))b.onclick=()=>start(b.dataset.test);
+by('step').onclick=advance;by('reset').onclick=()=>start(test);
+by('download').onclick=()=>{
+ const a=document.createElement('a');let url=URL.createObjectURL(new Blob([JSON.stringify({simulation:true,scenario:test,order:1042,item:'01',...state},null,2)],{type:'application/json'}));
+ a.href=url;a.download='print-test-'+test+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+start('repeat');
+</script>
+</body></html>
