@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Which calls turned into jobs? | Offline Helpers</title>
+<meta name="description" content="Try a weekly call review for a fictional home services team. Count actual opportunities, spot missed jobs and avoid counting repeat notifications.">
+<link rel="canonical" href="https://pankov-d.github.io/call-review/">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f38;--mid:#425f64;--sea:#126156;--hair:#d3dedd;--paper:#fcfdfb}
+body{background:var(--paper);color:var(--ink);font:17px/1.44 'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif;width:min(92%,1150px);margin:auto}
+a{color:inherit;text-underline-offset:4px}header,.logo,.buttons,.item,.labels,.row,footer{display:flex;align-items:center;gap:12px}
+header,footer,.labels,.item{justify-content:space-between}
+header{border-bottom:1px solid var(--hair);padding:17px 0}
+.logo{font-size:21px;letter-spacing:-.04em;font-weight:650;text-decoration:none}
+header span,footer{font-size:15px;color:var(--mid)}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4.35vw,58px);letter-spacing:-.055em;font-weight:670;line-height:1.04}
+h2{font-size:23px;letter-spacing:-.03em;line-height:1.15;font-weight:620}
+main{padding-top:32px}.intro{margin:12px 0 25px;color:var(--mid);max-width:76ch}
+.workspace{display:grid;grid-template-columns:1.44fr 1fr;gap:4%;align-items:start}
+.labels{margin:13px 0 14px;flex-wrap:wrap}
+.labels span{color:var(--mid);font-size:15px}
+.row{justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--hair)}
+.desc{min-width:0}.desc b{font-size:17px;font-weight:620;letter-spacing:-.01em}
+.desc span{font-size:15px;color:var(--mid);display:block}
+.type{font-size:14px;color:#425a5e;white-space:nowrap;line-height:1.2;font-weight:560}
+.type.booked{color:#006957}.type.missed{color:#924e15}.type.unknown{color:#674796}
+.buttons{margin:15px 0;flex-wrap:wrap;gap:10px}
+button,.watch{cursor:pointer;line-height:1.2;border:none;color:white;background:var(--ink);padding:13px 17px;font:inherit;font-weight:600;font-size:15px;border-radius:12px;min-height:44px}
+button:hover,.watch:hover{background:#086157;color:white}button:disabled{opacity:.5;cursor:default}
+.watch{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding-inline:10px}
+.ghost{color:var(--ink);background:#e5efeb}
+button:focus-visible,a:focus-visible{outline:3px solid #2967ad;outline-offset:3px}
+.report{padding:25px 27px;background:#e6f3ee;border-radius:18px}
+.report .labels{margin:0 0 15px}
+.stat{font-size:49px;line-height:1;font-weight:670;letter-spacing:-.055em}
+.sub{color:#284f50;font-size:16px;margin:6px 0 14px}
+.meter{background:#fff;display:flex;border-radius:6px;overflow:hidden;height:14px;margin-bottom:16px}
+.meter div:first-child{background:#16826e}.meter div:last-child{background:#f2b165}
+.item{font-size:15px;border-bottom:1px solid #c6dbd5;padding:7px 0}.item b{font-size:17px}
+.reason{font-size:16px;margin-top:16px;min-height:48px}
+#notice{display:block;color:#154f45;font-size:16px;font-weight:600;min-height:46px}
+footer{padding:18px 0 26px;margin-top:20px;align-items:start;border-top:1px solid var(--hair);flex-wrap:wrap}footer p{max-width:80ch}
+dialog{width:min(97%,1140px);border:none;border-radius:16px;padding:14px;background:white;color:var(--ink)}
+dialog::backdrop{background:#0b2538be}video{display:block;width:100%;max-height:73vh}
+dialog .labels{margin:0 0 8px;padding:0 6px}
+@media(max-width:850px){.workspace{display:block}.report{padding:22px}#notice{min-height:0;margin-bottom:18px}.intro{font-size:16px}.logo{font-size:18px;gap:8px}header span{display:none}header{padding:10px 0}main{padding-top:22px}.desc b{font-size:16px}.desc span{font-size:14px}.type{font-size:13px}.buttons button,.watch{font-size:14px;padding:10px 12px}.logo svg{width:32px}.stat{font-size:44px}h2{font-size:21px}}
+@media(max-width:380px){.logo{font-size:16px}.watch{padding:8px 4px}.type{white-space:normal;max-width:77px;text-align:right}.report{padding:17px}}
+</style></head>
+<body>
+<header>
+<a href="../" class="logo"><svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#152f38" rx="11"/><rect width="15" height="21" x="9" y="12" rx="2" fill="#ffc776" transform="rotate(-16 16 22)"/><rect width="16" height="22" x="18" y="9" rx="2" fill="#a4e7d0" transform="rotate(12 25 20)"/></svg>Offline Helpers</a>
+<span>Fictional data · Local demo</span><button class="watch" id="watch">Watch demo</button></header>
+<main>
+<h1>Which calls turned into jobs?</h1>
+<p class="intro">Run six sample call summaries through a weekly review. Then replay a duplicate and add a booking that came in after the call.</p>
+<div class="workspace"><section>
+<div class="labels"><h2>Repair desk</h2><span id="events">6 sample calls</span></div>
+<div id="rows"></div>
+<div class="buttons"><button id="run">Review 6 calls</button><button id="duplicate" disabled>Replay a duplicate</button><button id="update" disabled>Add late booking</button></div>
+<output id="notice">Start with the call summaries on the left.</output></section>
+<section class="report"><div class="labels"><h2>Owner’s report</h2><span>Dec 14–20</span></div>
+<div class="stat" id="rate">—</div><p class="sub" id="summary">Waiting for the review</p>
+<div class="meter" aria-hidden="true"><div id="won"></div><div id="lost"></div></div>
+<div class="item"><span>Booked</span><b id="booked">—</b></div>
+<div class="item"><span>Unbooked opportunities</span><b id="missed">—</b></div>
+<div class="item"><span>Other calls</span><b id="other">—</b></div>
+<div class="item"><span>Needs review</span><b id="unknown">—</b></div>
+<p id="reasons" class="reason">The booking rate counts confirmed job requests only.</p>
+<div class="buttons"><button id="save" disabled>Save report</button><button id="reset" class="ghost">Reset</button></div>
+</section></div></main>
+<footer><p>Local example using fictional structured events. Each call ID counts once. Unknown intent stays out of the booking rate. No live phone, AI scoring service or CRM is connected.</p><a href="../handoff-sheet/sample-guide.html">Sample handoff</a></footer>
+<dialog id="player"><div class="labels"><strong>Weekly call review</strong><button class="ghost" id="close">Close</button></div>
+<video id="film" controls muted playsinline preload="none" aria-label="Silent recording of this local demo"></video>
+<p>Six calls produce four job requests. Replaying a duplicate leaves the count unchanged. A late booking raises the booking rate from 50% to 75%.</p></dialog>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const samples=[
+ {id:'C01',revision:1,subject:'Kitchen faucet repair',detail:'Tuesday visit confirmed',job:true,booked:true},
+ {id:'C02',revision:1,subject:'Water heater replacement',detail:'Customer wants a written quote',job:true,booked:false,reason:'Quote requested'},
+ {id:'C03',revision:1,subject:'Supplier enquiry',detail:'Parts vendor introducing a product',job:false},
+ {id:'C04',revision:1,subject:'Drain service',detail:'Friday visit confirmed',job:true,booked:true},
+ {id:'C05',revision:1,subject:'Bathroom leak inspection',detail:'No open slot on the requested date',job:true,booked:false,reason:'No availability'},
+ {id:'C06',revision:1,subject:'Incomplete call',detail:'Caller disconnected before giving a reason',job:null}
+];
+let calls=new Map(),events=0;
+const labels={booked:'Booked',missed:'Unbooked',unknown:'Review',other:'Other'};
+function classify(c){
+ if(c.job===false)return 'other';
+ if(c.job!==true||typeof c.booked!=='boolean')return 'unknown';
+ return c.booked?'booked':'missed';
+}
+function ingest(c){
+ const prev=calls.get(c.id);events++;
+ if(prev&&prev.revision>=c.revision)return false;
+ calls.set(c.id,c);return true;
+}
+function report(){
+ const totals={booked:0,missed:0,other:0,unknown:0},reasons=new Map();
+ for(const c of calls.values()){
+   const k=classify(c);totals[k]++;
+   if(k==='missed'){const why=c.reason||'Unspecified';reasons.set(why,(reasons.get(why)||0)+1)}
+ }
+ const jobs=totals.booked+totals.missed,rate=jobs?Math.round(totals.booked*100/jobs):null;
+ return {totals,jobs,rate,reasons:[...reasons].map(([name,n])=>name+' ('+n+')').join(' · ')};
+}
+function render(message){
+ const done=calls.size>0, stats=report();
+ by('events').textContent=done?events+' events · '+calls.size+' unique calls':'6 sample calls';
+ by('rows').replaceChildren();
+ for(const c of done?calls.values():samples){
+  const row=document.createElement('div'),desc=document.createElement('div'),title=document.createElement('b'),sub=document.createElement('span'),tag=document.createElement('div');
+  row.className='row';desc.className='desc';title.textContent=c.subject;sub.textContent=c.detail;desc.append(title,sub);
+  tag.className='type '+(done?classify(c):'');tag.textContent=done?labels[classify(c)]:c.id;row.append(desc,tag);by('rows').append(row);
+ }
+ by('rate').textContent=stats.rate===null?'—':stats.rate+'%';
+ by('summary').textContent=done?stats.totals.booked+' of '+stats.jobs+' job requests booked':'Waiting for the review';
+ by('won').style.width=(stats.rate||0)+'%';by('lost').style.width=(stats.rate===null?0:100-stats.rate)+'%';
+ for(const [k,n] of Object.entries(stats.totals))by(k).textContent=done?n:'—';
+ by('reasons').textContent=done?(stats.reasons?'Why jobs were missed · '+stats.reasons:'No missed jobs'):'The booking rate counts confirmed job requests only.';
+ by('notice').textContent=message;
+ by('run').disabled=done;by('duplicate').disabled=by('save').disabled=!done;
+ by('update').disabled=!done||calls.get('C02').revision>1;
+}
+by('run').onclick=()=>{samples.forEach(ingest);render('Two bookings from four opportunities. One supplier call and one incomplete call are excluded.')};
+by('duplicate').onclick=()=>{ingest(samples[1]);render('Duplicate ignored. The same call ID and an older or equal revision leave the report unchanged.')};
+by('update').onclick=()=>{ingest({...samples[1],revision:2,booked:true,detail:'Quote accepted. Installation booked.',reason:null});render('Booking updated. The quote converted, leaving one missed job due to availability.')};
+function reset(){calls.clear();events=0;render('Review the sample calls to see the booking rate and lost opportunities.')}
+by('reset').onclick=reset;
+by('save').onclick=()=>{
+ const {totals,jobs,rate,reasons}=report();
+ const body=['Repair desk | Weekly review | Fictional sample','Dec 14–20, 2026',calls.size+' unique calls from '+events+' events',totals.booked+' booked from '+jobs+' job requests ('+(rate===null?'n/a':rate+'%')+')',totals.other+' other calls, '+totals.unknown+' for review',reasons,'',...[...calls.values()].map(c=>c.id+' | '+labels[classify(c)]+' | '+c.subject+' | '+c.detail)].join('\n');
+ const a=document.createElement('a');let url=URL.createObjectURL(new Blob([body],{type:'text/plain'}));a.href=url;a.download='weekly-review.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+by('watch').onclick=()=>{by('player').showModal();by('film').src='./review.mp4';by('film').play().catch(()=>{})};
+by('close').onclick=()=>by('player').close();by('player').onclose=()=>by('film').pause();
+reset();
+</script></body></html>
