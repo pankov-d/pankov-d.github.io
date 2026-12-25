@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-abzVzYUfQ4Wja9xxFHSNRsY8VqXNfbThv7/Kw3hQPKM='; style-src 'sha256-Blc8rfNC1RAthH4fY8wn31wVM/AycHuYTS/FKCIyYQs='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D9QYG9vvAGWPVTMfx5hsYpYtAES+7w/+hykNsr6/4mo='; style-src 'sha256-Blc8rfNC1RAthH4fY8wn31wVM/AycHuYTS/FKCIyYQs='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Attendance Percentage &amp; Engagement Calculator for Excel | Lesson Tally</title>
 <meta name="description" content="Paste lesson records from Excel or choose a CSV. Calculate attendance and average engagement by student, then download an Excel summary. Free, no upload.">
 <link rel="canonical" href="https://pankov-d.github.io/attendance/">
@@ -166,7 +166,7 @@ th:first-child{max-width:42mm}td:before,meter{display:none}.metrics span{min-hei
 <aside><div><h2>Tracking course payments too?</h2><p>ClassRelay is a separate register for installment balances and manual reminders. Try one class free. Pro covers up to 24 classes.</p></div>
 <div class="actions"><a href="https://pankov-d.github.io/offline-helpers/classes/" rel="noopener noreferrer" target="_blank">Try ClassRelay ↗</a><a href="https://infantskull.gumroad.com/l/classrelay-enrollment-tracker?utm_campaign=lesson-tally&amp;utm_medium=referral&amp;utm_source=offline-helpers" rel="noopener noreferrer" target="_blank">View Pro · $24 ↗</a></div></aside>
 </main>
-<footer class="frame bar"><span>Lesson Tally · Your records stay in this tab.</span><a href="https://pankov-d.github.io/attendance/index.html" download="Lesson-Tally.html">Save app for offline use ↓</a></footer>
+<footer class="frame bar"><span>Lesson Tally · Your records stay in this tab.</span><a href="./index.html" download="Lesson-Tally.html">Save app for offline use ↓</a></footer>
 <script>(() => {
   'use strict';
 
@@ -522,6 +522,7 @@ th:first-child{max-width:42mm}td:before,meter{display:none}.metrics span{min-hei
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  if (location.protocol === 'file:') document.querySelector('footer a[download]')?.remove();
   const fields = ['student','present','absent','excused','attendance','engagement'];
   const labels = ['Student','Present','Absent','Excused','Attendance','Engagement'];
   const template = 'Student,Lesson,Attendance,Engagement';

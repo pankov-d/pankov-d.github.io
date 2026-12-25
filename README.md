@@ -2,6 +2,14 @@
 
 Check a spreadsheet before importing a product catalog or sharing a class report. The three examples below open with fictional data. You can try the examples, download a report and save a standalone HTML copy for offline use. They run in your browser without an account or a file upload.
 
+**For offline use**, open [Releases](https://github.com/pankov-d/pankov-d.github.io/releases) and choose an HTML file under Assets. Open it in your desktop browser. Save your output before closing the tab.
+
+| What you need to do | File |
+| --- | --- |
+| Check product codes against image filenames | `SKU-Photo-Check.html` |
+| Calculate attendance and export a class report | `Lesson-Tally.html` |
+| Remove repeated or excluded numeric IDs and split a CSV | `ID-Sieve.html` |
+
 ## Find swapped product images by SKU
 
 Two images can be in the right folder and still be assigned to the wrong products. Open [SKU Photo Check](https://pankov-d.github.io/sku-check/) and choose **Check row by row**. The first two rows in the example show the swap.
