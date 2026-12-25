@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PvY3uBeX//vpb2PKJbmPYdae5nelZIB/9+RnZGMA1is='; style-src 'sha256-MDjFvfVo9HBerQ8jH4K5HSXk8s+5CbrX5nvgt+EeSpg='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Match Product Photos to SKUs and Find Missing Images | SKU Photo Check</title>
+<meta name="description" content="Compare a list of SKUs to product photo filenames. Spot missing images, conflicting names and unused photos. Export an Excel report without uploading files.">
+<link rel="canonical" href="https://pankov-d.github.io/sku-check/">
+<meta property="og:url" content="https://pankov-d.github.io/sku-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SKU Photo Check · Find missing product photos">
+<meta property="og:description" content="Compare product codes and image filenames in your browser. Download the results as an Excel workbook.">
+<meta property="og:image" content="https://pankov-d.github.io/sku-check/preview.png">
+<meta property="og:image:alt" content="Photo check of a sample catalog, showing matched and missing photos">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}
+:root{--ink:#221f35;--soft:#565569;--line:#dcdce7;--plum:#49369e;--paper:#f6f6fa}
+body{margin:auto;width:min(92%,1170px);background:var(--paper);color:var(--ink);font:16px/1.48 'Avenir Next','Segoe UI',Arial,sans-serif}
+header,.brand,.intro,.actions,.line,aside,.opt,#run{display:flex;align-items:center;gap:12px}
+header,.intro,.line,aside,#run{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:720;gap:10px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,3.8vw,48px);line-height:1.07;letter-spacing:-.052em}
+h2{font-size:22px;letter-spacing:-.65px;line-height:1.2}
+p,small{color:var(--soft)}
+p{margin-top:9px}
+small{font-size:13px}
+.intro{margin:29px 0 23px;align-items:end}
+.intro p{max-width:70ch}
+a,button,select{color:var(--plum)}
+a{font-weight:620;text-underline-offset:4px}
+button,select{font:600 14px/1.3 system-ui;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:white;padding:10px 14px;min-height:40px}
+button:hover:enabled,select:hover{border-color:var(--plum);background:#f0ecff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #6b55d9;outline-offset:3px}
+.actions{flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:minmax(320px, .84fr) minmax(0,1.45fr);gap:20px;align-items:start}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.line{font-weight:650;margin-bottom:10px}
+.line small{font-weight:500}
+textarea{display:block;width:100%;margin-bottom:14px;border:1px solid #c8c8d8;border-radius:8px;resize:vertical;min-height:88px;padding:10px 13px;background:#fbfbfe;color:var(--ink);font:14px/1.44 'SFMono-Regular',Consolas,monospace}
+.opt{cursor:pointer;gap:8px;font-size:14px;margin:9px 0}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--plum);margin:0;flex-shrink:0}
+#run{width:100%;min-height:47px;font-size:16px;color:white;background:var(--plum);margin-top:17px;border:none;padding:10px 17px}
+#run:hover{background:#372684}
+#run span{font-size:22px;color:#e1ff80}
+#summary{font-size:15px;margin-top:0}
+#summary.error{color:#982f30}
+#totals{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;border-radius:10px;background:#f1eefc;padding:14px 0}
+#totals div{display:grid;justify-items:center;gap:2px;color:var(--soft);font-size:13px}
+#totals div+div{border-left:1px solid #d6cee9}
+#totals b{font-size:27px;color:var(--ink);line-height:1.1}
+#report{scroll-margin-top:24px}
+#offline{display:inline-block;font-size:15px;margin-top:18px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{padding-top:2px;font-size:13px;color:var(--soft);font-weight:600}
+th:first-child{width:24%}
+th:last-child{width:96px}
+td:first-child{font-weight:650}
+td small{display:block}
+td span{display:inline-block;font-size:13px;font-weight:630;line-height:1.5;padding:3px 9px;border-radius:6px}
+.Matched{background:#dff5e7;color:#195737}.Missing{background:#ffe5df;color:#8f2f24}.Review{background:#fff0c8;color:#714706}.Unused{background:#eaeaf0;color:#46435a}
+#nav{margin:14px 0 9px;flex-wrap:wrap}
+details,aside{margin:20px 0;color:var(--ink)}
+summary{cursor:pointer;font-weight:620;color:var(--plum)}
+details p{max-width:85ch;font-size:15px}
+aside{border-top:1px solid var(--line);padding:24px 0;flex-wrap:wrap}
+aside h2{font-size:19px}
+aside p{font-size:15px;margin-top:4px}
+aside .actions{gap:20px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:900px){.intro{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.inputs .line:nth-child(3){grid-column:2;grid-row:1}.inputs textarea{height:144px}.opt,#run{grid-column:1/-1;margin:4px 0}}
+@media(max-width:590px){body{width:93%}header{font-size:13px;gap:4px;height:64px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.intro{margin:20px 0 16px}.inputs{display:block}.inputs textarea{height:112px}.opt{margin:9px 0}#run{margin-top:14px}section{padding:15px}h2{font-size:18px}.line{gap:6px;flex-wrap:wrap}th:last-child{width:78px}th,td{font-size:13px;padding:10px 3px}td span{padding:3px 6px;font-size:12px}#totals div{font-size:12px}button,select{padding:9px 10px}.inputs textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#453397"/><path d="M5 11h20v14H5z" fill="#dacaff" transform="rotate(-13 15 18)"/><path d="M12 10h13l6 8-6 8H12z" fill="#e1ff80"/><circle cx="25" cy="18" r="2" fill="#453397"/><path d="M15 14v8m3-8v8m2-8v8" stroke="#453397"/></svg>SKU Photo Check</div>
+<a href="https://pankov-d.github.io/offline-helpers/" rel="noopener noreferrer" target="_blank">More free tools ↗</a>
+</header>
+<main>
+<div class="intro"><div><h1>Find missing product photos</h1>
+<p>Match SKU codes to filenames before your catalog goes live. Only the names are checked, on your device.</p></div>
+<div class="actions"><button id="sample">Load example</button><button id="clear">Clear lists</button></div></div>
+<div class="grid">
+<section class="inputs" aria-label="Catalog inputs">
+<div class="line"><label for="codes">Product SKUs</label><small>One per line</small></div>
+<textarea id="codes" rows="5" spellcheck="false" autocapitalize="off" placeholder="Paste one column without its heading"></textarea>
+<div class="line"><label for="files">Image filenames</label><button id="browse">Choose files</button><input id="select" type="file" multiple hidden></div>
+<textarea id="files" rows="7" spellcheck="false" autocapitalize="off" placeholder="Paste one filename or path per line"></textarea>
+<label class="opt"><input id="views" type="checkbox" checked>Match numbered views like MUG_02.jpg</label>
+<label class="opt"><input id="strict" type="checkbox">Match upper and lower case exactly</label>
+<button class="primary" id="run">Check photos <span aria-hidden="true">→</span></button>
+</section>
+<section class="results" aria-labelledby="report">
+<div class="line"><h2 id="report">Photo report</h2><button id="export" disabled>Download Excel ↓</button></div>
+<p role="status" id="summary"></p>
+<div id="content" hidden>
+<div id="totals"></div>
+<div class="line"><label for="filter">Show</label><select id="filter">
+<option value="">All results</option><option>Missing</option><option>Review</option><option>Unused</option><option>Matched</option>
+</select></div>
+<table><thead><tr><th>SKU</th><th>File / reason</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="line" id="nav"><small id="range"></small><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+<small>Excel includes all rows and paths, even when filtered. Check the names before sharing.</small></div>
+</section>
+</div>
+<a id="offline" href="./index.html" download="SKU-Photo-Check.html">Download an offline copy of this tool ↓</a>
+<details><summary>Matching rules and limits</summary>
+<p>Use up to 10,000 entries and 1.5 million characters per box. Paste plain text without headers. Blank lines and outer spaces are ignored. SKUs keep leading zeros and can be up to 150 characters without slashes. Use one path per line, up to 1,024 characters. Choosing files replaces the filename box.</p>
+<p>The last filename in a path is compared to your SKU without its image extension. JPG, JPEG, PNG, GIF, WebP, AVIF, HEIC, HEIF, TIF and TIFF are supported. Other files appear under Unused. No pixels, product descriptions or spreadsheet files are read.</p>
+<p>Numbered views end in a dash or underscore and digits. MUG-1 and MUG_01 are the same view. If both MUG and MUG-1 are SKUs, a file named MUG-1.jpg needs review for both codes. Turn off numbered views for exact filenames. Repeated SKU lines count once and are flagged. Matched, Missing and Review count SKUs. Unused counts files.</p>
+<p>Nothing is saved automatically. Download the report before closing or reloading this page.</p>
+</details>
+<aside><div><h2>Comparing client photo selections?</h2><p>PickLedger matches proof names to originals. Pro compares up to 12 lists and exports selected paths.</p></div>
+<div class="actions"><a href="https://pankov-d.github.io/offline-helpers/picks/" target="_blank" rel="noopener noreferrer">Try PickLedger ↗</a><a href="https://infantskull.gumroad.com/l/photo-selection-matcher?utm_campaign=sku-photo-check&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">View Pro · $19 ↗</a></div></aside>
+</main>
+<script>(() => {
+  'use strict';
+  function lines(text, label) {
+    if (text.length > 1500000) throw Error(label + ' must fit within 1.5 million characters.');
+    const list = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/).map(x => x.trim()).filter(Boolean);
+    if (!list.length) throw Error('Add ' + label.toLowerCase() + ' to continue.');
+    if (list.length > 10000) throw Error('Use up to 10,000 entries per list.');
+    if (list.some(x => /[\u0000-\u001f]/.test(x) || x.length > 1024))
+      throw Error('Use one column per list, with no control characters and up to 1,024 characters per line.');
+    return list;
+  }
+  function check(skus, paths, numbered, strict) {
+    const key = text => strict ? text.normalize('NFC') : text.normalize('NFC').toLowerCase();
+    const products = new Map(), unused = [], rows = [];
+    for (const sku of lines(skus, 'SKUs')) {
+      if (sku.length > 150 || /[\\/]/.test(sku)) throw Error('SKUs must be at most 150 characters without slashes.');
+      const id = key(sku);
+      if (products.has(id)) products.get(id).count++;
+      else products.set(id, {sku, count:1, photos:[], positions:new Map()});
+    }
+    const names = lines(paths, 'File names');
+    for (const path of names) {
+      const file = path.split(/[\\/]/).pop();
+      if (!/\.(?:jpe?g|png|webp|avif|heif|heic|tiff?|gif)$/i.test(file)) {
+        unused.push({status:'Unused', sku:'', path, note:'Unsupported or missing image extension'});
+        continue;
+      }
+      const stem = file.slice(0, file.lastIndexOf('.'));
+      const exact = products.get(key(stem));
+      const part = numbered && stem.match(/^(.+)[_-](\d+)$/);
+      const base = part && products.get(key(part[1]));
+      if (!exact && !base) {
+        unused.push({status:'Unused', sku:'', path, note:'No SKU matches this name'});
+        continue;
+      }
+      function assign(p, slot, other) {
+        p.photos.push({path,slot,other});
+        p.positions.set(slot, (p.positions.get(slot) || 0) + 1);
+      }
+      if (exact) assign(exact,'main',base);
+      if (base) assign(base,part[2].replace(/^0+(?=\d)/,''),exact);
+    }
+    const totals = {Matched:0, Missing:0, Review:0, Unused:unused.length};
+    for (const {sku,count,photos,positions} of products.values()) {
+      const repeated = count > 1 ? 'SKU appears ' + count + ' times' : '';
+      if (!photos.length) {
+        rows.push({status:'Missing', sku, path:'', note:repeated || 'No matching image'});
+        totals.Missing++;
+        continue;
+      }
+      const review = repeated || photos.some(f => f.other || positions.get(f.slot) > 1);
+      const status = review ? 'Review' : 'Matched';
+      totals[status]++;
+      for (const {path,slot,other} of photos) {
+        const notes = [repeated];
+        if (other) notes.push('Also matches ' + other.sku);
+        if (positions.get(slot) > 1) notes.push(slot === 'main' ? 'Multiple main files' : 'Repeated view ' + slot);
+        rows.push({status,sku,path,note:notes.filter(Boolean).join(' · ') || (slot === 'main' ? 'Exact name' : 'View ' + slot)});
+      }
+    }
+    return {rows:rows.concat(unused), totals, skus:products.size, files:names.length};
+  }
+  globalThis.PhotoAudit = Object.freeze({check});
+})();
+
+/* SKU Photo Check. Self-contained, text-only Excel workbook. */
+(() => {
+  'use strict';
+  const ns = 'http://schemas.openxmlformats.org/';
+  const main = ns + 'spreadsheetml/2006/main';
+  const rel = ns + 'officeDocument/2006/relationships';
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+
+  // ZIP stored entries, fixed DOS date and no metadata or optional extra fields.
+  function pack(parts) {
+    const encoder = new TextEncoder();
+    const local = [], central = [];
+    let offset = 0, indexBytes = 0;
+    for (const [path, content] of parts) {
+      const name = encoder.encode(path);
+      const data = encoder.encode(xml + content);
+      let crc = 0xffffffff;
+      for (const byte of data) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+      const header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(12, 33, true);
+      h.setUint32(14, crc ^ 0xffffffff, true);
+      h.setUint32(18, data.length, true);
+      h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true);
+      const index = new Uint8Array(46), v = new DataView(index.buffer);
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      index.set(header.subarray(4), 6);
+      v.setUint32(42, offset, true);
+      local.push(header, name, data);
+      central.push(index, name);
+      offset += header.length + name.length + data.length;
+      indexBytes += index.length + name.length;
+    }
+    const end = new Uint8Array(22), v = new DataView(end.buffer);
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, parts.length, true);
+    v.setUint16(10, parts.length, true);
+    v.setUint32(12, indexBytes, true);
+    v.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + indexBytes + end.length);
+    let at = 0;
+    for (const block of [...local, ...central, end]) {
+      out.set(block, at);
+      at += block.length;
+    }
+    return out;
+  }
+
+  function literal(value) {
+    if (typeof value !== 'string') throw new TypeError('Expected text for every report field.');
+    if (value.length > 32767) throw new RangeError('Cell text exceeds the Excel limit.');
+    // Preserve literal escape sequences, then encode disallowed XML code points.
+    return value.replace(/_(?=x[0-9a-f]{4}_)/gi, '_x005F_')
+      .replace(/[\x00-\x08\x0b-\x0d\x0e-\x1f\ufffe\uffff]/g,
+        c => '_x' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0') + '_')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function sheet(rows) {
+    const limits = 'A1:D' + (rows.length + 1);
+    const columns = [21, 28, 62, 54].map((w, j) => '<col min="' + (j + 1) + '" max="' +
+      (j + 1) + '" width="' + w + '" customWidth="1"/>').join('');
+    function addRow(i, values) {
+      const style = i === 1 ? 1 : 2 + i % 2;
+      const cells = values.map((value, j) =>
+        '<c r="' + 'ABCD'[j] + i + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' +
+        literal(value) + '</t></is></c>').join('');
+      return '<row r="' + i + '"' + (i === 1 ? ' ht="28" customHeight="1"' : '') + '>' + cells + '</row>';
+    }
+    const data = [addRow(1, ['Status', 'SKU', 'File path', 'Notes'])];
+    for (const { status, sku, path, note } of rows) {
+      data.push(addRow(data.length + 1, [status, sku, path, note]));
+    }
+    return '<worksheet xmlns="' + main + '"><dimension ref="' + limits + '"/>' +
+      '<sheetViews><sheetView showGridLines="0" workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
+      '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="19"/><cols>' + columns + '</cols><sheetData>' +
+      data.join('') + '</sheetData><autoFilter ref="' + limits + '"/></worksheet>';
+  }
+
+  function styles() {
+    const font = (bold, color) => '<font>' + (bold ? '<b/>' : '') +
+      '<sz val="11"/><color rgb="FF' + color + '"/><name val="Calibri"/></font>';
+    const fill = color => '<fill><patternFill patternType="solid"><fgColor rgb="FF' +
+      color + '"/><bgColor indexed="64"/></patternFill></fill>';
+    const normal = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
+    const text = (fontId, fillId) =>
+      '<xf numFmtId="49" fontId="' + fontId + '" fillId="' + fillId +
+      '" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1">' +
+      '<alignment horizontal="left" vertical="center" indent="1" wrapText="1"/></xf>';
+    return '<styleSheet xmlns="' + main + '">' +
+      '<fonts count="2">' + font(false, '203841') + font(true, 'FFFFFF') + '</fonts>' +
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      fill('153C45') + fill('EFF6F5') + '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1">' + normal + '</cellStyleXfs>' +
+      '<cellXfs count="4">' + normal + text(1, 2) + text(0, 0) + text(0, 3) + '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function relations(links) {
+    return '<Relationships xmlns="' + ns + 'package/2006/relationships">' +
+      links.map(([type, target], i) => '<Relationship Id="rId' + (i + 1) + '" Type="' +
+        rel + '/' + type + '" Target="' + target + '"/>').join('') + '</Relationships>';
+  }
+  function build(rows) {
+    if (!Array.isArray(rows)) throw new TypeError('Expected an array of photo check rows.');
+    // At most two candidate SKUs per file, plus a row for each missing SKU.
+    if (rows.length > 30000) throw new RangeError('A report can contain up to 30,000 rows.');
+    const types = '<Types xmlns="' + ns + 'package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      [['workbook', 'sheet.main'], ['styles', 'styles'], ['worksheets/sheet1', 'worksheet']]
+        .map(([path, kind]) => '<Override PartName="/xl/' + path + '.xml" ContentType="' + mime + kind + '+xml"/>').join('') +
+      '</Types>';
+    const workbook = '<workbook xmlns="' + main + '" xmlns:r="' + rel + '">' +
+      '<bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      '<sheet name="Photo check" sheetId="1" r:id="rId1"/></sheets></workbook>';
+    return pack([
+      ['[Content_Types].xml', types],
+      ['_rels/.rels', relations([['officeDocument', 'xl/workbook.xml']])],
+      ['xl/workbook.xml', workbook],
+      ['xl/_rels/workbook.xml.rels', relations([['worksheet', 'worksheets/sheet1.xml'], ['styles', 'styles.xml']])],
+      ['xl/styles.xml', styles()],
+      ['xl/worksheets/sheet1.xml', sheet(rows)]
+    ]);
+  }
+  globalThis.SkuExcel = Object.freeze({ build });
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  if (location.protocol === 'file:') $('offline').remove();
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const pageSize = 50;
+  let result, page = 0;
+  const exampleCodes = 'BOWL-01\nCUP-08\nJAR-22\nTRAY-4\n00192';
+  const exampleFiles = 'BOWL-01.jpg\nBOWL-01_2.jpg\nJAR-22.png\nJAR-22.jpg\nTRAY-4.jpg\n00192.webp\nOLD-03.png';
+  function reset(msg, error=false) {
+    result = null;
+    $('rows').replaceChildren();
+    $('totals').replaceChildren();
+    $('content').hidden = true;
+    $('export').disabled = true;
+    $('summary').className = error ? 'error' : '';
+    $('summary').textContent = msg;
+  }
+  function show() {
+    if (!result) return;
+    const visible = result.rows.filter(row => !$('filter').value || row.status === $('filter').value);
+    const start = page * pageSize;
+    const end = Math.min(start + pageSize, visible.length);
+    $('rows').replaceChildren();
+    for (const row of visible.slice(start,end)) {
+      const tr = document.createElement('tr');
+      const path = el('td', row.path);
+      if (row.note !== 'Exact name') path.append(el('small',row.note));
+      const badge = document.createElement('td');
+      badge.append(el('span',row.status,row.status));
+      tr.append(el('td',row.sku || '—'),path,badge);
+      $('rows').append(tr);
+    }
+    $('range').textContent = end ? (start+1)+'–'+end+' of '+visible.length+' rows' : 'No rows in this view';
+    $('prev').disabled = page === 0;
+    $('next').disabled = end === visible.length;
+    $('next').hidden = $('prev').hidden = visible.length <= pageSize;
+  }
+  function run(example=false) {
+    reset('');
+    try {
+      result = PhotoAudit.check($('codes').value,$('files').value,$('views').checked,$('strict').checked);
+      $('summary').textContent = (example ? 'Example · ' : '') + result.skus + ' unique SKU' + (result.skus === 1 ? '' : 's') + ' · ' + result.files + (result.files === 1 ? ' file' : ' files');
+      for (const [label, count] of Object.entries(result.totals)) {
+        const d = document.createElement('div');
+        d.append(el('b',count),el('span',label));
+        $('totals').append(d);
+      }
+      $('content').hidden = false;
+      $('export').disabled = false;
+      $('filter').value = '';
+      page = 0;
+      show();
+    } catch (e) { reset(e.message, true); }
+  }
+  function sample() {
+    $('codes').value = exampleCodes;
+    $('files').value = exampleFiles;
+    $('strict').checked = false;
+    $('views').checked = true;
+    run(true);
+  }
+  $('clear').onclick = () => {
+    $('files').value = $('codes').value = '';
+    $('codes').focus();
+    reset('Add your lists, then choose Check photos.');
+  };
+  $('sample').onclick = () => {
+    if (($('codes').value || $('files').value) && !confirm('Replace both lists with the example?')) return;
+    sample();
+  };
+  const edited = () => reset('Lists or settings changed. Choose Check photos for a new report.');
+  for (const id of ['codes','files','views','strict']) $(id).oninput = edited;
+  $('browse').onclick = () => $('select').click();
+  $('select').onchange = () => {
+    const files = $('select').files;
+    if (!files.length) return;
+    if (files.length > 10000 || Array.from(files).some(f => /[\t\n\r]/.test(f.name))) {
+      $('files').value = '';
+      reset('Choose up to 10,000 files without tabs or line breaks in their names.', true);
+    } else {
+      $('files').value = Array.from(files,f=>f.name).join('\n');
+      edited();
+    }
+    $('select').value = '';
+  };
+  $('run').onclick = () => {
+    run();
+    if (innerWidth <= 900) $('report').scrollIntoView({block:'start'});
+  };
+  $('filter').onchange = () => { page=0; show(); };
+  $('prev').onclick = () => { --page; show(); $('report').scrollIntoView(); };
+  $('next').onclick = () => { ++page; show(); $('report').scrollIntoView(); };
+  $('export').onclick = () => {
+    if (!result) return;
+    try {
+      const blob = new Blob([SkuExcel.build(result.rows)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'SKU-Photo-Check.xlsx';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    } catch { $('summary').textContent = 'Could not export. Try a smaller set.'; }
+  };
+  sample();
+})();
+</script>
+</body>
+</html>
