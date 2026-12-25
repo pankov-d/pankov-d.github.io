@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oLWVkZc83I6UL0gh+6/mPN9bu2vOlZJ7aMUJPwE2AZE='; style-src 'sha256-y4Xvxf/n29DLcIXGTwAn9Jwjz9GgpDjM9ZJDQ+corx4='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Remove duplicate IDs, exclude a list and split CSV files | ID Sieve</title>
+<meta name="description" content="Keep leading zeros when cleaning numeric IDs. Compare lists, remove duplicates, exclude codes and split your CSV into batches. Free offline tool, no uploads.">
+<link rel="canonical" href="https://pankov-d.github.io/id-sieve/">
+<meta property="og:url" content="https://pankov-d.github.io/id-sieve/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ID Sieve · Clean and split lists of numeric IDs">
+<meta property="og:description" content="Remove repeats and exclusions without losing leading zeros. Export clean IDs and a report of skipped rows.">
+<meta property="og:image" content="https://pankov-d.github.io/id-sieve/preview.png">
+<meta property="og:image:alt" content="ID Sieve showing sample product codes and the reasons some rows were skipped">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#163e36;--muted:#526a65;--hair:#d8e2dd;--acid:#dafa81;--green:#066750;--paper:#f4f6f1}
+body{margin:0;font:16px/1.45 "Avenir Next","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{width:min(1120px,93%);margin:auto}
+.row,.actions,.wordmark,.switch,.pager,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid #d5ddd6}
+.wordmark{font-size:24px;letter-spacing:-1px;font-weight:750;gap:9px}
+header a,footer a,a{color:var(--green);font-weight:650;font-size:14px;text-decoration-thickness:1px;text-underline-offset:4px}
+.intro{padding:27px 0 24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4vw,47px);letter-spacing:-.055em;font-weight:670;line-height:1.13}
+h2{font-size:19px;letter-spacing:-.035em;font-weight:680}
+h2 span{margin-left:5px;font-weight:450;color:var(--muted);font-size:14px;letter-spacing:0}
+p{color:var(--muted)}
+.intro p{margin-top:7px}
+code,.mono,textarea{font:14px/1.46 "SFMono-Regular",Consolas,monospace}
+code{font-weight:bold;color:var(--ink)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0}
+input[type=number],select,button{background:white;border:1px solid #bdcec8;border-radius:8px;padding:8px 12px;font-size:14px}
+button{font-weight:650;cursor:pointer;min-height:36px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{background:#e2eee7}
+button.quiet,button.link{background:transparent;border-color:transparent}
+button.link{padding:5px 3px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #29866e;outline-offset:3px}
+.columns{display:grid;grid-template-columns:1fr 1.15fr;gap:24px}
+.panel{padding:23px 25px;background:white;border-radius:16px;border:1px solid var(--hair);min-width:0}
+.small,label,summary,.detail,#status{font-size:14px}
+.small,.detail{color:var(--muted)}
+textarea,.files{width:100%;display:block;resize:vertical;padding:10px 12px;border-radius:9px;border:1px solid #b9c9c1;background:#fafbf8;margin:9px 0 14px;color:var(--ink);overflow:auto}
+textarea::placeholder{color:#697a74;opacity:1}
+.files{resize:none;max-height:180px;overflow-wrap:anywhere;font-size:14px}
+.files div{margin:5px 0}
+.options{margin:15px 0 18px}
+label{gap:7px}
+select{padding:7px}
+.primary{border:0;width:100%;border-radius:9px;background:var(--ink);color:white;padding:13px;font-size:16px}
+.primary:hover:enabled{background:#065f4c}
+.primary span{padding-left:6px;color:var(--acid)}
+.limit{text-align:center;margin:10px 0 0}
+#error{color:#a5361e;font-size:15px;overflow-wrap:anywhere;margin-top:12px}
+.results{border-top:5px solid var(--ink)}
+#status{color:var(--green);font-weight:600}
+.totals{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0;gap:2px;background:#fff;border-radius:12px;overflow:hidden}
+.totals div{display:grid;justify-items:center;align-content:center;gap:2px;background:#eef3ec;padding:13px 0;font-size:13px}
+.totals div:first-child{background:var(--acid)}
+strong{font-size:clamp(17px,2.1vw,25px);letter-spacing:-.035em;font-weight:670;line-height:1.15;font-variant-numeric:tabular-nums}
+.switch,.pager{gap:4px}
+.switch{background:#eaf0eb;padding:3px;border-radius:9px}
+.switch button{border:0;background:transparent;padding:5px 11px;min-height:31px;color:var(--muted)}
+.switch button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 3px #18352f26}
+.pager button{padding:3px 11px;font-size:18px}
+#preview{min-height:142px;margin:11px 0 2px}
+#preview .record{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;padding:6px 2px;font-size:13px;align-items:baseline;border-bottom:1px solid #e8eee8;overflow-wrap:anywhere}
+#preview .record.id{grid-template-columns:3em 1fr}
+.record .reason{color:#924427;font-weight:600}
+.record small{font-size:13px;color:var(--muted)}
+.record .mono{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#empty{text-align:center;max-width:320px;margin:15% auto}
+#empty p{margin-top:8px}
+.exports{border-top:1px solid var(--hair);margin-top:8px;padding-top:14px}
+#size{width:125px}
+.split label{font-weight:600}
+.exports .small{margin-top:8px}
+#download{background:var(--acid);color:var(--ink);margin-top:12px}
+#download:hover:enabled{background:#c3ef54}
+details{padding:18px 4px;margin-bottom:8px}
+summary{font-weight:bold;cursor:pointer}
+details p{max-width:86ch;font-size:15px;margin-top:10px}
+aside{padding:22px 25px;border:1px solid #c6dbcd;border-radius:14px;background:#e6efe6}
+aside p{font-size:15px;margin-top:5px;max-width:68ch}
+aside .actions{gap:19px}
+aside a:last-child{text-decoration:none;background:white;padding:10px 15px;border-radius:8px}
+footer{padding:24px 0;font-size:14px;color:var(--muted)}
+@media(max-width:950px){.columns{gap:15px}.panel{padding:17px}.totals div{font-size:12px}strong{font-size:17px}.totals div:first-child{grid-column:auto}.actions{gap:5px}}
+@media(max-width:790px){.wrap{width:min(94%,600px)}.columns{grid-template-columns:1fr}header{padding:14px 0}.intro{padding:21px 0 16px}.input{padding-top:12px}textarea,select,input[type=number]{font-size:16px}.primary{min-height:46px}.options{gap:14px}.totals{margin:14px 0}#preview{min-height:50px}aside{padding:17px}.totals div{font-size:13px}strong{font-size:21px}.exports p{font-size:13px}.intro p{font-size:15px}#source{height:145px}#source:placeholder-shown{height:215px}#exclude{height:68px}.input .row{gap:6px}.row.view{gap:7px}}
+@media(max-width:480px){.totals{grid-template-columns:repeat(6,1fr)}.totals div{grid-column:span 2;padding:8px 0}.totals div:nth-child(-n+2){grid-column:span 3}.pager button{padding:3px 8px}.switch button{padding-inline:7px}.panel{padding:14px}.input .row{gap:4px}h2{font-size:18px}h2 span{font-size:12px}#preview .record{grid-template-columns:minmax(0,1fr) auto}#preview .record:not(.id) small{grid-column:1/-1}.wordmark{font-size:21px;gap:6px}header a{font-size:13px}.link{font-size:13px}.small{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="wrap row">
+<div class="wordmark"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#163e36"/><path d="M7 10h24L21 23v6l-4 2v-8z" fill="#dafa81"/><path d="M11 15h16M15 20h8" stroke="#163e36" stroke-width="2.4" stroke-dasharray="2 2"/></svg>ID Sieve</div>
+<a id="offline" href="./index.html" download="ID-Sieve.html">Save offline copy ↓</a>
+</header>
+<main class="wrap">
+<div class="intro row">
+<div><h1>Clean a list of IDs</h1>
+<p>Remove repeats and excluded codes. Keep <code>00123</code> and <code>123</code> separate.</p></div>
+<div class="actions"><button id="sample">Load example</button><button id="clear" class="quiet">Clear all</button></div>
+</div>
+<div class="columns">
+<section aria-labelledby="inputTitle" class="panel input">
+<div class="row"><h2 id="inputTitle">Source lists</h2><button class="link" id="openSource" aria-label="Choose files for source lists">Choose files</button></div>
+<input type="file" id="sourcePicker" accept=".csv,.tsv,.txt" multiple hidden>
+<p class="small" id="sourceNote">Paste one ID per line or use column A of CSV or TSV files.</p>
+<textarea id="source" aria-label="Source lists" aria-describedby="sourceNote" placeholder="Paste numeric IDs here" rows="8" spellcheck="false" wrap="off"></textarea>
+<div id="sourceFiles" class="files" hidden></div>
+<div class="row"><h2 id="excludeTitle">Exclude <span>Optional</span></h2><button class="link" id="openExclude" aria-label="Choose files for exclusion list">Choose files</button></div>
+<input type="file" id="excludePicker" accept=".csv,.tsv,.txt" multiple hidden>
+<textarea id="exclude" aria-labelledby="excludeTitle" placeholder="IDs to leave out" rows="2" spellcheck="false" wrap="off"></textarea>
+<div id="excludeFiles" class="files" hidden></div>
+<div class="options row"><label>Separator <select id="delimiter"><option value="auto">Auto</option><option value="comma">Comma</option><option value="tab">Tab</option><option value="semicolon">Semicolon</option><option value="lines">Lines only</option></select></label>
+<label><input id="skip" type="checkbox"> Skip first row in each list</label></div>
+<button id="run" class="primary">Check lists <span aria-hidden="true">→</span></button>
+<p class="small limit">20 files · 100,000 rows · 8 MiB total · UTF-8</p>
+<p id="error" role="alert" hidden></p>
+</section>
+<section class="panel results" aria-labelledby="outTitle">
+<div class="row"><h2 id="outTitle">Results</h2><span id="status" role="status"></span></div>
+<div id="empty" hidden><b>Ready when you are</b><p>Choose Check lists to see which IDs will be kept and why rows were skipped.</p></div>
+<div id="output" hidden>
+<div class="totals">
+<div><strong id="kept"></strong>Kept</div>
+<div><strong id="duplicate"></strong>Repeats</div>
+<div><strong id="excluded"></strong>Excluded</div>
+<div><strong id="invalid"></strong>Invalid</div>
+<div><strong id="blank"></strong>Blank</div>
+</div>
+<div class="row view"><div class="switch" aria-label="Report preview" role="group">
+<button id="good" aria-pressed="true">Kept IDs</button><button id="bad" aria-pressed="false">Skipped</button></div>
+<div class="pager"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div></div>
+<div id="preview"></div>
+<div class="row detail"><span id="range"></span><button class="link" id="log">Skipped rows ↓</button></div>
+<div class="exports">
+<div class="row split"><label for="size">IDs per CSV</label><input id="size" inputmode="numeric" value="10000" type="number" min="1" max="100000" step="1" required></div>
+<p id="sizeInfo" class="small"></p>
+<button id="download" class="primary">Download CSV ↓</button>
+<p class="small">One ID per row, no header. Import as text in Excel to keep leading zeros.</p>
+</div>
+</div>
+</section>
+</div>
+<details><summary>How files, exclusions and downloads work</summary>
+<p>Start typing or choose a file to clear both example lists. Each box accepts pasted text or a selection of files. Choosing files replaces that box. Save Excel sheets as UTF-8 CSV first. Only the first field of each record is checked. Auto detects the first separator outside quotes in each list. Lines only treats each entire line as a code. The header setting applies to every source and exclusion list.</p>
+<p>Use 1–128 digits (0–9) per ID, with no spaces or punctuation. Choose Lines only for one code per line if commas or tabs should count as errors. Exclusions take priority. Of the remaining valid IDs, the first occurrence stays in input order. Blank exclusion entries are ignored. Invalid exclusions stop the check so you can correct them.</p>
+<p>The preview marks whitespace with dots and shortens long entries. The skipped rows report is a separate CSV. It includes the source, starting line, reason and value. For spreadsheet safety, text in the source and value columns starts with an apostrophe. Large results can be split into up to 1,000 CSV files in a single ZIP.</p>
+<p>All processing happens in this tab. The offline copy contains the app and its example only. Save your results before reloading or closing the page.</p>
+</details>
+<aside class="row"><div><h2>Need to keep every column?</h2><p>SheetStitch stacks tables by header. Pro checks for conflicting rows with the same key across up to 40 files.</p></div>
+<div class="actions"><a href="https://pankov-d.github.io/offline-helpers/merge/" target="_blank" rel="noopener noreferrer">Try free ↗</a><a href="https://infantskull.gumroad.com/l/sheetstitch-csv-merger?utm_campaign=id-sieve&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">Pro · $19 ↗</a></div></aside>
+</main>
+<footer class="wrap row"><span>No file uploads · No account</span><a href="https://pankov-d.github.io/" target="_blank" rel="noopener noreferrer">More free tools ↗</a></footer>
+<script>(() => {
+  'use strict';
+
+  const maxBytes = 8 * 1024 * 1024;
+  const separators = new Map([
+    ['comma', ','], ['tab', '\t'], ['semicolon', ';'], ['lines', null], ['auto', null]
+  ]);
+  const newline = c => c === '\n' || c === '\r';
+  const afterBreak = (s, i) => i + (s[i] === '\r' && s[i + 1] === '\n' ? 2 : 1);
+  const valid = value => value.length > 0 && value.length <= 128 && !/[^0-9]/.test(value);
+
+  // Only the first field matters. A comma in a later description must not
+  // outweigh the semicolon or tab separating it from the ID.
+  function detect(text) {
+    let quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '"') quoted = !quoted;
+      else if (!quoted && (c === ',' || c === '\t' || c === ';')) return c;
+    }
+    return null;
+  }
+
+  // Read records incrementally, validating even the columns we discard.
+  // The callback receives the physical starting line of each logical record.
+  function read(file, delimiter, skipHeader, emit) {
+    const text = file.text;
+    const sep = delimiter === 'auto' ? detect(text) : separators.get(delimiter);
+    const csv = delimiter !== 'lines';
+    const fail = (n, reason) => { throw new Error(file.name + ', line ' + n + ': ' + reason); };
+    let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
+    let line = 1;
+    while (i < text.length) {
+      const record = line;
+      let value;
+      while (true) {
+        if (csv && text[i] === '"') {
+          const opening = line;
+          const start = ++i;
+          while (true) {
+            if (i === text.length) fail(opening, 'Unclosed quoted CSV field.');
+            if (text[i] === '"') {
+              if (text[i + 1] !== '"') break;
+              i += 2;
+            } else if (newline(text[i])) {
+              i = afterBreak(text, i);
+              line++;
+            } else {
+              i++;
+            }
+          }
+          if (value === undefined) value = text.slice(start, i).replace(/""/g, '"');
+          i++;
+          if (i < text.length && text[i] !== sep && !newline(text[i])) {
+            fail(line, 'Expected a separator or line break after the closing quote.');
+          }
+        } else {
+          const start = i;
+          while (i < text.length && text[i] !== sep && !newline(text[i])) {
+            if (csv && text[i] === '"') fail(line, 'Unexpected quote in an unquoted CSV field.');
+            i++;
+          }
+          if (value === undefined) value = text.slice(start, i);
+        }
+        if (text[i] !== sep) break;
+        i++;
+      }
+      if (skipHeader) skipHeader = false;
+      else emit(file.name, record, value);
+      if (i < text.length) {
+        i = afterBreak(text, i);
+        line++;
+      }
+    }
+  }
+
+  function run({ sources, exclude = [], skipHeader = false, delimiter = 'auto' } = {}) {
+    if (!Array.isArray(sources) || !sources.length) throw new Error('Add at least one source.');
+    if (!Array.isArray(exclude)) throw new TypeError('Expected an array of exclusion files.');
+    if (sources.length + exclude.length > 20) throw new RangeError('Use at most 20 files including exclusions.');
+    if (!separators.has(delimiter)) throw new TypeError('Choose auto, comma, tab, semicolon or lines.');
+    if (typeof skipHeader !== 'boolean') throw new TypeError('Choose whether to skip the first record.');
+    const encoder = new TextEncoder();
+    let bytes = 0;
+    for (const file of [...sources, ...exclude]) {
+      if (!file || typeof file.name !== 'string' || typeof file.text !== 'string') {
+        throw new TypeError('Each file must have a name and decoded text.');
+      }
+      if (file.text.length > maxBytes - bytes || (bytes += encoder.encode(file.text).length) > maxBytes) {
+        throw new RangeError('All source and exclusion files together must fit within 8 MiB of UTF-8 text.');
+      }
+    }
+
+    const blocked = new Set(), seen = new Set(), rejected = [];
+    const counts = { kept: 0, duplicate: 0, excluded: 0, invalid: 0, blank: 0 };
+    let total = 0;
+    function count(source, line) {
+      if (++total > 100000) throw new RangeError(source + ', line ' + line +
+        ': Exceeded 100,000 data records including exclusions.');
+    }
+    function block(source, line, value) {
+      count(source, line);
+      if (value === '') return;
+      if (!valid(value)) throw new Error(source + ', line ' + line +
+        ': Invalid exclusion ID. Use 1 to 128 ASCII digits without spaces.');
+      blocked.add(value);
+    }
+    function accept(source, line, value) {
+      count(source, line);
+      let reason;
+      if (value === '') reason = 'Blank';
+      else if (!valid(value)) reason = 'Invalid';
+      else if (blocked.has(value)) reason = 'Excluded';
+      else if (seen.has(value)) reason = 'Duplicate';
+      else {
+        seen.add(value);
+        counts.kept++;
+        return;
+      }
+      rejected.push({ source, line, reason, value });
+      counts[reason.toLowerCase()]++;
+    }
+    for (const file of exclude) read(file, delimiter, skipHeader, block);
+    for (const file of sources) read(file, delimiter, skipHeader, accept);
+    return { kept: [...seen], rejected, counts, excludedCount: blocked.size };
+  }
+
+  const api = Object.freeze({ run });
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else globalThis.IdSieve = api;
+})();
+
+(() => {
+  'use strict';
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+
+  // ZIP stored entries, fixed DOS date and no metadata or optional extra fields.
+  function pack(parts) {
+    const encoder = new TextEncoder();
+    const local = [], central = [];
+    let offset = 0, indexBytes = 0;
+    for (const [path, content] of parts) {
+      const name = encoder.encode(path);
+      const data = encoder.encode(content);
+      let crc = 0xffffffff;
+      for (const byte of data) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+      const header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(12, 33, true);
+      h.setUint32(14, crc ^ 0xffffffff, true);
+      h.setUint32(18, data.length, true);
+      h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true);
+      const index = new Uint8Array(46), v = new DataView(index.buffer);
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      index.set(header.subarray(4), 6);
+      v.setUint32(42, offset, true);
+      local.push(header, name, data);
+      central.push(index, name);
+      offset += header.length + name.length + data.length;
+      indexBytes += index.length + name.length;
+    }
+    const end = new Uint8Array(22), v = new DataView(end.buffer);
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, parts.length, true);
+    v.setUint16(10, parts.length, true);
+    v.setUint32(12, indexBytes, true);
+    v.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + indexBytes + end.length);
+    let at = 0;
+    for (const block of [...local, ...central, end]) {
+      out.set(block, at);
+      at += block.length;
+    }
+    return out;
+  }
+
+  globalThis.packIdFiles = pack;
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const el = (tag,text,cls='') => {
+    const n=document.createElement(tag);
+    n.className=cls;
+    n.textContent=text;
+    return n;
+  };
+  if(location.protocol==='file:') $('offline').remove();
+  const example = {source:'00123\n123\n00481\n00123\n70512\n48X\n90002\n62020', exclude:'00481\n44030'};
+  const sides=['source','exclude'];
+  const files={source:[],exclude:[]};
+  const pageSize=5;
+  const number=n=>n.toLocaleString('en-US');
+  let sample=false, result=null, rejected=false, page=0, loading=false;
+  const error=text=>{
+    $('error').textContent=text;
+    $('error').hidden=!text;
+  };
+  const buttonTitle=s=>'open'+s[0].toUpperCase()+s.slice(1);
+  function slot(s) {
+    const box=$(s), holder=$(s+'Files'), list=files[s];
+    box.hidden=!!list.length;
+    box.placeholder=sample?example[s]:(s==='source'?'Paste numeric IDs here':'IDs to leave out');
+    holder.hidden=!list.length;
+    $(buttonTitle(s)).setAttribute('aria-label',(list.length?'Replace':'Choose')+' files for '+(s==='source'?'source lists':'exclusions'));
+    holder.replaceChildren(...list.map((f,i)=>el('div',(i+1)+' · '+f.name)));
+    $(buttonTitle(s)).textContent=list.length?'Replace files':'Choose files';
+    if(list.length) {
+      const btn=el('button','Switch to paste','link');
+      btn.onclick=()=>{files[s]=[];slot(s);invalidate();box.focus();};
+      btn.disabled=loading;
+      holder.append(btn);
+    }
+  }
+  function invalidate() {
+    result=null;
+    $('status').textContent='';
+    $('output').hidden=true;
+    $('empty').hidden=false;
+    $('preview').replaceChildren();
+    error('');
+  }
+  function stopExample() {
+    if(!sample)return;
+    sample=false;
+    for(const s of sides)slot(s);
+  }
+  function newBatch(useExample) {
+    if(sides.some(s=>files[s].length||$(s).value) && !confirm('Replace the current lists?'))return;
+    invalidate();
+    sample=useExample;
+    for(const s of sides){ files[s]=[]; $(s).value=''; slot(s); }
+    $('skip').checked=false;
+    $('delimiter').value='auto';
+    $('size').value='10000';
+    if(sample)run();
+    else $('source').focus();
+  }
+  async function load(s) {
+    const picker=$(s+'Picker'), list=Array.from(picker.files);
+    picker.value='';
+    if(!list.length||loading)return;
+    if((files[s].length||$(s).value)&&!confirm('Replace this list with the selected files?'))return;
+    invalidate();
+    loading=true;
+    const controls=[...document.querySelectorAll('.input button, .input textarea, .intro button, .options input, .options select')];
+    for(const c of controls)c.disabled=true;
+    try {
+      if(list.length>20||list.reduce((v,f)=>v+f.size,0)>8388608)throw Error('Choose up to 20 files and 8 MiB total.');
+      const decoded=[];
+      for(const f of list) {
+        if(!/\.(csv|tsv|txt)$/i.test(f.name))throw Error('Choose CSV, TSV or TXT files. Export workbooks as UTF-8 CSV first.');
+        const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+        if(text.includes('\0'))throw Error('Use plain UTF-8 text without null characters.');
+        decoded.push({name:f.name,text});
+      }
+      stopExample();
+      files[s]=decoded;
+      $(s).value='';
+    } catch(e) {
+      error((e instanceof TypeError?'File not loaded. Choose a UTF-8 file.':e.message)+' Previous lists are unchanged.');
+    } finally {
+      loading=false;
+      for(const c of controls)c.disabled=false;
+      slot(s);
+    }
+  }
+  for(const s of sides){
+    $(s).oninput=()=>{stopExample();invalidate();};
+    $(s+'Picker').onchange=()=>load(s);
+    $(buttonTitle(s)).onclick=()=>$(s+'Picker').click();
+  }
+  function read(s) {
+    if(files[s].length)return files[s];
+    const text=sample?example[s]:$(s).value;
+    return text?[{name:s==='source'?'Source':'Exclusions',text}]:[];
+  }
+  function run() {
+    invalidate();
+    try {
+      const sources=read('source');
+      if(!sources.length)throw Error('Paste a source list or choose a file.');
+      result=IdSieve.run({sources,exclude:read('exclude'),skipHeader:$('skip').checked,delimiter:$('delimiter').value});
+      if(!result.kept.length&&!result.rejected.length)throw Error('No source rows to check. Review the header setting.');
+    } catch(e) {result=null;error(e.message);return;}
+    $('status').textContent=(sample?'Example · ':'')+number(result.kept.length+result.rejected.length)+' rows checked';
+    for(const [key,value] of Object.entries(result.counts))$(key).textContent=number(value);
+    $('output').hidden=false;
+    $('empty').hidden=true;
+    $('log').disabled=!result.rejected.length;
+    switchView(!result.kept.length);
+    update();
+  }
+  function switchView(skipped) {
+    rejected=skipped;page=0;
+    $('bad').setAttribute('aria-pressed',String(rejected));
+    $('good').setAttribute('aria-pressed',String(!rejected));
+    show();
+  }
+  function show() {
+    const rows=rejected?result.rejected:result.kept;
+    const n=rows.length, start=page*pageSize, end=Math.min(start+pageSize,n);
+    const preview=$('preview');
+    preview.replaceChildren();
+    for(let i=start;i<end;i++) {
+      const item=rows[i], row=el('div','',rejected?'record':'record id');
+      if(rejected) {
+        const txt=item.value.length>128?item.value.slice(0,128)+'…':item.value;
+        row.append(el('span',txt?txt.replace(/\s/g,'·'):'(empty)','mono'),el('span',item.reason,'reason'),el('small',item.source+' · line '+item.line));
+      } else row.append(el('small',number(i+1)),el('span',item,'mono'));
+      preview.append(row);
+    }
+    if(!n)preview.append(el('p',rejected?'No skipped rows.':'No IDs to keep.'));
+    $('prev').disabled=!page;
+    $('next').disabled=end===n;
+    $('range').textContent=n?number(start+1)+'–'+number(end)+' of '+number(n):'0 rows';
+  }
+  function update() {
+    if(!result)return;
+    const size=$('size').valueAsNumber, n=result.kept.length;
+    const parts=Math.ceil(n/size);
+    let issue='';
+    if(!n)issue='No IDs to export.';
+    else if(!Number.isInteger(size)||size<1||size>100000)issue='Choose a whole number from 1 to 100,000.';
+    else if(parts>1000)issue='For up to 1,000 files, enter at least '+number(Math.ceil(n/1000))+'.';
+    $('sizeInfo').textContent=issue||(parts>1?number(parts)+' CSV files in a ZIP.':'One CSV with '+number(n)+' IDs.');
+    $('download').disabled=!!issue;
+    $('download').textContent=!issue&&parts>1?'Download ZIP ↓':'Download CSV ↓';
+  }
+  function save(content,name,mime='text/csv;charset=utf-8'){
+    const a=el('a','');
+    a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+    a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  $('download').onclick=()=>{
+    if(!result||$('download').disabled)return;
+    const list=result.kept,size=$('size').valueAsNumber;
+    const csv=values=>values.join('\r\n')+'\r\n';
+    if(size>=list.length)return save(csv(list),'IDs.csv');
+    const parts=[];
+    for(let i=0;i<list.length;i+=size)parts.push(['IDs-'+String(parts.length+1).padStart(4,'0')+'.csv',csv(list.slice(i,i+size))]);
+    save(packIdFiles(parts),'IDs.zip','application/zip');
+  };
+  $('log').onclick=()=>{
+    if(!result||!result.rejected.length)return;
+    const safe=text=>'"\''+text.replace(/"/g,'""')+'"';
+    const rows=['\ufeffSource,Line,Reason,Value'];
+    for(const r of result.rejected)rows.push([safe(r.source),r.line,r.reason,safe(r.value)].join(','));
+    save(rows.join('\r\n')+'\r\n','Skipped.csv');
+  };
+  $('good').onclick=()=>switchView(false);
+  $('bad').onclick=()=>switchView(true);
+  $('next').onclick=()=>{page++;show();};
+  $('prev').onclick=()=>{page--;show();};
+  $('skip').onchange=$('delimiter').onchange=invalidate;
+  $('size').oninput=update;
+  $('sample').onclick=()=>newBatch(true);
+  $('clear').onclick=()=>newBatch(false);
+  $('run').onclick=()=>{run();if(result&&matchMedia('(max-width:790px)').matches)$('outTitle').scrollIntoView();};
+  newBatch(true);
+})();
+</script>
+</body>
+</html>

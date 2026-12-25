@@ -1,6 +1,6 @@
 # Offline Helpers
 
-Check a spreadsheet before importing a product catalog or sharing a class report. Both tools below open with fictional data. You can try the examples, download an Excel report and save a standalone HTML copy for offline use. They run in your browser without an account or a file upload.
+Check a spreadsheet before importing a product catalog or sharing a class report. The three examples below open with fictional data. You can try the examples, download a report and save a standalone HTML copy for offline use. They run in your browser without an account or a file upload.
 
 ## Find swapped product images by SKU
 
@@ -29,6 +29,12 @@ Open [Lesson Tally](https://pankov-d.github.io/attendance/) and find **L02** in 
 
 Choose **Sample CSV** for a template. Include the headers `Student`, `Lesson`, `Attendance` and `Engagement`. Record each absence explicitly. An excused lesson is excluded from both calculations. **Download Excel** saves a workbook with a summary and notes.
 
+## Remove duplicate IDs and split a CSV
+
+Open [ID Sieve](https://pankov-d.github.io/id-sieve/). The example starts with eight rows. It keeps both `00123` and `123`, removes a second `00123`, excludes `00481` and flags `48X` as invalid. Select **Skipped** for the reasons and original line numbers.
+
+Set **IDs per CSV** to 2. The ZIP contains three files with two, two and one ID respectively. Import the column as text to preserve leading zeros in a spreadsheet. Only the first field is processed. Use up to 20 UTF-8 files, 100,000 data rows and 8 MiB total, including any exclusion list.
+
 ## More tools
 
 - [SheetStitch](https://pankov-d.github.io/offline-helpers/merge/) combines CSV files by column name.
@@ -36,4 +42,4 @@ Choose **Sample CSV** for a template. Include the headers `Student`, `Lesson`, `
 - [ClassRelay](https://pankov-d.github.io/offline-helpers/classes/) tracks enrollment and payment balances.
 - [Handoff Sheet](https://pankov-d.github.io/handoff-sheet/) turns an n8n workflow export into a printable setup guide.
 
-[Browse all twelve free tools](https://pankov-d.github.io/). Some have optional paid editions.
+[Browse all thirteen free tools](https://pankov-d.github.io/). Some have optional paid editions.
