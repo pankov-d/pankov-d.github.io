@@ -12,6 +12,8 @@ Check a spreadsheet before importing a product catalog or sharing a class report
 
 ## Find swapped product images by SKU
 
+[Try the supplier CSV walkthrough](https://pankov-d.github.io/catalog-check/). Merge two catalogs with different column orders, check five photo assignments and trace a missing image to its source line. The free offline kit includes the two tools, sample files, merged CSV and Excel report.
+
 Two images can be in the right folder and still be assigned to the wrong products. Open [SKU Photo Check](https://pankov-d.github.io/sku-check/) and choose **Check row by row**. The first two rows in the example show the swap.
 
 | SKU | Assigned image | Result |

@@ -1,0 +1,6 @@
+﻿"SKU","Image","Item","_source_id","_source_file","_source_line"
+"CUP-08","CUP-09.jpg","Cup, blue","1","A.csv","2"
+"CUP-09","CUP-08.jpg","Cup, rust","1","A.csv","3"
+"BOWL-01","BOWL-01_2.jpg","Bowl","2","B.csv","2"
+"JAR-22","","Jar","2","B.csv","3"
+"00192","00192.webp","Tray","2","B.csv","4"
