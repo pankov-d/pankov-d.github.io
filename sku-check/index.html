@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PvY3uBeX//vpb2PKJbmPYdae5nelZIB/9+RnZGMA1is='; style-src 'sha256-MDjFvfVo9HBerQ8jH4K5HSXk8s+5CbrX5nvgt+EeSpg='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F+mZc8KZBFgqrYH8GnAO/Uw2HtDVwLoui61p3eZnnik='; style-src 'sha256-V+R/slh5Wyz+tW8Y14DOvDxgWPCH7y+/4AEZHqdfcHs='; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Match Product Photos to SKUs and Find Missing Images | SKU Photo Check</title>
-<meta name="description" content="Compare a list of SKUs to product photo filenames. Spot missing images, conflicting names and unused photos. Export an Excel report without uploading files.">
+<meta name="description" content="Compare a list of SKUs to product photos or check each row for swapped image links before a catalog import. Export an Excel report without uploading files.">
 <link rel="canonical" href="https://pankov-d.github.io/sku-check/">
 <meta property="og:url" content="https://pankov-d.github.io/sku-check/">
 <meta property="og:type" content="website">
@@ -39,6 +39,14 @@ button:hover:enabled,select:hover{border-color:var(--plum);background:#f0ecff}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #6b55d9;outline-offset:3px}
 .actions{flex-wrap:wrap;gap:8px}
+.modes{display:flex;gap:4px;padding:4px;background:#e6e5f0;width:fit-content;max-width:100%;margin-bottom:15px;border-radius:12px}
+.modes button{background:transparent;color:var(--soft);border:0}
+.modes [aria-pressed=true]{background:white;color:var(--plum);box-shadow:0 1px 3px #24174121}
+#separate{display:contents}
+#paired{grid-column:1/-1}
+#paired label{font-weight:650}
+#paired p{margin:8px 0 14px;font-size:14px}
+#pairs{tab-size:12;min-height:185px}
 .grid{display:grid;grid-template-columns:minmax(320px, .84fr) minmax(0,1.45fr);gap:20px;align-items:start}
 section{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
 .line{font-weight:650;margin-bottom:10px}
@@ -86,14 +94,26 @@ aside .actions{gap:20px;font-size:15px}
 </header>
 <main>
 <div class="intro"><div><h1>Find missing product photos</h1>
-<p>Match SKU codes to filenames before your catalog goes live. Only the names are checked, on your device.</p></div>
+<p>Match files to your SKU list or check for swapped image links in a spreadsheet. Only filenames are checked, on your device.</p></div>
 <div class="actions"><button id="sample">Load example</button><button id="clear">Clear lists</button></div></div>
+<div class="modes" role="group" aria-label="Comparison method">
+<button id="inventory" aria-pressed="true">Match two lists</button>
+<button id="assigned" aria-pressed="false">Check row by row</button>
+</div>
 <div class="grid">
 <section class="inputs" aria-label="Catalog inputs">
+<div id="separate">
 <div class="line"><label for="codes">Product SKUs</label><small>One per line</small></div>
 <textarea id="codes" rows="5" spellcheck="false" autocapitalize="off" placeholder="Paste one column without its heading"></textarea>
 <div class="line"><label for="files">Image filenames</label><button id="browse">Choose files</button><input id="select" type="file" multiple hidden></div>
 <textarea id="files" rows="7" spellcheck="false" autocapitalize="off" placeholder="Paste one filename or path per line"></textarea>
+</div>
+<div id="paired" hidden>
+<label for="pairs">SKU and assigned photo</label>
+<p>Copy two adjacent columns from your spreadsheet without headers. Put each SKU first and its filename or public image URL second.</p>
+<textarea id="pairs" rows="9" spellcheck="false" autocapitalize="off" placeholder="Paste two columns here"></textarea>
+<p>Rows stay paired. URLs are never opened. Only the last filename goes into the report.</p>
+</div>
 <label class="opt"><input id="views" type="checkbox" checked>Match numbered views like MUG_02.jpg</label>
 <label class="opt"><input id="strict" type="checkbox">Match upper and lower case exactly</label>
 <button class="primary" id="run">Check photos <span aria-hidden="true">→</span></button>
@@ -108,11 +128,13 @@ aside .actions{gap:20px;font-size:15px}
 </select></div>
 <table><thead><tr><th>SKU</th><th>File / reason</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="line" id="nav"><small id="range"></small><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></div>
-<small>Excel includes all rows and paths, even when filtered. Check the names before sharing.</small></div>
+<small>Excel includes all results, even when filtered. Check the names before sharing.</small></div>
 </section>
 </div>
 <a id="offline" href="./index.html" download="SKU-Photo-Check.html">Download an offline copy of this tool ↓</a>
 <details><summary>Matching rules and limits</summary>
+<p><b>Check row by row.</b> Use tab-separated cells. A missing photo cell counts as Missing and a row without a SKU counts as Unused. Blank rows are skipped, but row numbers include them. Repeated codes are allowed. Each count refers to rows. Use plain filenames, paths or public HTTP and HTTPS image links. Keep private links out. Matching checks names only, so visually confirm the actual products before importing.</p>
+<p><b>Match two lists.</b> The order of the lists does not matter. Paste filenames or paths here. Use the row check for links.</p>
 <p>Use up to 10,000 entries and 1.5 million characters per box. Paste plain text without headers. Blank lines and outer spaces are ignored. SKUs keep leading zeros and can be up to 150 characters without slashes. Use one path per line, up to 1,024 characters. Choosing files replaces the filename box.</p>
 <p>The last filename in a path is compared to your SKU without its image extension. JPG, JPEG, PNG, GIF, WebP, AVIF, HEIC, HEIF, TIF and TIFF are supported. Other files appear under Unused. No pixels, product descriptions or spreadsheet files are read.</p>
 <p>Numbered views end in a dash or underscore and digits. MUG-1 and MUG_01 are the same view. If both MUG and MUG-1 are SKUs, a file named MUG-1.jpg needs review for both codes. Turn off numbered views for exact filenames. Repeated SKU lines count once and are flagged. Matched, Missing and Review count SKUs. Unused counts files.</p>
@@ -123,6 +145,59 @@ aside .actions{gap:20px;font-size:15px}
 </main>
 <script>(() => {
   'use strict';
+  const image = /\.(?:jpe?g|png|webp|avif|heif|heic|tiff?|gif)$/i;
+  const normalize = (text,strict) => strict ? text.normalize('NFC') : text.normalize('NFC').toLowerCase();
+  // This is a per-row check, independent of the inventory comparison below.
+  // Read only the final segment of a URL and keep query strings out of reports.
+  function checkRows(text, numbered, strict) {
+    if (text.length > 1500000) throw Error('Use up to 1.5 million characters.');
+    const key = value => normalize(value,strict);
+    const input = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
+    if (input.length > 10001) throw Error('Use up to 10,000 rows.');
+    const entries = [], known = new Map(), rows = [];
+    for (const [i,line] of input.entries()) {
+      if (!line.trim()) continue;
+      const cells = line.split('\t');
+      if (cells.length !== 2) throw Error('Row ' + (i+1) + ' needs two tab-separated cells. Copy two columns without headers.');
+      const [sku,source] = cells.map(x=>x.trim());
+      if (sku.length > 150 || /[\\/\u0000-\u001f]/.test(sku) || source.length > 1024 || /[\u0000-\u001f]/.test(source))
+        throw Error('Check the code or filename length and characters in row ' + (i+1) + '.');
+      if (sku) known.set(key(sku),sku);
+      entries.push({line:i+1,sku,source});
+    }
+    if (!entries.length || entries.length > 10000) throw Error('Paste 1 to 10,000 rows without headers.');
+    const totals = {Matched:0,Missing:0,Review:0,Unused:0};
+    for (const {line,sku,source} of entries) {
+      let path = '', invalid = false;
+      if (/^https?:\/\//i.test(source)) {
+        try {
+          const url = new URL(source);
+          if (url.username || url.password) throw Error();
+          path = decodeURIComponent(url.pathname.split('/').pop());
+          if (!path || /[\\/\u0000-\u001f]/.test(path)) throw Error();
+        } catch { path = ''; invalid = true; }
+      } else if (source.includes('://') || /[?#]/.test(source)) {
+        invalid = true;
+      } else path = source.split(/[\\/]/).pop();
+      const add = (status,note) => {
+        totals[status]++;
+        rows.push({status,sku,path,note:'Row ' + line + ' · ' + note});
+      };
+      if (!sku) { add('Unused','No SKU on this row'); continue; }
+      if (!source) { add('Missing','Empty image cell'); continue; }
+      if (invalid || !image.test(path)) { add('Review','Check URL or image extension'); continue; }
+      const stem = path.slice(0,path.lastIndexOf('.'));
+      const part = numbered && stem.match(/^(.+)[_-](\d+)$/);
+      const exact = known.get(key(stem));
+      const base = part && known.get(key(part[1]));
+      if (exact && base) add('Review','Ambiguous name for ' + exact + ' and ' + base);
+      else if (key(stem) === key(sku)) add('Matched','Exact name');
+      else if (base && key(base) === key(sku)) add('Matched','Numbered view');
+      else if (exact || base) add('Review','Name matches ' + (exact || base) + ' instead');
+      else add('Review','Name does not match this SKU');
+    }
+    return {rows,totals};
+  }
   function lines(text, label) {
     if (text.length > 1500000) throw Error(label + ' must fit within 1.5 million characters.');
     const list = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/).map(x => x.trim()).filter(Boolean);
@@ -133,7 +208,7 @@ aside .actions{gap:20px;font-size:15px}
     return list;
   }
   function check(skus, paths, numbered, strict) {
-    const key = text => strict ? text.normalize('NFC') : text.normalize('NFC').toLowerCase();
+    const key = text => normalize(text,strict);
     const products = new Map(), unused = [], rows = [];
     for (const sku of lines(skus, 'SKUs')) {
       if (sku.length > 150 || /[\\/]/.test(sku)) throw Error('SKUs must be at most 150 characters without slashes.');
@@ -143,8 +218,9 @@ aside .actions{gap:20px;font-size:15px}
     }
     const names = lines(paths, 'File names');
     for (const path of names) {
+      if (path.includes('://')) throw Error('For image URLs, switch to Check row by row and paste the SKU and link columns together.');
       const file = path.split(/[\\/]/).pop();
-      if (!/\.(?:jpe?g|png|webp|avif|heif|heic|tiff?|gif)$/i.test(file)) {
+      if (!image.test(file)) {
         unused.push({status:'Unused', sku:'', path, note:'Unsupported or missing image extension'});
         continue;
       }
@@ -183,7 +259,7 @@ aside .actions{gap:20px;font-size:15px}
     }
     return {rows:rows.concat(unused), totals, skus:products.size, files:names.length};
   }
-  globalThis.PhotoAudit = Object.freeze({check});
+  globalThis.PhotoAudit = Object.freeze({check,checkRows});
 })();
 
 /* SKU Photo Check. Self-contained, text-only Excel workbook. */
@@ -339,6 +415,8 @@ aside .actions{gap:20px;font-size:15px}
   let result, page = 0;
   const exampleCodes = 'BOWL-01\nCUP-08\nJAR-22\nTRAY-4\n00192';
   const exampleFiles = 'BOWL-01.jpg\nBOWL-01_2.jpg\nJAR-22.png\nJAR-22.jpg\nTRAY-4.jpg\n00192.webp\nOLD-03.png';
+  const examplePairs = 'CUP-08\tCUP-09.jpg\nCUP-09\tCUP-08.jpg\nBOWL-01\tBOWL-01_2.jpg\nJAR-22\t\n00192\t00192.webp';
+  let paired = false;
   function reset(msg, error=false) {
     result = null;
     $('rows').replaceChildren();
@@ -371,8 +449,12 @@ aside .actions{gap:20px;font-size:15px}
   function run(example=false) {
     reset('');
     try {
-      result = PhotoAudit.check($('codes').value,$('files').value,$('views').checked,$('strict').checked);
-      $('summary').textContent = (example ? 'Example · ' : '') + result.skus + ' unique SKU' + (result.skus === 1 ? '' : 's') + ' · ' + result.files + (result.files === 1 ? ' file' : ' files');
+      const options = [$('views').checked,$('strict').checked];
+      result = paired ? PhotoAudit.checkRows($('pairs').value,...options)
+        : PhotoAudit.check($('codes').value,$('files').value,...options);
+      const counts = paired ? result.rows.length + (result.rows.length === 1 ? ' assigned row' : ' assigned rows')
+        : result.skus + ' unique SKU' + (result.skus === 1 ? '' : 's') + ' · ' + result.files + (result.files === 1 ? ' file' : ' files');
+      $('summary').textContent = (example ? 'Example · ' : '') + counts;
       for (const [label, count] of Object.entries(result.totals)) {
         const d = document.createElement('div');
         d.append(el('b',count),el('span',label));
@@ -386,23 +468,42 @@ aside .actions{gap:20px;font-size:15px}
     } catch (e) { reset(e.message, true); }
   }
   function sample() {
-    $('codes').value = exampleCodes;
-    $('files').value = exampleFiles;
+    if (paired) $('pairs').value = examplePairs;
+    else {
+      $('codes').value = exampleCodes;
+      $('files').value = exampleFiles;
+    }
     $('strict').checked = false;
     $('views').checked = true;
     run(true);
   }
+  function mode(value) {
+    if (paired === value) return;
+    paired = value;
+    $('assigned').setAttribute('aria-pressed',String(value));
+    $('inventory').setAttribute('aria-pressed',String(!value));
+    $('paired').hidden = !value;
+    $('separate').hidden = value;
+    $('clear').textContent = value ? 'Clear rows' : 'Clear lists';
+    const example = value ? $('pairs').value === examplePairs :
+      $('codes').value === exampleCodes && $('files').value === exampleFiles;
+    run(example);
+  }
+  $('pairs').value = examplePairs;
+  $('assigned').onclick = () => mode(true);
+  $('inventory').onclick = () => mode(false);
   $('clear').onclick = () => {
-    $('files').value = $('codes').value = '';
-    $('codes').focus();
-    reset('Add your lists, then choose Check photos.');
+    if (paired) $('pairs').value = '';
+    else $('files').value = $('codes').value = '';
+    $(paired ? 'pairs' : 'codes').focus();
+    reset('Add your data, then choose Check photos.');
   };
   $('sample').onclick = () => {
-    if (($('codes').value || $('files').value) && !confirm('Replace both lists with the example?')) return;
+    if ((paired ? $('pairs').value : $('codes').value || $('files').value) && !confirm('Replace the current inputs with the example?')) return;
     sample();
   };
   const edited = () => reset('Lists or settings changed. Choose Check photos for a new report.');
-  for (const id of ['codes','files','views','strict']) $(id).oninput = edited;
+  for (const id of ['codes','files','pairs','views','strict']) $(id).oninput = edited;
   $('browse').onclick = () => $('select').click();
   $('select').onchange = () => {
     const files = $('select').files;
