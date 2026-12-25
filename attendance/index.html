@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-abzVzYUfQ4Wja9xxFHSNRsY8VqXNfbThv7/Kw3hQPKM='; style-src 'sha256-Blc8rfNC1RAthH4fY8wn31wVM/AycHuYTS/FKCIyYQs='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Attendance Percentage &amp; Engagement Calculator for Excel | Lesson Tally</title>
+<meta name="description" content="Paste lesson records from Excel or choose a CSV. Calculate attendance and average engagement by student, then download an Excel summary. Free, no upload.">
+<link rel="canonical" href="https://pankov-d.github.io/attendance/">
+<meta property="og:url" content="https://pankov-d.github.io/attendance/">
+<meta property="og:title" content="Lesson Tally · Attendance and engagement by student">
+<meta property="og:description" content="Turn a class register into a downloadable Excel report. Try the sample and choose how to count absences.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pankov-d.github.io/attendance/preview.png">
+<meta property="og:image:alt" content="Lesson Tally showing an example class with five students and four lessons">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%231c3d39'/%3E%3Cpath d='M10 10v22m7-22v22m7-22v22m7-22v22' stroke='%23e4fbdf' stroke-width='3'/%3E%3Cpath d='M6 29L36 13' stroke='%23ffbd67' stroke-width='4'/%3E%3C/svg%3E">
+<style>:root{--ink:#193732;--muted:#516660;--rule:#d8e1db;--green:#00694f;--wash:#f6f7f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.frame{width:min(1210px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+header .bar{min-height:74px}
+.bar,.brand,.private,.heading,.tools,.actions,button,aside,.settings label{display:flex;align-items:center;gap:12px}
+.bar,.heading,aside{justify-content:space-between}
+.brand{font-size:22px;font-weight:720;letter-spacing:-.9px;white-space:nowrap;gap:10px}
+.private{font-size:14px;color:var(--muted);gap:7px}
+.heading{margin:35px 0 29px;flex-wrap:wrap;gap:16px}
+h1,h2,p,dd{margin:0}
+h1{font-size:clamp(35px,4.2vw,58px);letter-spacing:-.058em;line-height:1.04;font-weight:670;font-family:Georgia,serif}
+h2{font-size:22px;letter-spacing:-.65px;line-height:1.2}
+p,.hint,.muted,.info,footer{color:var(--muted)}
+.heading p{margin-top:9px;font-size:17px}
+.actions,.tools{flex-wrap:wrap}
+a,button,summary{color:var(--green);font-weight:620;font-size:14px;cursor:pointer;text-underline-offset:4px}
+button{color:var(--ink);border:1px solid #c6d4cb;background:#fff;line-height:1.2;border-radius:10px;justify-content:center;min-height:42px;padding:10px 16px;gap:7px;font-family:inherit}
+.primary{color:white;background:#09634e;border-color:#09634e;padding-inline:19px}
+.link{color:var(--green);border:0;background:transparent;padding:3px 1px;min-height:34px;text-underline-offset:4px}
+button:not(.link):hover:enabled{color:white;background:#163b34}
+button:disabled{opacity:.52;cursor:default}
+.link:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #1877ac;outline-offset:3px}
+.workspace{display:grid;grid-template-columns:minmax(320px, .89fr) minmax(0,1.66fr);gap:20px;align-items:start}
+.sheet{min-width:0;background:white;box-shadow:0 2px 3px #18352e06;border:1px solid var(--rule);border-radius:18px;padding:24px}
+.sheet .bar{flex-wrap:wrap;min-height:34px;gap:7px}
+.hint,.settings p,.muted,summary,dd,details p{font-size:14px}
+.input .hint{margin-top:11px}
+.tools{margin:19px 0;gap:16px}
+#clear{margin-left:auto}
+.minor{display:block;font-weight:630;font-size:14px;margin-bottom:7px}
+textarea{display:block;width:100%;resize:vertical;min-height:145px;border:1px solid #c8d6cc;border-radius:10px;background:#fbfcfa;color:#1c433c;padding:14px 12px;line-height:1.68;font-family:"SFMono-Regular",Consolas,monospace;font-size:13px;tab-size:10;white-space:pre}
+.info{font-size:12px;margin:6px 0 10px}
+.info #origin{color:var(--green);font-weight:600;overflow-wrap:anywhere}
+details{border-top:1px solid var(--rule);padding-top:15px}
+dt{font-weight:640;font-size:14px}dd{color:var(--muted);margin:2px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.metrics>div{background:#d9f0e2;padding:19px 22px 18px;border-radius:13px}
+.metrics>div+div{background:#ffe5bd;color:#503618}
+.metrics span{font-size:14px;font-weight:640}
+.metrics strong{display:block;letter-spacing:-.06em;line-height:1.14;font-weight:640;font-size:clamp(32px,3.8vw,51px);font-variant-numeric:tabular-nums;margin:5px 0}
+.metrics small{font-size:13px}
+.settings{margin:22px 0}
+.settings label{font-weight:600;font-size:15px;cursor:pointer;gap:10px}
+.settings p{padding:3px 0 0 29px}
+#zero{accent-color:var(--green);flex:none;width:19px;height:19px;margin:0}
+#error{background:#fff2e3;color:#823710;padding:15px;border-radius:10px;font-size:15px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+caption{position:absolute;height:1px;width:1px;overflow:hidden}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:13px 6px}
+th:first-child{text-align:left;padding-left:1px;overflow-wrap:anywhere;max-width:145px}
+thead th{font-weight:570;color:var(--muted);font-size:13px}
+td:last-child,th:last-child{padding-right:1px}
+td:nth-last-child(-n+2){font-weight:645}
+meter{height:13px;width:50px;vertical-align:middle;margin-right:8px;accent-color:var(--green)}
+meter::-webkit-meter-bar{background:#e2eee7;border:0}
+meter::-webkit-meter-optimum-value{background:#368061;border-radius:7px}
+#pager{margin-top:15px;font-size:13px}
+.foot{margin-top:18px;font-size:13px}
+aside{margin:22px 0 6px;padding:24px 26px;background:#e8ede7;border-radius:15px;gap:18px;flex-wrap:wrap}
+aside h2{font-size:18px}
+aside p{max-width:75ch;margin-top:5px;font-size:14px}
+aside .actions{gap:20px}
+footer.bar{font-size:13px;flex-wrap:wrap;padding:22px 1px 35px}
+@media(max-width:1180px){meter{display:none}.sheet{padding:19px}.workspace{gap:14px;grid-template-columns:minmax(315px,.82fr) minmax(0,1.7fr)}.tools{gap:11px}th,td{padding:12px 4px}}
+@media(max-width:965px){.workspace{grid-template-columns:1fr}textarea{height:145px}.heading{margin:27px 0 22px}.input .hint{margin-top:6px}.tools{margin:13px 0}.sheet{padding:22px}.frame{max-width:770px}.metrics strong{font-size:42px}}
+@media(max-width:620px){
+header .bar{min-height:63px}.brand{font-size:19px;gap:7px}.brand svg{width:31px;height:31px}.private{font-size:12px;gap:4px}
+.heading p{font-size:15px}.sheet{padding:16px;border-radius:13px}.sheet .bar{gap:5px}
+h2{font-size:19px}.metrics{gap:8px;margin:12px 0}.metrics>div{padding:13px}.metrics strong{font-size:34px}.metrics span,.metrics small{font-size:12px}
+button{padding-inline:13px}.link{padding-inline:0}.tools button,button.link{font-size:13px}.tools{gap:10px}
+.settings{margin:16px 0}.settings label{font-size:14px}.settings p{font-size:13px}
+table,tbody{display:block}thead{position:absolute;left:-10000px}
+tr{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--rule)}
+th,td,th:first-child{max-width:100%;padding:0;text-align:left;border:0}
+th{grid-column:span 6;font-size:16px}
+td{grid-column:span 2;font-size:14px}
+td:last-child,td:nth-last-child(2){grid-column:span 3}
+td:before{display:block;content:attr(data-label);font-size:12px;color:var(--muted);font-weight:450}
+#pager{gap:6px}#pager button{padding-inline:9px}
+aside{padding:17px}aside .actions{gap:15px}
+}
+@media(max-width:390px){.metrics strong{font-size:28px}.metrics>div{padding:12px 9px}.metrics span{display:block;min-height:35px}.sheet{padding:14px}.actions{gap:8px}.tools{gap:8px}.tools button:not(.link){padding-inline:9px}.private svg{display:none}}
+@media print{
+body{color:black;background:white}header,.actions,.input,.settings label,aside,footer.bar,#pager{display:none!important}
+.frame{width:100%}.workspace{display:block}.sheet{border:0;box-shadow:none;padding:0}
+.heading{margin:6mm 0 3mm}.metrics>div{border:1px solid #999;padding:10px}.metrics strong{font-size:24px}
+.settings p{padding:0}.settings{margin:2mm 0}table{display:table}thead{display:table-header-group;position:static}tbody{display:table-row-group}tr{display:table-row;break-inside:avoid}
+td,th,th:first-child,td:last-child{display:table-cell;padding:6px 3px;border-bottom:1px solid #aaa;font-size:11px}
+th:first-child{max-width:42mm}td:before,meter{display:none}.metrics span{min-height:0}
+}
+</style>
+</head>
+<body>
+<header><div class="frame bar">
+<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#1c3d39"/><path d="M10 10v22m7-22v22m7-22v22m7-22v22" stroke="#e4fbdf" stroke-width="3"/><path d="M6 29L36 13" stroke="#ffbd67" stroke-width="4"/></svg>Lesson Tally</div>
+<span class="private"><svg width="16" height="17" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="3"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>Works offline</span>
+</div></header>
+<main class="frame">
+<section class="heading"><div><h1>Attendance &amp; engagement</h1>
+<p>Turn your lesson register into a summary for each student.</p></div>
+<div class="actions"><button id="print" disabled>Print</button><button class="primary" id="download" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download Excel</button></div>
+</section>
+<noscript>Enable JavaScript to calculate the report locally in your browser.</noscript>
+<div class="workspace">
+<section class="sheet input">
+<div class="bar"><h2>Lesson records</h2><button class="link" id="sample">Use example</button></div>
+<p class="hint" id="guide">Copy four columns from Excel, including the header row, or open a UTF-8 CSV or TSV file.</p>
+<div class="tools"><button id="choose">Open file</button><button id="template" class="link">Sample CSV ↓</button><button id="clear" class="link">Clear</button></div>
+<input type="file" id="file" hidden accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+<label for="source" class="minor">Paste records</label>
+<textarea autocomplete="off" id="source" rows="10" wrap="off" spellcheck="false" aria-describedby="guide" placeholder="Student,Lesson,Attendance,Engagement&#10;L01,Week 1,P,4"></textarea>
+<div class="bar info"><span id="origin">Example</span><span>10,000 rows · 1 MiB</span></div>
+<details><summary>Column guide</summary>
+<dl>
+<dt>Student</dt><dd>A student code. Use anonymous codes to protect privacy.</dd>
+<dt>Lesson</dt><dd>A lesson ID or date. Use a unique combination of student and lesson for each record. Codes ignore case and spaces around them. Each code can have up to 120 characters.</dd>
+<dt>Attendance</dt><dd>Present (P, Yes, 1), Absent (A, No, 0) or Excused (E). Record missed lessons explicitly.</dd>
+<dt>Engagement</dt><dd>A score from 0 to 5 for a present student. Leave blank for an unscored session or any absence.</dd>
+</dl>
+<p>Use tabs, commas or semicolons as separators. For Excel workbooks, copy the cells into the box. Your work clears when you close or reload this page.</p>
+</details>
+</section>
+<section class="sheet output">
+<div class="bar"><h2>Class summary</h2><span id="amount" class="muted" role="status"></span></div>
+<div id="metrics" class="metrics">
+<div><span>Attendance</span><strong id="rate">—</strong><small id="rateNote"></small></div>
+<div><span>Avg. engagement</span><strong id="avg">—</strong><small id="avgNote"></small></div>
+</div>
+<div class="settings"><label for="zero"><input type="checkbox" id="zero">Count absences as zero engagement</label>
+<p id="policy">Only scored lessons count toward engagement.</p></div>
+<div id="error" role="alert" hidden></div>
+<p id="empty" class="hint" hidden>Paste your records or try the example to see a summary here.</p>
+<div id="report" hidden>
+<table><caption>Student breakdown</caption>
+<thead><tr><th>Student</th><th>Present</th><th>Absent</th><th>Excused</th><th>Attendance</th><th>Engagement</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div id="pager" class="bar" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<p class="hint foot">Attendance is the share of present records among present and absent records. Excused lessons are excluded from both measures. A dash means there is no data to average.</p>
+</div>
+</section>
+</div>
+<aside><div><h2>Tracking course payments too?</h2><p>ClassRelay is a separate register for installment balances and manual reminders. Try one class free. Pro covers up to 24 classes.</p></div>
+<div class="actions"><a href="https://pankov-d.github.io/offline-helpers/classes/" rel="noopener noreferrer" target="_blank">Try ClassRelay ↗</a><a href="https://infantskull.gumroad.com/l/classrelay-enrollment-tracker?utm_campaign=lesson-tally&amp;utm_medium=referral&amp;utm_source=offline-helpers" rel="noopener noreferrer" target="_blank">View Pro · $24 ↗</a></div></aside>
+</main>
+<footer class="frame bar"><span>Lesson Tally · Your records stay in this tab.</span><a href="https://pankov-d.github.io/attendance/index.html" download="Lesson-Tally.html">Save app for offline use ↓</a></footer>
+<script>(() => {
+  'use strict';
+
+  const headers = ['Student', 'Lesson', 'Attendance', 'Engagement'];
+  const statuses = new Map([
+    ['present', 'present'], ['p', 'present'], ['yes', 'present'], ['1', 'present'],
+    ['absent', 'absent'], ['a', 'absent'], ['no', 'absent'], ['0', 'absent'],
+    ['excused', 'excused'], ['e', 'excused']
+  ]);
+  const key = value => value.normalize('NFC').toLowerCase();
+  function fail(line, reason) {
+    throw new Error('Line ' + line + ': ' + reason);
+  }
+
+  function checkInput(text) {
+    if (typeof text !== 'string') fail(1, 'Paste a CSV or tab-separated table.');
+    // Stop at the first over-limit character without allocating another copy of a large paste.
+    let bytes = 0, line = 1, previous = '';
+    for (const char of text) {
+      const code = char.codePointAt(0);
+      if (code === 0) fail(line, 'Use UTF-8 plain text without null characters.');
+      bytes += code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4;
+      if (bytes > 1024 * 1024) fail(line, 'The entire input must fit within 1 MiB of UTF-8 text.');
+      if (char === '\r' || (char === '\n' && previous !== '\r')) line++;
+      previous = char;
+    }
+  }
+
+  // Keep the first physical line of each record, including after quoted newlines.
+  function* records(source) {
+    const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    let offset = 0, line = 1, delimiter;
+    while (offset < text.length) {
+      const start = line;
+      const fields = [];
+      if (!delimiter) {
+        // A valid header never has punctuation inside its field names.
+        const end = text.indexOf('\n', offset);
+        const header = text.slice(offset, end === -1 ? text.length : end);
+        if (/^ *$/.test(header)) {
+          offset += header.length + 1;
+          line++;
+          continue;
+        }
+        delimiter = header.match(/[,;\t]/)?.[0];
+        if (!delimiter) fail(line, 'Separate the four headers with commas, semicolons or tabs.');
+      }
+      while (true) {
+        while (text[offset] === ' ') offset++;
+        const quoted = text[offset] === '"';
+        let value = '';
+        if (quoted) {
+          offset++;
+          while (true) {
+            if (offset >= text.length) fail(start, 'A quoted field has no closing quote.');
+            const char = text[offset++];
+            if (char === '"') {
+              if (text[offset] !== '"') break;
+              offset++;
+            }
+            if (char === '\n') line++;
+            value += char;
+          }
+          while (text[offset] === ' ') offset++;
+          if (offset < text.length && text[offset] !== delimiter && text[offset] !== '\n') {
+            fail(line, 'Unexpected text after a closing quote.');
+          }
+        } else {
+          const begin = offset;
+          while (offset < text.length && text[offset] !== delimiter && text[offset] !== '\n') {
+            if (text[offset] === '"') fail(line, 'Unexpected quote. Wrap the entire field in quotes.');
+            offset++;
+          }
+          value = text.slice(begin, offset);
+        }
+        const separator = text[offset++];
+        if (fields.length || value || quoted || separator === delimiter) fields.push(value);
+        if (separator !== delimiter) break;
+        if (fields.length === 4) fail(start, 'Too many columns. Expected exactly four fields.');
+      }
+      line++;
+      if (!fields.length) continue;
+      if (fields.length !== 4) fail(start, 'Expected four fields. Include the separator for a blank score.');
+      yield { fields, line: start };
+    }
+  }
+
+  function tally() {
+    return { present: 0, absent: 0, excused: 0, rated: 0, score: 0 };
+  }
+
+  function identifier(value, name, line) {
+    // Validate before trimming so a hidden tab or line break cannot disappear silently.
+    if (/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufffe\uffff\ud800-\udfff]/u.test(value)) {
+      fail(line, name + ' contains a control character. Use a single line of printable text.');
+    }
+    const clean = value.trim();
+    if (!clean) fail(line, name + ' is required.');
+    if (clean.length > 120) fail(line, name + ' is too long. Use at most 120 characters.');
+    return clean;
+  }
+  function summarize({ present, absent, excused, rated, score }, missedZero) {
+    const eligible = present + absent;
+    const divisor = rated + (missedZero ? absent : 0);
+    return {
+      present, absent, excused, rated,
+      attendance: eligible ? present / eligible : null,
+      engagement: divisor ? score / divisor : null
+    };
+  }
+
+  function calculate(text, { missedZero = false } = {}) {
+    checkInput(text);
+    const students = new Map(), lessons = new Set(), totals = tally();
+    let columns, count = 0, headerLine = 1;
+    for (const { fields, line } of records(text)) {
+      if (!columns) {
+        headerLine = line;
+        const names = fields.map(name => key(name.trim()));
+        columns = headers.map(name => names.indexOf(key(name)));
+        if (columns.includes(-1)) fail(line, 'Use each header exactly once: ' + headers.join(', ') + '.');
+        continue;
+      }
+      if (++count > 10000) fail(line, 'The limit is 10,000 data rows per table.');
+      const student = identifier(fields[columns[0]], 'Student', line);
+      const lesson = identifier(fields[columns[1]], 'Lesson', line);
+      const status = statuses.get(key(fields[columns[2]].trim()));
+      const raw = fields[columns[3]].trim();
+      if (!status) fail(line, 'Attendance must be Present, Absent or Excused (P, A, E, Yes, No, 1 or 0).');
+      const studentKey = key(student), lessonKey = key(lesson);
+      if (!students.has(studentKey)) {
+        students.set(studentKey, { student, seen: new Map(), counts: tally() });
+      }
+      const entry = students.get(studentKey);
+      if (entry.seen.has(lessonKey)) {
+        fail(line, 'Duplicate student and lesson. The first entry is on line ' + entry.seen.get(lessonKey) + '.');
+      }
+      entry.seen.set(lessonKey, line);
+      lessons.add(lessonKey);
+      if (raw && status !== 'present') fail(line, 'Leave Engagement blank for Absent or Excused entries.');
+      const decimal = raw.replace(',', '.');
+      if (raw && !/^(?:0*[0-4](?:\.\d+)?|0*5(?:\.0+)?|\.\d+)$/.test(decimal)) {
+        fail(line, 'Engagement must be a decimal number from 0 to 5 or blank.');
+      }
+      for (const bucket of [entry.counts, totals]) {
+        bucket[status]++;
+        if (raw) {
+          bucket.rated++;
+          bucket.score += Number(decimal);
+        }
+      }
+    }
+    if (!columns) fail(1, 'Add a header row with ' + headers.join(', ') + '.');
+    if (!count) fail(headerLine + 1, 'Add at least one data row below the headers.');
+    const rows = Array.from(students.values(), ({ student, counts }) => ({
+      student, ...summarize(counts, missedZero)
+    }));
+    return { rows, totals: summarize(totals, missedZero), lessonCount: lessons.size };
+  }
+  globalThis.AttendanceCore = Object.freeze({ calculate });
+})();
+
+/* Standalone SpreadsheetML export. Text and numeric cells have separate writers. */
+(() => {
+  'use strict';
+  const ns = 'http://schemas.openxmlformats.org/';
+  const main = ns + 'spreadsheetml/2006/main';
+  const rel = ns + 'officeDocument/2006/relationships';
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+
+  // ZIP stored entries, fixed DOS date and no metadata or optional extra fields.
+  function pack(parts) {
+    const encoder = new TextEncoder();
+    const local = [], central = [];
+    let offset = 0, indexBytes = 0;
+    for (const [path, content] of parts) {
+      const name = encoder.encode(path);
+      const data = encoder.encode(xml + content);
+      let crc = 0xffffffff;
+      for (const byte of data) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+      const header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(12, 33, true);
+      h.setUint32(14, crc ^ 0xffffffff, true);
+      h.setUint32(18, data.length, true);
+      h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true);
+      const index = new Uint8Array(46), v = new DataView(index.buffer);
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      index.set(header.subarray(4), 6);
+      v.setUint32(42, offset, true);
+      local.push(header, name, data);
+      central.push(index, name);
+      offset += header.length + name.length + data.length;
+      indexBytes += index.length + name.length;
+    }
+    const end = new Uint8Array(22), v = new DataView(end.buffer);
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, parts.length, true);
+    v.setUint16(10, parts.length, true);
+    v.setUint32(12, indexBytes, true);
+    v.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + indexBytes + end.length);
+    let at = 0;
+    for (const block of [...local, ...central, end]) {
+      out.set(block, at);
+      at += block.length;
+    }
+    return out;
+  }
+
+  function literal(value) {
+    const s = String(value);
+    if (s.length > 32767) throw new RangeError('Cell text exceeds the Excel limit.');
+    // Escape literal SpreadsheetML escapes before inserting actual control codes.
+    return s.replace(/_(?=x[0-9a-f]{4}_)/gi, '_x005F_')
+      .replace(/[\x00-\x08\x0b-\x0d\x0e-\x1f\ufffe\uffff]/g,
+        c => '_x' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0') + '_')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function textCell(address, value, style) {
+    return '<c r="' + address + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' +
+      literal(value) + '</t></is></c>';
+  }
+  function numberCell(address, n, style, max) {
+    const start = '<c r="' + address + '" s="' + style + '"';
+    if (n === null && max) return start + '/>';
+    if (!Number.isFinite(n) || n < 0 || (max ? n > max : !Number.isSafeInteger(n))) {
+      throw new RangeError('Invalid number at ' + address);
+    }
+    return start + ' t="n"><v>' + n + '</v></c>';
+  }
+  function row(id, content, h) {
+    return '<row r="' + id + '" ht="' + h + '" customHeight="1">' + content + '</row>';
+  }
+  function sheet(widths, rows, filter) {
+    const columns = widths.map((w, j) => '<col min="' + (j + 1) + '" max="' + (j + 1) +
+      '" width="' + w + '" customWidth="1"/>').join('');
+    return '<worksheet xmlns="' + main + '"><dimension ref="A1:' +
+      String.fromCharCode(64 + widths.length) + rows.length + '"/>' +
+      '<sheetViews><sheetView showGridLines="0" workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
+      '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+      '<cols>' + columns + '</cols><sheetData>' + rows.join('') + '</sheetData>' +
+      (filter ? '<autoFilter ref="A1:G' + (rows.length - 1) + '"/>' : '') + '</worksheet>';
+  }
+  function styles() {
+    const font = (bold, color) => '<font>' + (bold ? '<b/>' : '') +
+      '<sz val="11"/><color rgb="FF' + color + '"/><name val="Calibri"/></font>';
+    const fill = color => '<fill><patternFill patternType="solid"><fgColor rgb="FF' +
+      color + '"/><bgColor indexed="64"/></patternFill></fill>';
+    const formats = [];
+    const format = (fontId, fillId, numberId, align = '') => {
+      formats.push('<xf numFmtId="' + numberId + '" fontId="' + fontId + '" fillId="' + fillId +
+        '" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1"' +
+        (align ? ' applyAlignment="1"><alignment ' + align + ' vertical="center"/></xf>' : '/>'));
+    };
+    format(0, 0, 0);
+    format(1, 2, 0, 'horizontal="left" indent="1"');
+    for (const [f, bg] of [[0, 0], [0, 3], [2, 4]]) {
+      format(f, bg, 49, 'horizontal="left" indent="1"');
+      for (const id of [1, 164, 2]) format(f, bg, id, 'horizontal="right" indent="1"');
+    }
+    format(0, 3, 0, 'horizontal="left" indent="1" wrapText="1"');
+    return '<styleSheet xmlns="' + main + '"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0%"/></numFmts>' +
+      '<fonts count="3">' + font(false, '203841') + font(true, 'FFFFFF') + font(true, '10483F') + '</fonts>' +
+      '<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      fill('153C45') + fill('F1F6F7') + fill('C7EADD') + '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="' + formats.length + '">' + formats.join('') + '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+  function summary(result) {
+    const headers = ['Student', 'Present', 'Absent', 'Excused', 'Rated', 'Attendance', 'Engagement'];
+    const rows = [row(1, headers.map((x, i) => textCell('ABCDEFG'[i] + '1', x, 1)).join(''), 28)];
+    function add(item, total) {
+      const i = rows.length + 1;
+      const style = total ? 10 : 2 + i % 2 * 4;
+      rows.push(row(i, textCell('A' + i, total ? 'Total' : item.student, style) +
+        numberCell('B' + i, item.present, style + 1) +
+        numberCell('C' + i, item.absent, style + 1) +
+        numberCell('D' + i, item.excused, style + 1) +
+        numberCell('E' + i, item.rated, style + 1) +
+        numberCell('F' + i, item.attendance, style + 2, 1) +
+        numberCell('G' + i, item.engagement, style + 3, 5), total ? 26 : 21));
+    }
+    for (const entry of result.rows) add(entry, false);
+    add(result.totals, true);
+    return sheet([34, 15, 15, 15, 14, 19, 20], rows, result.rows.length > 0);
+  }
+  function notes(result, missedZero) {
+    const rows = [row(1, textCell('A1', 'Field', 1) + textCell('B1', 'How to read this report', 1), 28)];
+    const definitions = [
+      ['Distinct lessons', result.lessonCount],
+      ['Student', 'The student code is stored as text. Leading zeros are preserved.'],
+      ['Present', 'Lessons attended, including lessons without an engagement rating.'],
+      ['Absent', 'Lessons missed without an excuse.'],
+      ['Excused', 'Excused lessons are excluded from attendance and engagement calculations.'],
+      ['Rated', 'Attended lessons with an engagement rating. A recorded zero is a rating.'],
+      ['Attendance', 'Present divided by the sum of Present and Absent.'],
+      ['Engagement', missedZero
+        ? 'Average of recorded ratings and one zero for each unexcused absence. Unrated attended lessons are excluded.'
+        : 'Average of recorded ratings. All absences and unrated attended lessons are excluded.'],
+      ['Empty cells', 'A blank percentage or average means no lessons qualify for that calculation.'],
+      ['Total', 'All students combined. Filtering or editing the sheet does not recalculate these exported values.']
+    ];
+    for (const [label, msg] of definitions) {
+      const i = rows.length + 1;
+      rows.push(row(i, textCell('A' + i, label, 10) +
+        (i === 2 ? numberCell('B2', msg, 7) : textCell('B' + i, msg, 14)), 42));
+    }
+    return sheet([25, 82], rows, false);
+  }
+  function relations(links) {
+    return '<Relationships xmlns="' + ns + 'package/2006/relationships">' +
+      links.map(([type, target], i) => '<Relationship Id="rId' + (i + 1) + '" Type="' +
+        rel + '/' + type + '" Target="' + target + '"/>').join('') + '</Relationships>';
+  }
+  function build(result, { missedZero = false } = {}) {
+    if (result.rows.length > 1048574) throw new RangeError('Too many students for Excel.');
+    const types = '<Types xmlns="' + ns + 'package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      [['workbook', 'sheet.main'], ['styles', 'styles'], ['worksheets/sheet1', 'worksheet'], ['worksheets/sheet2', 'worksheet']]
+        .map(([path, kind]) => '<Override PartName="/xl/' + path + '.xml" ContentType="' + mime + kind + '+xml"/>').join('') +
+      '</Types>';
+    const workbook = '<workbook xmlns="' + main + '" xmlns:r="' + rel + '">' +
+      '<bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      '<sheet name="Summary" sheetId="1" r:id="rId1"/><sheet name="Notes" sheetId="2" r:id="rId2"/>' +
+      '</sheets></workbook>';
+    return pack([
+      ['[Content_Types].xml', types],
+      ['_rels/.rels', relations([['officeDocument', 'xl/workbook.xml']])],
+      ['xl/workbook.xml', workbook],
+      ['xl/_rels/workbook.xml.rels', relations([['worksheet', 'worksheets/sheet1.xml'],
+        ['worksheet', 'worksheets/sheet2.xml'], ['styles', 'styles.xml']])],
+      ['xl/styles.xml', styles()],
+      ['xl/worksheets/sheet1.xml', summary(result)],
+      ['xl/worksheets/sheet2.xml', notes(result, missedZero)]
+    ]);
+  }
+  globalThis.AttendanceExcel = Object.freeze({ build });
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const fields = ['student','present','absent','excused','attendance','engagement'];
+  const labels = ['Student','Present','Absent','Excused','Attendance','Engagement'];
+  const template = 'Student,Lesson,Attendance,Engagement';
+  const sample = [template];
+  for (const [code,scores] of [['L01','5445'],['L02','34A5'],['L03','55E5'],['L04','A3A4'],['L05','4434']]) {
+    [...scores].forEach((value,i)=>sample.push([code,'W'+(i+1),isNaN(Number(value))?value:'P',isNaN(Number(value))?'':value].join(',')));
+  }
+  const example = sample.join('\n');
+  const limit=12;
+  let result=null, start=0, version=0, printing=false;
+  const settings = () => ({missedZero:$('zero').checked});
+  const format = (n,k) => n===null ? '—' : k==='attendance' ? (100*n).toFixed(1)+'%' : k==='engagement' ? n.toFixed(2) : String(n);
+  function renderRows(all=false){
+    const body=$('rows');
+    body.replaceChildren();
+    $('pager').hidden=true;
+    if(!result)return;
+    const total=result.rows.length;
+    const show = all?result.rows:result.rows.slice(start,start+limit);
+    const group=document.createDocumentFragment();
+    for(const row of show){
+      const tr=document.createElement('tr');
+      fields.forEach((key,i)=>{
+        const cell=document.createElement(i===0?'th':'td');
+        if(!i)cell.scope='row';
+        cell.dataset.label=labels[i];
+        if(key==='attendance' && row[key]!==null) {
+          const bar=document.createElement('meter');
+          bar.min=0;bar.max=1;bar.value=row[key];bar.setAttribute('aria-hidden','true');
+          cell.append(bar);
+        }
+        cell.append(document.createTextNode(format(row[key],key)));
+        tr.append(cell);
+      });
+      group.append(tr);
+    }
+    body.append(group);
+    $('pager').hidden=all||total<=limit;
+    $('page').textContent=(start+1)+'–'+Math.min(start+limit,total)+' of '+total;
+    $('prev').disabled=start===0;
+    $('next').disabled=start+limit>=total;
+  }
+  function update(message=''){
+    start=0;
+    result=null;
+    const {missedZero}=settings();
+    $('policy').textContent=missedZero?'Absent counts as 0. Unscored visits and excused lessons are excluded.':'Only scored visits count toward engagement. Absences are excluded.';
+    const empty=!$('source').value.trim();
+    $('empty').hidden=!empty;
+    if(!empty&&!message){
+      try{result=AttendanceCore.calculate($('source').value,{missedZero});}
+      catch(e){message=e.message;}
+    }
+    $('error').hidden=!message;
+    $('error').textContent=message;
+    $('source').setAttribute('aria-invalid',message?'true':'false');
+    $('report').hidden=!result;
+    $('download').disabled=!result;
+    $('print').disabled=!result||result.rows.length>500;
+    $('print').hidden=!!result&&result.rows.length>500;
+    $('amount').textContent=result?[result.rows.length+' student'+(result.rows.length===1?'':'s'),result.lessonCount+' lesson'+(result.lessonCount===1?'':'s')].join(' · '):'';
+    const t=result?.totals;
+    $('rate').textContent=t?format(t.attendance,'attendance'):'—';
+    $('avg').textContent=t?format(t.engagement,'engagement'):'—';
+    $('rateNote').textContent=t?t.present+' of '+(t.present+t.absent)+' eligible visits':'';
+    $('avgNote').textContent=t?'Out of 5 · '+t.rated+' rated'+(missedZero?' + '+t.absent+' missed':''):'';
+    renderRows();
+  }
+  function replace(text,label){
+    version++;
+    $('source').value=text;
+    $('origin').textContent=label;
+    $('source').scrollTop=0;
+    $('source').scrollLeft=0;
+    update();
+  }
+  function mayReplace(){
+    const s=$('source').value.trim();
+    return !s||s===example||s===template||confirm('Replace these records? Download your report first if you need it.');
+  }
+  function save(data,type,name){
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    const link=document.createElement('a');
+    link.href=url;link.download=name;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  $('source').addEventListener('input',()=>{
+    version++;
+    $('origin').textContent='Edited here';
+    update();
+  });
+  // Insert large clipboard ranges in a single edit instead of laying out every line.
+  $('source').addEventListener('paste',e=>{
+    const data=e.clipboardData?.getData('text/plain');
+    if(!data || data.length<8192)return;
+    e.preventDefault();
+    const field=e.currentTarget;
+    if(data.length>1048576||new TextEncoder().encode(data).length>1048576){
+      $('error').hidden=false;
+      $('error').textContent='Paste cancelled. Choose up to 1 MiB of records at a time.';
+      return;
+    }
+    field.setRangeText(data,field.selectionStart,field.selectionEnd,'end');
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  $('source').addEventListener('focus',()=>{if($('origin').textContent==='Example')$('source').select()});
+  $('zero').addEventListener('change',()=>update());
+  $('sample').onclick=()=>{if(mayReplace())replace(example,'Example')};
+  $('clear').onclick=()=>{if(mayReplace()){replace('','Blank');$('source').focus()}};
+  $('choose').onclick=()=>$('file').click();
+  $('file').onchange=async e=>{
+    const f=e.target.files[0];
+    e.target.value='';
+    if(!f)return;
+    const key=++version;
+    try{
+      if(f.size>1048576)throw Error('Choose a file up to 1 MiB.');
+      if(!/\.(csv|tsv|txt)$/i.test(f.name))throw Error('Choose CSV, TSV or TXT. For XLSX, copy the cells from Excel instead.');
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      AttendanceCore.calculate(text,settings());
+      if(key===version && mayReplace())replace(text,'Loaded from file');
+    }catch(err){
+      if(key!==version)return;
+      const reason=err instanceof TypeError?'Save your file as UTF-8 before importing.':err.message;
+      $('error').hidden=false;
+      $('error').textContent='File not loaded. '+reason+' The previous records are still shown.';
+    }
+  };
+  $('prev').onclick=()=>{start=Math.max(0,start-limit);renderRows()};
+  $('next').onclick=()=>{if(result && start+limit<result.rows.length){start+=limit;renderRows()}};
+  $('template').onclick=()=>save('\ufeff'+example.replace(/\n/g,'\r\n')+'\r\n','text/csv;charset=utf-8','Lesson-Tally-sample.csv');
+  $('download').onclick=()=>{
+    if(!result)return;
+    try{
+      save(AttendanceExcel.build(result,settings()),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Lesson-Tally.xlsx');
+    }catch{ $('error').hidden=false;$('error').textContent='Could not build the workbook. Try a smaller set of rows.' }
+  };
+  $('print').onclick=()=>{if(result&&result.rows.length<=500)window.print()};
+  window.addEventListener('beforeprint',()=>{if(result&&!printing){printing=true;renderRows(true)}});
+  window.addEventListener('afterprint',()=>{if(printing){printing=false;renderRows()}});
+  replace(example,'Example');
+})();
+</script>
+</body>
+</html>
