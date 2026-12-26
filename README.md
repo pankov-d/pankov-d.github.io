@@ -4,12 +4,19 @@ Check a supplier catalog, rename product photos or prepare a class report. Each 
 
 | Task | Try the example | Download for offline use |
 | --- | --- | --- |
+| Compare order quantities with available stock | [Order Check](https://pankov-d.github.io/order-check/) | [Order-Check.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/order-check-v1.0.0/Order-Check.html) |
 | Rename product photos using two spreadsheet columns | [SKU Photo Rename](https://pankov-d.github.io/sku-rename/) | [SKU-Photo-Rename.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/sku-photo-rename-v1.0.0/SKU-Photo-Rename.html) |
 | Check product codes against image filenames | [SKU Photo Check](https://pankov-d.github.io/sku-check/) | [SKU-Photo-Check.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/spreadsheet-tools-v1.0.0/SKU-Photo-Check.html) |
 | Calculate attendance and export a class report | [Lesson Tally](https://pankov-d.github.io/attendance/) | [Lesson-Tally.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/spreadsheet-tools-v1.0.0/Lesson-Tally.html) |
 | Remove repeated or excluded numeric IDs and split a CSV | [ID Sieve](https://pankov-d.github.io/id-sieve/) | [ID-Sieve.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/spreadsheet-tools-v1.0.0/ID-Sieve.html) |
 
 Open a downloaded HTML file in your desktop browser. Save your output before closing the tab. Find version details in [Releases](https://github.com/pankov-d/pankov-d.github.io/releases).
+
+## Check an order before sending it
+
+[Open the 30-line order](https://pankov-d.github.io/order-check/). Lines 1 and 7 ask for the same SKU. Combine the two quantities, reduce two orders to available stock and omit two items that cannot be filled. Choose **Download Excel** to see 26 SKUs on the Order sheet and all 28 decisions on the Review sheet.
+
+Select **Use my data** to clear the example. For each list, copy two columns without a header from a spreadsheet, SKU followed by whole units. Use one stock row per SKU and up to 2,000 rows per list. The comparison uses the quantities you paste. It does not reserve stock.
 
 ## Keep the first order across Excel sheets
 
@@ -65,4 +72,4 @@ Set **IDs per CSV** to 2. The ZIP contains three files with two, two and one ID 
 - [ClassRelay](https://pankov-d.github.io/offline-helpers/classes/) tracks enrollment and payment balances.
 - [Handoff Sheet](https://pankov-d.github.io/handoff-sheet/) turns an n8n workflow export into a printable setup guide.
 
-[Browse all 14 free tools](https://pankov-d.github.io/). Some have optional paid editions.
+[Browse all 15 free tools](https://pankov-d.github.io/). Some have optional paid editions.

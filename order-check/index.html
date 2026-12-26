@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bMmPnTPhxle0AYDk2VFrwpyGwJkvW2dIC/55q5NBvag='; style-src 'sha256-/jOQuolJmN+yDeustTvWiovJH7I81xWy/Dg8Q9WiTqA='; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Check order quantities against stock. Find repeated SKUs, shortages and unknown items before you download a checked Excel order and review sheet. Free, runs locally.">
+<link rel="canonical" href="https://pankov-d.github.io/order-check/">
+<link rel="icon" href="data:,">
+<title>Order Check — Compare an order with stock by SKU | Offline Helpers</title>
+<style>:root{color-scheme:light;--green:#143f34;--ink:#172e29;--soft:#51635e;--line:#dce1db;--mint:#e8f4eb;--paper:#f6f7f2;--lemon:#cef78d;--amber:#884309;--cream:#fff0d6;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,ul{margin:0}
+::selection{background:#d6f1b3;color:var(--green)}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,a,summary{touch-action:manipulation}
+button,.pro{border:1px solid #c9d2cd;background:white;color:var(--green);border-radius:8px;font:inherit;font-weight:650;font-size:14px;cursor:pointer;min-height:40px;padding:8px 14px;transition:background .1s}
+button:hover:enabled,.pro:hover{background:#eff6ef;border-color:#75948a}
+button:disabled{background:#f0f2ed;border-color:#dbe0d9;color:#65716c;cursor:not-allowed}
+button.primary:enabled{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled{background:#235c4a}
+:focus-visible{outline:3px solid #32785e;outline-offset:3px}
+.wrap{max-width:1224px;margin:auto;padding:0 32px}
+.top,.pair,.hero,.sample,aside,.downloads{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line)}
+.top{min-height:68px}
+.brand,#save,.private{display:inline-flex;align-items:center;text-decoration:none;gap:9px;font-weight:650}
+.brand{font-size:17px;letter-spacing:-.4px}
+#save,.private{font-size:14px}
+#save:hover{text-decoration:underline}
+.hero{margin:31px 0 24px;align-items:end}
+h1{font-size:clamp(38px,4.6vw,58px);letter-spacing:-.048em;line-height:1.04;font-weight:720;color:var(--green)}
+.hero p{margin-top:10px;font-size:17px;color:var(--soft)}
+.private{flex:none;font-weight:500;gap:6px;color:var(--soft);padding-bottom:2px}
+.sample{background:var(--green);color:#fff;border-radius:13px;margin-bottom:18px;padding:13px 18px 13px 22px}
+.sample b{color:var(--lemon);margin-right:10px}
+#start{background:var(--lemon);border-color:transparent;white-space:nowrap}
+#start:hover{background:#e2ffb5}
+#start span{margin-left:7px}
+.workspace{display:grid;grid-template-columns:minmax(296px,29fr) minmax(0,71fr);gap:18px;align-items:start}
+.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 3px #25483405}
+.input,.summary,#empty{padding:22px}
+h2{font-size:20px;letter-spacing:-.55px;line-height:1.3}
+small,.hint,.sub,details p,#totals,#message,aside p{color:var(--soft);font-size:14px}
+small,.sub,details p{font-size:13px}
+.hint,#message{margin:8px 0 18px}
+#message.error{background:var(--cream);padding:14px;color:#793500;border-radius:8px;overflow-wrap:anywhere}
+label{font-weight:620;font-size:14px}
+.link{background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0;min-height:32px}
+textarea{display:block;max-width:100%;width:100%;margin:7px 0 18px;resize:vertical;min-height:88px;padding:11px 14px;tab-size:14;border:1px solid #afbeb6;border-radius:9px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink)}
+textarea:read-only{background:#f7f9f5;border-color:#dae1da}
+#check{width:100%;margin-bottom:14px;min-height:44px}
+summary{font-size:14px;cursor:pointer;color:var(--green);font-weight:600;line-height:28px}
+details p{margin:8px 0}
+#totals{margin-top:4px;font-variant-numeric:tabular-nums}
+#state,.flag{border-radius:6px;background:var(--cream);color:var(--amber);font-size:13px;font-weight:600;padding:5px 9px}
+#state{white-space:nowrap}
+.flag{font-size:12px;display:inline-block;padding:3px 7px}
+#state.done,.accepted,.ok{color:#1b6144;background:var(--mint)}
+.controls,.grid,.export,#pages{padding-inline:22px}
+.controls{display:flex;gap:20px}
+.controls button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--soft);font-size:14px;padding:0 1px 9px;min-height:39px}
+.controls [aria-pressed=true]{border-bottom-color:var(--green);color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.3fr);gap:10px;align-items:center;border-top:1px solid #e6e9e3;overflow-wrap:anywhere}
+.grid>:last-child{text-align:right}
+.headings{background:#f6f8f4;padding-block:10px;font-size:12px;color:var(--soft);font-weight:600}
+ul{list-style:none;padding:0;font-variant-numeric:tabular-nums}
+li.grid{padding-block:11px;min-height:67px}
+.sku{font:600 14px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+li small{display:block;font-size:12px}
+.flags{display:flex;flex-wrap:wrap;gap:3px}
+li button{font-size:13px;font-weight:600;min-height:38px;line-height:1.25;padding:6px 11px;border-color:#93b5a5}
+li .undo{display:inline-block;border:0;background:transparent;text-decoration:underline;padding-inline:5px;color:var(--soft)}
+.unit{display:none}
+#pages{padding-block:12px;border-top:1px solid var(--line)}
+.export{background:#f9fbf7;border-radius:0 0 15px 15px;border-top:1px solid var(--line);padding-block:16px}
+#note{font-weight:550;font-size:14px;overflow-wrap:anywhere}
+.downloads{justify-content:start;gap:8px;margin:12px 0 8px}
+aside{padding:25px 3px 42px;gap:18px}
+aside h2{font-size:17px;margin-bottom:4px}
+.pro{flex:none;text-decoration:none}
+@media(max-width:1060px){.wrap{padding-inline:20px}.input,.summary,.grid,.controls,.export,#pages{padding-inline:16px}.workspace{gap:14px;grid-template-columns:270px minmax(0,1fr)}.grid{gap:7px}.hero p{font-size:16px}.hero{align-items:start;flex-direction:column;gap:9px}.private{font-size:13px}}
+@media(max-width:890px){.workspace{grid-template-columns:1fr}.input{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.input>*{grid-column:1/-1}.input>.pair:nth-of-type(2),#stock{grid-column:1}#order{grid-column:2;grid-row:4}.input>.pair:nth-of-type(3){grid-column:2;grid-row:3}textarea{height:104px}.sample span{display:block}#start span{display:inline}.sample{font-size:14px}.hero{margin:22px 0 18px}.summary{padding-block:17px}}
+@media(max-width:640px){.wrap{padding-inline:12px}.top{min-height:57px}.brand{font-size:14px;gap:6px}.brand svg{width:25px}#save{font-size:12px;gap:4px}.sample,aside{flex-direction:column;align-items:stretch}.sample{padding:14px 16px;margin-bottom:12px;gap:10px}.pro{text-align:center}.hero p{font-size:15px}h2{font-size:18px}.input{display:block;padding:15px}.hint{margin-bottom:12px}textarea{height:88px;margin-bottom:12px;font-size:16px}.headings{display:none}.summary{align-items:start;flex-wrap:wrap;gap:8px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}li.grid{padding-block:15px}.flags{grid-column:1/-1;grid-row:2}.decision{grid-row:1;grid-column:2;align-self:start}.unit{display:inline;color:var(--soft);font-size:13px;margin-right:5px}li button{min-height:42px}.controls button{min-height:44px}.downloads{flex-wrap:wrap}.downloads button{flex:auto;min-height:44px;padding-inline:8px}.controls,.grid,.summary,.export,#pages{padding-inline:15px}.export{padding-block:15px}#pages button{font-size:13px;padding-inline:8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap top">
+<a class="brand" href="https://pankov-d.github.io/" rel="noreferrer">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<rect width="32" height="32" rx="9" fill="#143F34"/>
+<path d="M7 10.5 16 6l9 4.5-9 4.6z" fill="#CEF78D"/>
+<path d="m7 16 9 4.6 9-4.6M7 21l9 4.6 9-4.6" stroke="#CEF78D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.15"/>
+</svg> Offline Helpers</a>
+<a id="save" href="./index.html" download="Order-Check.html">Save offline copy <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+</div>
+</header>
+<main class="wrap">
+<div class="hero">
+<div><h1>Order Check</h1>
+<p>Catch stock shortages, repeated SKUs and unknown items before you send an order.</p></div>
+<span class="private"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.65" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V5.8a3.5 3.5 0 0 1 7 0V8M10 11v4"/></svg> Your lists stay on this device</span>
+</div>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<section class="sample" id="sample">
+<p><b>30-line example</b> <span>Try the five decisions below, or paste your own lists.</span></p>
+<button id="start">Use my data <span aria-hidden="true">→</span></button>
+</section>
+<div class="workspace">
+<section class="panel input">
+<div class="pair"><h2>Source lists</h2><button class="link" id="demo" hidden>Load example</button></div>
+<p class="hint">Copy two columns from Excel or Sheets without headers. Put the SKU first.</p>
+<div class="pair"><label for="stock">Stock on hand</label><small id="stockCount"></small></div>
+<textarea id="stock" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" aria-label="Stock on hand, SKU and available quantity" placeholder="SKU      Available" readonly></textarea>
+<div class="pair"><label for="order">Customer order</label><small id="orderCount"></small></div>
+<textarea id="order" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" aria-label="Customer order, SKU and requested quantity" placeholder="SKU      Requested" readonly></textarea>
+<button id="check" class="primary" hidden>Check order</button>
+<details>
+<summary>Format &amp; limits</summary>
+<p>Use a single tab between SKU and quantity. Paste up to 2,000 nonempty rows per list. Blank lines count toward the line numbers.</p>
+<p>Use whole numbers up to 999,999 per line. Only stock can be zero. Give each stock SKU one row. Order rows may repeat.</p>
+<p>SKUs are case sensitive. Outer spaces are trimmed. Use up to 256 characters. Remove invisible marks, double quotes and leading =, +, - (hyphen), @ or apostrophes.</p>
+<p>Each edit resets your decisions. This tool uses the pasted stock snapshot. It cannot reserve inventory or send an order. Save your results before closing the page.</p>
+</details>
+</section>
+<section class="panel review" aria-label="Review order" id="review">
+<div id="empty" hidden><h2>Review order</h2><p id="message" role="status"></p></div>
+<div id="output" hidden>
+<div class="pair summary"><div><h2 id="heading" tabindex="-1">Review order</h2><p id="totals"></p></div><div id="state" role="status"></div></div>
+<div class="controls" role="group" aria-label="Show items">
+<button id="issues" aria-pressed="true">Checks</button><button id="all" aria-pressed="false">All items</button>
+</div>
+<div class="grid headings" aria-hidden="true"><span>SKU / order line</span><span>Ordered</span><span>In stock</span><span>Check</span><span>Decision</span></div>
+<ul id="rows"></ul>
+<div id="pages" class="pair" hidden><button id="back">Previous</button><small id="page"></small><button id="next">Next</button></div>
+<div class="export">
+<p id="note"></p>
+<div class="downloads"><button id="xlsx" class="primary" disabled>Download Excel</button><button id="tsv" disabled>Order TSV</button></div>
+<p class="sub">Excel includes the order and a review sheet. TSV has two columns without headers. Import SKU as text to keep leading zeros.</p>
+</div>
+</div>
+</section>
+</div>
+<aside>
+<div><h2>Stock in several files?</h2>
+<p><a href="https://pankov-d.github.io/offline-helpers/merge/" target="_blank" rel="noopener noreferrer">Try SheetStitch</a> to align two exports by column name. The Pro edition handles up to 40 files and flags repeated rows.</p></div>
+<a class="pro" href="https://infantskull.gumroad.com/l/sheetstitch-csv-merger?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">SheetStitch Pro · $19 ↗</a>
+</aside>
+</main>
+<script>(function () {
+  "use strict";
+
+  const MAX_ROWS = 2000;
+  const MAX_UNITS = 999999;
+  const unsafeText = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}]/u;
+
+  function checkSku(sku, where) {
+    if (typeof sku !== "string" || !sku.trim()) {
+      throw new Error(`${where}: SKU is missing.`);
+    }
+    if (sku.length > 256) throw new Error(`${where}: keep the SKU within 256 characters.`);
+    if (unsafeText.test(sku) || sku !== sku.trim()) {
+      throw new Error(`${where}: remove control characters, invisible marks or outer spaces from the SKU.`);
+    }
+    // Test compatibility forms for spreadsheet safety, never for SKU matching.
+    if (/^[=+@'-]/.test(sku.normalize("NFKC").trimStart()) || sku.includes('"')) {
+      throw new Error(`${where}: SKU cannot start with =, +, -, @ or an apostrophe, or contain double quotes.`);
+    }
+  }
+
+  function readList(text, label, min, add) {
+    if (typeof text !== "string") throw new TypeError(`${label}: expected pasted text.`);
+    const lines = text.replace(/^\uFEFF/, "").split(/\r\n|[\r\n]/);
+    let count = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const where = `${label} line ${i + 1}`;
+      if (/^[\p{Zs}]*$/u.test(line)) continue;
+      if (++count > MAX_ROWS) throw new Error(`${where}: maximum ${MAX_ROWS} rows per list.`);
+      const fields = line.split("\t");
+      if (fields.length !== 2) {
+        throw new Error(`${where}: expected two columns separated by one tab (SKU and quantity).`);
+      }
+      if (unsafeText.test(fields[0]) || unsafeText.test(fields[1])) {
+        throw new Error(`${where}: remove control characters or invisible marks.`);
+      }
+      const sku = fields[0].trim();
+      checkSku(sku, where);
+      const digits = fields[1].trim();
+      if (!digits) throw new Error(`${where}: quantity is missing.`);
+      const units = /^[0-9]+$/.test(digits) ? Number(digits) : NaN;
+      if (!Number.isSafeInteger(units) || units < min || units > MAX_UNITS) {
+        throw new Error(`${where}: quantity must be a whole number from ${min} to ${MAX_UNITS} (digits only, no headers).`);
+      }
+      add(sku, units, i + 1);
+    }
+    if (!count) throw new Error(`${label}: paste at least one row of SKU and quantity.`);
+    return count;
+  }
+
+  function review(stockText, orderText) {
+    const stock = new Map();
+    const stockCount = readList(stockText, "Stock", 0, (sku, units, line) => {
+      const prior = stock.get(sku);
+      if (prior) {
+        throw new Error(`Stock line ${line}: duplicate SKU, first seen on line ${prior.line}. Combine the stock rows first.`);
+      }
+      stock.set(sku, { units, line });
+    });
+
+    const orders = new Map();
+    const orderCount = readList(orderText, "Order", 1, (sku, units, line) => {
+      const entry = orders.get(sku) || { sku, lines: [], requested: 0 };
+      entry.lines.push(line);
+      entry.requested += units;
+      orders.set(sku, entry);
+    });
+
+    const rows = Array.from(orders.values(), ({ sku, lines, requested }) => {
+      const available = stock.get(sku)?.units ?? null;
+      const proposed = Math.min(requested, available ?? 0);
+      const status = available === null ? "unknown" : proposed < requested ? "short" : "ready";
+      return { sku, lines, requested, available, proposed, duplicate: lines.length > 1, status };
+    });
+    return { rows, orderCount, stockCount };
+  }
+
+  function exportTSV(rows) {
+    const output = [];
+    for (const [index, { sku, proposed }] of rows.entries()) {
+      const where = `Export row ${index + 1}`;
+      checkSku(sku, where);
+      if (!Number.isSafeInteger(proposed) || proposed < 0 || proposed > MAX_UNITS) {
+        throw new Error(`${where}: invalid proposed quantity.`);
+      }
+      if (proposed > 0) output.push(`${sku}\t${proposed}`);
+    }
+    return output.join("\n");
+  }
+
+  globalThis.OrderCheck = Object.freeze({ review, exportTSV });
+})();
+
+/* Order Check. Standalone XLSX export for already approved rows. */
+(() => {
+  'use strict';
+  const ns = 'http://schemas.openxmlformats.org/';
+  const main = ns + 'spreadsheetml/2006/main';
+  const rel = ns + 'officeDocument/2006/relationships';
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+
+  // ZIP stored entries, fixed DOS date and no metadata or optional extra fields.
+  function pack(parts) {
+    const encoder = new TextEncoder();
+    const local = [], central = [];
+    let offset = 0, indexBytes = 0;
+    for (const [path, content] of parts) {
+      const name = encoder.encode(path);
+      const data = encoder.encode(xml + content);
+      let crc = 0xffffffff;
+      for (const byte of data) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+      const header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(12, 33, true);
+      h.setUint32(14, crc ^ 0xffffffff, true);
+      h.setUint32(18, data.length, true);
+      h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true);
+      const index = new Uint8Array(46), v = new DataView(index.buffer);
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      index.set(header.subarray(4), 6);
+      v.setUint32(42, offset, true);
+      local.push(header, name, data);
+      central.push(index, name);
+      offset += header.length + name.length + data.length;
+      indexBytes += index.length + name.length;
+    }
+    const end = new Uint8Array(22), v = new DataView(end.buffer);
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, parts.length, true);
+    v.setUint16(10, parts.length, true);
+    v.setUint32(12, indexBytes, true);
+    v.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + indexBytes + end.length);
+    let at = 0;
+    for (const block of [...local, ...central, end]) {
+      out.set(block, at);
+      at += block.length;
+    }
+    return out;
+  }
+
+  function literal(value) {
+    if (typeof value !== 'string') throw new TypeError('Expected a text field.');
+    if (value.length > 32767) throw new RangeError('Cell text exceeds the Excel limit.');
+    // Preserve literal escape sequences, then encode disallowed XML code points.
+    return value.replace(/_(?=x[0-9a-f]{4}_)/gi, '_x005F_')
+      .replace(/[\x00-\x08\x0b-\x0d\x0e-\x1f\ufffe\uffff]/g,
+        c => '_x' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0') + '_')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function sheet(headers, widths, rows) {
+    const letters = 'ABCDEF';
+    const limits = 'A1:' + letters[headers.length - 1] + (rows.length + 1);
+    const columns = widths.map((w, j) => '<col min="' + (j + 1) + '" max="' +
+      (j + 1) + '" width="' + w + '" customWidth="1"/>').join('');
+
+    function addRow(i, values) {
+      const cells = values.map((value, j) => {
+        const cell = '<c r="' + letters[j] + i + '" s="';
+        if (typeof value === 'string') {
+          const style = i === 1 ? 1 : 2 + i % 2;
+          return cell + style + '" t="inlineStr"><is><t xml:space="preserve">' +
+            literal(value) + '</t></is></c>';
+        }
+        const numeric = cell + (4 + i % 2) + '"';
+        if (value === null) return numeric + '/>';
+        if (!Number.isSafeInteger(value) || value < 0) throw new RangeError('Invalid quantity.');
+        return numeric + ' t="n"><v>' + value + '</v></c>';
+      }).join('');
+      return '<row r="' + i + '"' + (i === 1 ? ' ht="28" customHeight="1"' : '') + '>' + cells + '</row>';
+    }
+    const data = [addRow(1, headers)];
+    for (const row of rows) data.push(addRow(data.length + 1, row));
+    return '<worksheet xmlns="' + main + '"><dimension ref="' + limits + '"/>' +
+      '<sheetViews><sheetView showGridLines="0" workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
+      '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="19"/><cols>' + columns + '</cols><sheetData>' +
+      data.join('') + '</sheetData><autoFilter ref="' + limits + '"/></worksheet>';
+  }
+
+  function styles() {
+    const font = (bold, color) => '<font>' + (bold ? '<b/>' : '') +
+      '<sz val="11"/><color rgb="FF' + color + '"/><name val="Calibri"/></font>';
+    const fill = color => '<fill><patternFill patternType="solid"><fgColor rgb="FF' +
+      color + '"/><bgColor indexed="64"/></patternFill></fill>';
+    const normal = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
+    const format = (fontId, fillId, numeric = false) =>
+      '<xf numFmtId="' + (numeric ? 1 : 49) + '" fontId="' + fontId + '" fillId="' + fillId +
+      '" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1">' +
+      '<alignment horizontal="' + (numeric ? 'right' : 'left') +
+      '" vertical="center" indent="1" wrapText="' + (numeric ? 0 : 1) + '"/></xf>';
+    return '<styleSheet xmlns="' + main + '">' +
+      '<fonts count="2">' + font(false, '203841') + font(true, 'FFFFFF') + '</fonts>' +
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      fill('153C45') + fill('EFF6F5') + '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1">' + normal + '</cellStyleXfs>' +
+      '<cellXfs count="6">' + normal + format(1, 2) + format(0, 0) + format(0, 3) +
+      format(0, 0, true) + format(0, 3, true) + '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function relations(links) {
+    return '<Relationships xmlns="' + ns + 'package/2006/relationships">' +
+      links.map(([type, target], i) => '<Relationship Id="rId' + (i + 1) + '" Type="' +
+        rel + '/' + type + '" Target="' + target + '"/>').join('') + '</Relationships>';
+  }
+
+  function decision(row) {
+    const prefix = row.duplicate ? 'Merged duplicate lines. ' : '';
+    if (row.available === null) return prefix + 'Excluded (unknown SKU)';
+    if (row.available === 0) return prefix + 'Excluded (out of stock)';
+    if (row.proposed < row.requested) return prefix + 'Reduced to available stock';
+    return prefix + 'Kept requested quantity';
+  }
+
+  function build(rows) {
+    const order = [], review = [];
+    for (const row of rows) {
+      const { sku, lines, requested, available, proposed } = row;
+      if (proposed > 0) order.push([sku, proposed]);
+      review.push([sku, lines.join(', '), requested, available, proposed, decision(row)]);
+    }
+    const types = '<Types xmlns="' + ns + 'package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      [['workbook', 'sheet.main'], ['styles', 'styles'],
+       ['worksheets/sheet1', 'worksheet'], ['worksheets/sheet2', 'worksheet']]
+        .map(([path, kind]) => '<Override PartName="/xl/' + path + '.xml" ContentType="' + mime + kind + '+xml"/>').join('') +
+      '</Types>';
+    const workbook = '<workbook xmlns="' + main + '" xmlns:r="' + rel + '">' +
+      '<bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      '<sheet name="Order" sheetId="1" r:id="rId1"/>' +
+      '<sheet name="Review" sheetId="2" r:id="rId2"/></sheets></workbook>';
+    return pack([
+      ['[Content_Types].xml', types],
+      ['_rels/.rels', relations([['officeDocument', 'xl/workbook.xml']])],
+      ['xl/workbook.xml', workbook],
+      ['xl/_rels/workbook.xml.rels', relations([
+        ['worksheet', 'worksheets/sheet1.xml'], ['worksheet', 'worksheets/sheet2.xml'], ['styles', 'styles.xml']
+      ])],
+      ['xl/styles.xml', styles()],
+      ['xl/worksheets/sheet1.xml', sheet(['SKU', 'Quantity'], [32, 16], order)],
+      ['xl/worksheets/sheet2.xml', sheet(
+        ['SKU', 'Order lines', 'Requested', 'In stock', 'Final', 'Decision'],
+        [30, 23, 18, 15, 15, 52], review)]
+    ]);
+  }
+  globalThis.OrderExcel = Object.freeze({ build });
+})();
+
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const stock = byId("stock"), order = byId("order");
+  const pageSize = 20;
+  const approved = new Set();
+  const flagged = r => r.duplicate || r.status !== "ready";
+  let result, checks, page, onlyChecks, sample;
+  const node = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  const quantity = n => n.toLocaleString("en-US");
+  const count = (n, term) => quantity(n) + " " + term + (n === 1 ? "" : "s");
+  const sum = (rows, key) => quantity(rows.reduce((a,r) => a + r[key], 0));
+
+  function reset(message = "Paste both lists and select Check order. You’ll see the rows that need a decision here.", error = false) {
+    approved.clear();
+    result = null;
+    checks = [];
+    page = 0;
+    for (const field of [stock, order]) {
+      const n = field.value.split("\n").filter(s => s.trim()).length;
+      byId(field.id + "Count").textContent = count(n, "row");
+    }
+    byId("rows").replaceChildren();
+    byId("output").hidden = true;
+    byId("empty").hidden = false;
+    byId("message").textContent = message;
+    byId("message").classList.toggle("error", error);
+    byId("tsv").disabled = byId("xlsx").disabled = true;
+  }
+  function review() {
+    reset();
+    try {
+      const data = OrderCheck.review(stock.value, order.value);
+      result = data;
+      checks = result.rows.filter(flagged);
+      onlyChecks = checks.length > 0;
+      byId("issues").disabled = !onlyChecks;
+      byId("totals").textContent = [count(result.orderCount, "line"), count(result.rows.length, "SKU"), sum(result.rows, "requested") + " requested"].join(" · ");
+      byId("output").hidden = false;
+      byId("empty").hidden = true;
+      render();
+    } catch (e) {
+      reset(e.message, true);
+    }
+  }
+  function chooseMode(example) {
+    if (example && !sample && (order.value || stock.value) && !window.confirm("Replace your lists with the 30-line example?")) return;
+    sample = example;
+    order.readOnly = stock.readOnly = example;
+    byId("sample").hidden = !example;
+    byId("check").hidden = byId("demo").hidden = example;
+    stock.value = order.value = "";
+    if (!example) {
+      reset();
+      stock.focus();
+      return;
+    }
+    const inventory = ["00192\t8", "MUG-08\t3", "CAP-11\t0", "BAG-22\t6", "TEA-04\t32"];
+    const wanted = ["00192\t3", "MUG-08\t7", "TIN-07\t2", "CAP-11\t1", "BAG-22\t4", "TEA-04\t5", "00192\t5", "BAG-22\t7"];
+    for (let i = 0; i < 22; i++) {
+      const sku = ["BOX", "BOOK", "PEN", "PAD"][i % 4] + "-" + (24 + i);
+      inventory.push(sku + "\t" + (13 + i));
+      wanted.push(sku + "\t" + (2 + i % 9));
+    }
+    stock.value = inventory.join("\n");
+    order.value = wanted.join("\n");
+    stock.scrollTop = order.scrollTop = 0;
+    review();
+  }
+  function action(r) {
+    if (!r.proposed) return "Omit";
+    if (r.duplicate) return (r.status === "short" ? "Combine & use " : "Combine ") + quantity(r.proposed);
+    return "Use " + quantity(r.proposed);
+  }
+  function displayRow(r, i) {
+    const li = node("li", "grid");
+    const id = node("div");
+    const refs = r.lines.length > 8
+      ? r.lines.slice(0, 3).join(", ") + ", …, " + r.lines[r.lines.length - 1] + " (" + quantity(r.lines.length) + " total)"
+      : r.lines.join(", ");
+    id.append(node("div", "sku", r.sku), node("small", "", (r.duplicate ? "Lines " : "Line ") + refs));
+    li.append(id);
+    for (const [label, value] of [["Ordered", r.requested], ["In stock", r.available]]) {
+      const cell = node("div");
+      cell.append(node("span", "unit", label + " "), value === null ? "—" : quantity(value));
+      cell.setAttribute("aria-label", label + " " + (value ?? "unknown"));
+      li.append(cell);
+    }
+    const flags = node("div", "flags");
+    if (r.duplicate) flags.append(node("span", "flag", "Repeated"));
+    if (r.status === "unknown") flags.append(node("span", "flag", "Unknown SKU"));
+    if (r.status === "short") flags.append(node("span", "flag", r.available ? "Short by " + quantity(r.requested - r.available) : "Out of stock"));
+    if (!flagged(r)) flags.append(node("span", "flag ok", "In stock"));
+    const decision = node("div", "decision");
+    if (flagged(r)) {
+      const done = approved.has(r);
+      const btn = node("button", done ? "undo" : "", done ? "Undo" : action(r));
+      btn.id = "choice-" + i;
+      btn.setAttribute("aria-label", btn.textContent + " for " + r.sku);
+      btn.addEventListener("click", () => {
+        if (done) approved.delete(r);
+        else approved.add(r);
+        render();
+        byId(btn.id).focus({preventScroll:true});
+      });
+      if (done) decision.append(node("span", "flag accepted", r.proposed ? "Keep " + quantity(r.proposed) : "Omitted"), " ");
+      decision.append(btn);
+    } else decision.append(node("small", "", "Keep " + quantity(r.requested)));
+    li.append(flags, decision);
+    return li;
+  }
+  function ready() {
+    return result && approved.size === checks.length && result.rows.some(r => r.proposed > 0);
+  }
+  function render() {
+    const rows = onlyChecks ? checks : result.rows;
+    const pending = checks.length - approved.size;
+    const state = byId("state");
+    state.classList.toggle("done", !!ready());
+    state.textContent = pending ? pending + " to review" : ready() ? "Ready to export" : "No items left";
+    byId("issues").setAttribute("aria-pressed", String(onlyChecks));
+    byId("all").setAttribute("aria-pressed", String(!onlyChecks));
+    byId("issues").textContent = "Checks (" + checks.length + ")";
+    byId("all").textContent = "All items (" + result.rows.length + ")";
+    byId("rows").replaceChildren(...rows.slice(page * pageSize, (page + 1) * pageSize).map(displayRow));
+    const total = Math.ceil(rows.length / pageSize);
+    byId("pages").hidden = total < 2;
+    byId("back").disabled = page === 0;
+    byId("next").disabled = page + 1 === total;
+    byId("page").textContent = (page + 1) + " / " + total;
+    byId("xlsx").disabled = byId("tsv").disabled = !ready();
+    const included = result.rows.filter(r => r.proposed > 0);
+    byId("note").textContent = pending ? "Confirm each change to unlock export." + (sample ? "" : " You can also edit the lists and check again.") :
+      included.length ? (sample ? "Example · " : "") + count(included.length, "SKU") + " to export · " + count(included.reduce((a,r) => a + r.proposed, 0), "unit") + " · " + (result.rows.length - included.length) + " omitted" :
+      "Every item was omitted. Edit the lists or undo a decision.";
+  }
+  function show(issues, number) {
+    onlyChecks = issues;
+    page = number;
+    render();
+  }
+  function download(excel) {
+    if (!ready()) return;
+    try {
+      const content = excel ? OrderExcel.build(result.rows) : OrderCheck.exportTSV(result.rows);
+      const type = excel ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "text/tab-separated-values;charset=utf-8";
+      const file = URL.createObjectURL(new Blob([content], {type}));
+      const a = node("a");
+      a.href = file;
+      a.download = (sample ? "Example-" : "") + "Checked-order." + (excel ? "xlsx" : "tsv");
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(file), 30000);
+    } catch (err) {
+      byId("note").textContent = "Export failed. " + err.message;
+    }
+  }
+  for (const field of [stock, order]) {
+    field.addEventListener("input", () => reset());
+    field.addEventListener("keydown", e => {
+      if (e.key === "Tab" && !e.shiftKey && !field.readOnly &&
+          field.value.slice(0,field.selectionStart).split("\n").pop() &&
+          !field.value.slice(0,field.selectionStart).split("\n").pop().includes("\t") &&
+          field.selectionStart === field.selectionEnd && ["\n",undefined].includes(field.value[field.selectionStart])) {
+        e.preventDefault();
+        field.setRangeText("\t", field.selectionStart, field.selectionEnd, "end");
+        reset();
+      }
+    });
+  }
+  byId("check").onclick = () => {
+    review();
+    if (matchMedia("(max-width:890px)").matches) byId("review").scrollIntoView({block:"start"});
+  };
+  byId("issues").onclick = () => show(true, 0);
+  byId("all").onclick = () => show(false, 0);
+  byId("back").onclick = () => {show(onlyChecks, page - 1);byId("heading").focus();};
+  byId("next").onclick = () => {show(onlyChecks, page + 1);byId("heading").focus();};
+  byId("xlsx").onclick = () => download(true);
+  byId("tsv").onclick = () => download(false);
+  byId("start").onclick = () => chooseMode(false);
+  byId("demo").onclick = () => chooseMode(true);
+  byId("save").hidden = location.protocol === "file:";
+  chooseMode(true);
+})();
+</script>
+</body>
+</html>
