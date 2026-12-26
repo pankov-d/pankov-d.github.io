@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sBeJEjFXEz0XQ8uhgJBNgVsWEzMg0Qv3BhIULfE2lBc='; style-src 'sha256-HiDUKVe0+aGE6Xr8KeTak5TGe88guA6DqIHfHGr1RtQ='; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sBeJEjFXEz0XQ8uhgJBNgVsWEzMg0Qv3BhIULfE2lBc='; style-src 'sha256-M6NkQUdlxjcakWMYg4SmgtceIABhoWekKvYmrkCfwKw='; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <title>Rename Product Photos by SKU from Excel | SKU Photo Rename</title>
 <meta name="description" content="Paste two columns from Excel, match local product photos to SKUs and save renamed copies with a photo map in Excel. Free, offline and no uploads.">
 <link rel="canonical" href="https://pankov-d.github.io/sku-rename/">
@@ -31,6 +31,13 @@ a:hover,.link:hover{color:#8f3422}
 #offline,.link,.privacy,footer{font-size:14px}
 .intro{padding:30px 0 25px;align-items:baseline;gap:16px}
 .intro p{font-size:16px;margin-top:8px;line-height:1.55}
+#cn-guide{font-size:14px;max-width:740px;margin-top:10px;overflow-wrap:anywhere;line-height:1.75}
+#cn-guide summary{width:fit-content;padding:4px 0}
+#cn-guide p,#cn-guide li{line-height:1.75;font-size:15px}
+#cn-guide ol{margin:12px 0;padding-left:1.6em;list-style:decimal}
+#cn-guide li::marker{font-weight:700;color:var(--green)}
+#cn-guide li+li{margin-top:7px}
+#cn-guide pre{margin:8px 0;padding:10px 14px;tab-size:10;overflow:auto;background:white;border:1px solid var(--line);border-radius:8px;user-select:all}
 .privacy{font-weight:600;white-space:nowrap;gap:6px;color:var(--green)}
 h1,h2,p{margin:0}
 h1{font-size:clamp(34px,4.35vw,52px);letter-spacing:-.052em;line-height:1.08;font-weight:720}
@@ -116,7 +123,20 @@ Offline Helpers</a>
 <main class="wrap">
 <div class="intro">
 <div><h1>Rename photos by SKU</h1>
-<p>Paste two columns from your spreadsheet. Save renamed copies and an Excel report in one ZIP.</p></div>
+<p>Paste two columns from your spreadsheet. Save renamed copies and an Excel report in one ZIP.</p>
+<details id="cn-guide" lang="zh-Hans">
+<summary>中文使用说明 · 按 SKU 批量重命名商品图片</summary>
+<p>点击 <b lang="en">Check pairs</b> 试用示例，查看三张图片的新文件名。处理自己的图片时，请按以下步骤操作。</p>
+<ol>
+<li>点击 <b lang="en">Choose photos</b> 选择本地图片。支持 JPG、PNG 和 WebP，最多 200 张，合计不超过 64 MiB。</li>
+<li>从 Excel 复制相邻两列，粘贴到文本框，不含表头。第一列是 SKU，第二列是完整原文件名，大小写和扩展名必须与本地文件一致。请先把 SKU 列设为文本，保留开头的零。</li>
+<li>点击 <b lang="en">Check pairs</b> 核对图片和新文件名。确认无误后，点击 <b lang="en">Download ZIP</b> 下载图片副本和 Excel 对照表。</li>
+</ol>
+<p><b>两列示例</b>　原文件名可以包含中文。SKU 只能用英文字母、数字、连字符或下划线，长度为 1 至 64 个字符。每个 SKU 和文件名只能出现一次。</p>
+<pre>00192	青瓷杯.png
+BOX-08	包装盒.jpg</pre>
+<p>第一张图片的副本会命名为 <b>00192.png</b>。原图不会被上传或修改。副本会保留原始元数据，可能包含位置信息。分享前请检查图片和对照表中的原文件名。</p>
+</details></div>
 <div class="privacy"><svg aria-hidden="true" width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="14" height="10" rx="2"/><path d="M6 8V5a4 4 0 0 1 8 0v3M10 12v3"/></svg>Local only · No uploads</div>
 </div>
 <noscript>Enable JavaScript to check files on your device.</noscript>
