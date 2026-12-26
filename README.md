@@ -11,6 +11,10 @@ Check a supplier catalog, rename product photos or prepare a class report. Each 
 
 Open a downloaded HTML file in your desktop browser. Save your output before closing the tab. Find version details in [Releases](https://github.com/pankov-d/pankov-d.github.io/releases).
 
+## Keep the first order across Excel sheets
+
+[Compare the two source workbooks with the combined result](https://pankov-d.github.io/first-row/). The example keeps IDs such as `0012` and `12` separate. Find a changed quantity, an ambiguous date and a missing ID in the audit sheet. All ten rows are fictional.
+
 ## Rename local photos from a spreadsheet
 
 [Open SKU Photo Rename](https://pankov-d.github.io/sku-rename/), select **Check pairs**, then **Download ZIP**. Three sample pictures become `MUG-08.png`, `00192.png` and `LAMP-12.png`. The Excel report pairs the new paths with the original filenames.
