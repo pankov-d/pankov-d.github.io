@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sBeJEjFXEz0XQ8uhgJBNgVsWEzMg0Qv3BhIULfE2lBc='; style-src 'sha256-HiDUKVe0+aGE6Xr8KeTak5TGe88guA6DqIHfHGr1RtQ='; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Rename Product Photos by SKU from Excel | SKU Photo Rename</title>
+<meta name="description" content="Paste two columns from Excel, match local product photos to SKUs and save renamed copies with a photo map in Excel. Free, offline and no uploads.">
+<link rel="canonical" href="https://pankov-d.github.io/sku-rename/">
+<meta property="og:url" content="https://pankov-d.github.io/sku-rename/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rename product photos by SKU">
+<meta property="og:description" content="Match a list of SKUs and original filenames. Export copies and an Excel report in one ZIP.">
+<meta property="og:image" content="https://pankov-d.github.io/sku-rename/preview.png">
+<meta property="og:image:alt" content="Three sample product photos matched to new filenames using SKU Photo Rename">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a4038'/%3E%3Cpath d='M6 9h12l9 8-9 8H6z' fill='%23ddf49b'/%3E%3Ccircle cx='11' cy='17' r='2.5' fill='%231a4038'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#172e2b;--green:#1a493e;--light:#eff4ed;--muted:#526963;--line:#d8dfd9;--orange:#ab432b;--accent:#d9f19a}
+body{margin:0;color:var(--ink);background:#f6f7f2;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1112px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.row,.intro,footer,.fileline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:70px}
+.brand,.privacy,#choose,.actions{display:flex;align-items:center;gap:10px}
+.brand{font-weight:720;letter-spacing:-.03em;font-size:19px;color:var(--ink);text-decoration:none}
+a,.link{color:var(--green);text-underline-offset:3px;font-weight:600}
+a:hover,.link:hover{color:#8f3422}
+#offline,.link,.privacy,footer{font-size:14px}
+.intro{padding:30px 0 25px;align-items:baseline;gap:16px}
+.intro p{font-size:16px;margin-top:8px;line-height:1.55}
+.privacy{font-weight:600;white-space:nowrap;gap:6px;color:var(--green)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.35vw,52px);letter-spacing:-.052em;line-height:1.08;font-weight:720}
+h2{font-size:22px;line-height:1.23;letter-spacing:-.033em}
+p,#selection,small,#extras,footer{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.28fr);gap:20px;align-items:start}
+.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 4px #26423003}
+.out{display:flex;flex-direction:column;align-self:stretch}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:white;font-size:15px;line-height:1.35;font-weight:640;min-height:44px;padding:10px 17px;border-radius:10px;border:1px solid #8da49e}
+button:hover:enabled{background:#e5eee7}
+button:disabled{opacity:.52;cursor:default}
+.link{padding:4px 0;border:none;min-height:28px;background:transparent;text-decoration:underline}
+.link:hover:enabled{background:transparent}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover:enabled{background:#0d332c}
+:focus-visible{outline:3px solid #538cd0;outline-offset:3px}
+#choose{width:100%;margin-top:19px;justify-content:center;min-height:66px;color:var(--green);border:1.5px dashed #7c9e8e;background:#f4f8f3}
+#choose:hover:enabled{background:#e9f2e6}
+.fileline{margin:5px 0 17px;font-size:14px}
+label{font-weight:650}
+p,#extras{font-size:14px}
+#help{margin:4px 0 10px}
+textarea{display:block;width:100%;padding:11px 13px;resize:vertical;min-height:96px;height:112px;border-radius:9px;border:1px solid #b1c1b8;font:14px/1.73 ui-monospace,Menlo,Consolas,monospace;tab-size:12}
+#check{width:100%;margin-top:14px;color:var(--green)}
+#badge{color:#365223;background:#e8f4dc;padding:4px 11px;font-size:13px;font-weight:660;border-radius:20px}
+#badge.demo{background:#f8edd3;color:#7e511b}
+#status{margin-top:12px;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+#status.warn,#error,.issue{color:var(--orange)}
+#error{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}
+#head{margin-top:17px;font-size:12px;text-transform:uppercase;letter-spacing:.075em;font-weight:660;color:#586e67;padding:0 0 8px}
+.entry{display:grid;align-items:center;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:28px}
+ol{padding:0;margin:0 0 8px;list-style:none}
+#rows li{padding:10px 0;border-top:1px solid #e1e6e3;font-size:15px}
+.file{display:flex;align-items:center;gap:12px}
+.file img,.tile{height:51px;width:55px;flex-shrink:0;object-fit:cover;border-radius:8px;background:#edf0eb}
+.tile{display:grid;place-items:center;color:#5a726b;font-size:17px}
+.file small,.result small{display:block;font-size:12px;color:#62776f;margin-top:2px}
+.entry span,.entry div{min-width:0;overflow-wrap:anywhere}
+.result{position:relative;font-weight:650}
+.result:before{content:'→';position:absolute;left:-28px;top:50%;transform:translateY(-56%);font-size:18px;color:#849891}
+.issue{font-weight:560;font-size:14px}
+#extras{padding:6px 0 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+.exports{padding-top:13px;margin-top:auto}
+.actions button{flex:1}
+#foot{line-height:1.42;margin-top:11px;font-size:13px}
+.rules{margin:22px 0;max-width:760px;font-size:15px}
+.rules p{margin:10px 0}
+footer{border-top:1px solid var(--line);padding:20px 0 30px;flex-wrap:wrap}
+@media(max-width:980px){
+ .wrap{width:94%}.panel{padding:19px}.grid{gap:14px}.intro{gap:12px}
+ .file{gap:8px}.file img,.tile{width:45px;height:45px}
+ .actions button{padding-inline:7px}.entry{column-gap:24px}.result:before{left:-22px}
+}
+@media(max-width:790px){
+ .wrap{width:min(92%,576px)}.grid{grid-template-columns:minmax(0,1fr)}
+ .intro{padding:24px 0 18px;flex-direction:column}.intro p{font-size:15px}
+ .bar{min-height:58px}.brand{font-size:16px;gap:7px}.brand svg{width:27px}
+ #offline,.privacy,.fileline{font-size:13px}
+ .source #choose{min-height:53px;margin-top:13px}.fileline{margin-bottom:10px}
+ .panel{border-radius:14px}.out{min-height:250px}
+}
+@media(max-width:455px){
+ .panel{padding:16px}.actions{gap:7px}h2{font-size:20px}button{font-size:14px}
+ .file img,.tile{width:37px;height:41px}.file{gap:6px}
+ #rows li{font-size:13px}.entry{column-gap:20px}.result:before{left:-19px;font-size:15px}
+ #head{font-size:11px}.actions button{font-size:13px}
+ #offline{font-size:12px}.bar{gap:6px}textarea{font-size:13px;tab-size:10}
+}
+@media(max-width:350px){.panel{padding:12px}.actions{flex-direction:column}.actions button{width:100%}.brand{font-size:15px}.brand svg{width:23px}.file img,.tile{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a href="https://pankov-d.github.io/" class="brand">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1a4038"/><path d="M6 8h12l9 8-9 8H6z" fill="#ddf49b"/><circle cx="11" cy="16" r="2.5" fill="#1a4038"/></svg>
+Offline Helpers</a>
+<a id="offline" download="SKU-Photo-Rename.html" href="./index.html">Save offline copy ↓</a>
+</div>
+</header>
+<main class="wrap">
+<div class="intro">
+<div><h1>Rename photos by SKU</h1>
+<p>Paste two columns from your spreadsheet. Save renamed copies and an Excel report in one ZIP.</p></div>
+<div class="privacy"><svg aria-hidden="true" width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="14" height="10" rx="2"/><path d="M6 8V5a4 4 0 0 1 8 0v3M10 12v3"/></svg>Local only · No uploads</div>
+</div>
+<noscript>Enable JavaScript to check files on your device.</noscript>
+<div class="grid">
+<section class="panel source">
+<div class="row"><h2>Source files</h2><button class="link" id="sample">Load example</button></div>
+<input hidden type="file" id="files" multiple accept=".png,.jpg,.jpeg,.webp">
+<button id="choose"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 19V5h7l3 3h9v3M2 19l3-8h17l-3 8z"/></svg>Choose photos</button>
+<div class="row fileline"><span id="selection">No files selected</span><button class="link" id="clear">Clear all</button></div>
+<label for="pairs">SKU and original filename</label>
+<p id="help">Copy adjacent cells without headers. Put the SKU first and the full filename second.</p>
+<textarea id="pairs" rows="5" aria-describedby="help" autocomplete="off" spellcheck="false" autocapitalize="off" wrap="off" placeholder="Paste two columns here"></textarea>
+<button id="check">Check pairs</button>
+</section>
+<section class="panel out" aria-labelledby="outTitle">
+<div class="row"><h2 id="outTitle">Rename preview</h2><span id="badge">Example</span></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="report" hidden>
+<div id="head" class="entry"><span>Source photo</span><span>New name</span></div>
+<ol id="rows"></ol>
+<div class="row" id="pages" hidden><button class="link" id="prev">← Previous</button><small id="range"></small><button class="link" id="next">Next →</button></div>
+<details id="extras" hidden><summary id="unused"></summary><ul id="unusedNames"></ul></details>
+</div>
+<div class="exports">
+<div id="error" role="alert" hidden></div>
+<div class="actions"><button id="zip" class="primary" disabled>Download ZIP ↓</button><button id="xlsx" disabled>Excel report ↓</button></div>
+<p id="foot">Original files are unchanged. Copies keep all metadata, including any location data.</p>
+</div>
+</section>
+</div>
+<details class="rules"><summary>Formats, limits and matching rules</summary>
+<p>Choose up to 200 JPG, PNG or WebP photos, 64 MiB total. Paste up to 200 tab-separated pairs from Excel or Sheets. Use a text column for leading zeros. Each SKU can contain 1–64 letters A–Z, digits, hyphens or underscores. Windows device names are reserved.</p>
+<p>Match each filename exactly, including case and extension. Use one unique SKU per photo. Repeated names and codes, even with different capitalization, block the ZIP. Unused files stay out. Verify the pairings yourself before sharing. The tool uses the pairs you supply and cannot identify products or extract images from scans.</p>
+<p>Save your output before closing this page. The report lists the original filenames in your pasted rows. Photo copies retain their original bytes. Review both before sharing.</p>
+</details>
+<footer><a href="https://pankov-d.github.io/sku-check/" target="_blank" rel="noopener noreferrer">Check for missing product photos ↗</a>
+<span>Comparing photo picks from several clients? <a href="https://infantskull.gumroad.com/l/photo-selection-matcher?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">PickLedger Pro · $19 ↗</a></span></footer>
+</main>
+<script>(() => {
+  'use strict';
+  const maxBytes = 64 * 1024 * 1024;
+  const skuFormat = /^[A-Za-z0-9_-]{1,64}$/;
+  const reserved = /^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³])(?: *\.|$)/i;
+  const image = /\.(jpe?g|png|webp)$/i;
+  const fold = value => value.normalize('NFC').toUpperCase();
+  function count(table, value) {
+    if (!value) return;
+    const key = fold(value);
+    table.set(key, (table.get(key) || 0) + 1);
+  }
+  function safeName(name) {
+    return name.length <= 255 && !name.startsWith('.') && name.trim() === name &&
+      !reserved.test(name) && !/[<>:"/\\|?*\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(name);
+  }
+
+  function plan(text, files) {
+    if (typeof text !== 'string') throw Error('Paste two columns of text.');
+    if (!files || !Number.isInteger(files.length)) throw Error('Select local files again.');
+    if (files.length > 200) throw Error('Select up to 200 files.');
+    let chosen;
+    try {
+      chosen = Array.from(files, file => ({file, name:file.name, size:file.size}));
+    } catch {
+      throw Error('Cannot read file details. Select the files again.');
+    }
+    const candidates = new Map(), skus = new Map(), sources = new Map();
+    let bytes = 0;
+    for (const entry of chosen) {
+      if (typeof entry.name !== 'string' || !Number.isSafeInteger(entry.size) || entry.size < 0)
+        throw Error('Cannot read file details. Select the files again.');
+      bytes += entry.size;
+      if (bytes > maxBytes) throw Error('Keep all selected files within 64 MiB.');
+      const key = fold(entry.name);
+      candidates.set(key, candidates.has(key) ? null : entry);
+    }
+
+    const rows = [], used = new Set();
+    const lines = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
+    for (const [i, line] of lines.entries()) {
+      if (!line.trim()) continue;
+      if (rows.length >= 200) throw Error('Paste up to 200 non-empty rows.');
+      const cells = line.split('\t', 3);
+      const [sku, source = ''] = cells;
+      const reason = cells.length === 2 ? '' : 'Use two tab-separated cells';
+      rows.push({line: i + 1, sku, source, target: '', reason, file: null});
+      count(skus, sku);
+      count(sources, source);
+    }
+    for (const row of rows) {
+      const {sku, source} = row;
+      const entry = candidates.get(fold(source));
+      const ext = image.exec(source);
+      if (row.reason) continue;
+      if (!skuFormat.test(sku) || reserved.test(sku)) row.reason = 'Invalid or reserved SKU';
+      else if (!source) row.reason = 'Missing filename';
+      else if (!safeName(source)) row.reason = 'Unsafe filename or path';
+      else if (!ext) row.reason = 'Use JPG, JPEG, PNG or WebP';
+      else if (skus.get(fold(sku)) > 1) row.reason = 'Duplicate SKU';
+      else if (sources.get(fold(source)) > 1) row.reason = 'Repeated source filename';
+      else if (entry === null) row.reason = 'Multiple files with this name';
+      else if (!entry) row.reason = 'File not selected';
+      else if (entry.name !== source) row.reason = 'Match the exact filename and case';
+      else if (!entry.size) row.reason = 'Empty file';
+      else {
+        row.file = entry.file;
+        row.target = sku + '.' + ext[1].toLowerCase();
+        used.add(entry);
+      }
+    }
+    return {rows, unused: chosen.filter(file => !used.has(file)).map(file => file.name)};
+  }
+
+  function matchesSignature(bytes, target) {
+    if (target.endsWith('.png')) {
+      return [137, 80, 78, 71, 13, 10, 26, 10].every((n, i) => bytes[i] === n);
+    }
+    if (target.endsWith('.webp')) {
+      return [82, 73, 70, 70].every((n, i) => bytes[i] === n) &&
+             [87, 69, 66, 80].every((n, i) => bytes[i + 8] === n);
+    }
+    return bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+  }
+
+  // Store the original bytes and workbook without compression or file metadata.
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+  function pack(parts) {
+    const encoder = new TextEncoder();
+    const local = [], central = [];
+    let offset = 0, indexBytes = 0;
+    for (const [path, data] of parts) {
+      const name = encoder.encode(path);
+      let crc = 0xffffffff;
+      for (const byte of data) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+      const header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(6, 0x0800, true);
+      h.setUint16(12, 33, true);
+      h.setUint32(14, crc ^ 0xffffffff, true);
+      h.setUint32(18, data.length, true);
+      h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true);
+      const index = new Uint8Array(46), v = new DataView(index.buffer);
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      index.set(header.subarray(4), 6);
+      v.setUint32(42, offset, true);
+      local.push(header, name, data);
+      central.push(index, name);
+      offset += header.length + name.length + data.length;
+      indexBytes += index.length + name.length;
+    }
+    const end = new Uint8Array(22), v = new DataView(end.buffer);
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, parts.length, true);
+    v.setUint16(10, parts.length, true);
+    v.setUint32(12, indexBytes, true);
+    v.setUint32(16, offset, true);
+    return new Blob([...local, ...central, end], {type:'application/zip'});
+  }
+
+  async function archive(result, report) {
+    const rows = result && result.rows;
+    if (!Array.isArray(rows) || !rows.length) throw Error('Add at least one photo mapping.');
+    if (rows.length > 200 || rows.some(row => !row || row.reason !== '' || !row.file))
+      throw Error('Resolve all row errors before exporting.');
+    if (!(report instanceof Uint8Array) || !report.length) throw Error('A non-empty Excel report is required.');
+
+    // Rebuild safe output paths and take a snapshot before starting any reads.
+    const verified = plan(rows.map(r => r.sku + '\t' + r.source).join('\n'), rows.map(r => r.file)).rows;
+    if (verified.length !== rows.length || verified.some((r,i) =>
+        r.reason || r.file !== rows[i].file || r.target !== rows[i].target))
+      throw Error('The photo map changed. Check it again before exporting.');
+    const parts = [['Photo-map.xlsx', new Uint8Array(report)]];
+    for (const [i, {file, target}] of verified.entries()) {
+      const label = 'Row ' + rows[i].line + ': ';
+      let data;
+      try {
+        data = new Uint8Array(await file.arrayBuffer());
+      } catch {
+        throw Error(label + 'Cannot read this file. Select it again.');
+      }
+      if (data.length !== file.size) throw Error(label + 'File size changed. Select it again.');
+      if (!matchesSignature(data, target))
+        throw Error(label + 'Image signature does not match the filename extension.');
+      parts.push(['photos/' + target, data]);
+    }
+    return pack(parts);
+  }
+  globalThis.RenameKit = Object.freeze({plan, archive});
+})();
+
+/* SKU Photo Check. Self-contained, text-only Excel workbook. */
+(() => {
+  'use strict';
+  const ns = 'http://schemas.openxmlformats.org/';
+  const main = ns + 'spreadsheetml/2006/main';
+  const rel = ns + 'officeDocument/2006/relationships';
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+
+  // ZIP stored entries, fixed DOS date and no metadata or optional extra fields.
+  function pack(parts) {
+    const encoder = new TextEncoder();
+    const local = [], central = [];
+    let offset = 0, indexBytes = 0;
+    for (const [path, content] of parts) {
+      const name = encoder.encode(path);
+      const data = encoder.encode(xml + content);
+      let crc = 0xffffffff;
+      for (const byte of data) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+      const header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(12, 33, true);
+      h.setUint32(14, crc ^ 0xffffffff, true);
+      h.setUint32(18, data.length, true);
+      h.setUint32(22, data.length, true);
+      h.setUint16(26, name.length, true);
+      const index = new Uint8Array(46), v = new DataView(index.buffer);
+      v.setUint32(0, 0x02014b50, true);
+      v.setUint16(4, 20, true);
+      index.set(header.subarray(4), 6);
+      v.setUint32(42, offset, true);
+      local.push(header, name, data);
+      central.push(index, name);
+      offset += header.length + name.length + data.length;
+      indexBytes += index.length + name.length;
+    }
+    const end = new Uint8Array(22), v = new DataView(end.buffer);
+    v.setUint32(0, 0x06054b50, true);
+    v.setUint16(8, parts.length, true);
+    v.setUint16(10, parts.length, true);
+    v.setUint32(12, indexBytes, true);
+    v.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + indexBytes + end.length);
+    let at = 0;
+    for (const block of [...local, ...central, end]) {
+      out.set(block, at);
+      at += block.length;
+    }
+    return out;
+  }
+
+  function literal(value) {
+    if (typeof value !== 'string') throw new TypeError('Expected text for every report field.');
+    if (value.length > 32767) throw new RangeError('Cell text exceeds the Excel limit.');
+    // Preserve literal escape sequences, then encode disallowed XML code points.
+    return value.replace(/_(?=x[0-9a-f]{4}_)/gi, '_x005F_')
+      .replace(/[\x00-\x08\x0b-\x0d\x0e-\x1f\ufffe\uffff]/g,
+        c => '_x' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0') + '_')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function sheet(rows) {
+    const limits = 'A1:D' + (rows.length + 1);
+    const columns = [21, 28, 62, 54].map((w, j) => '<col min="' + (j + 1) + '" max="' +
+      (j + 1) + '" width="' + w + '" customWidth="1"/>').join('');
+    function addRow(i, values) {
+      const style = i === 1 ? 1 : 2 + i % 2;
+      const cells = values.map((value, j) =>
+        '<c r="' + 'ABCD'[j] + i + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' +
+        literal(value) + '</t></is></c>').join('');
+      return '<row r="' + i + '"' + (i === 1 ? ' ht="28" customHeight="1"' : '') + '>' + cells + '</row>';
+    }
+    const data = [addRow(1, ['Status', 'SKU', 'File path', 'Notes'])];
+    for (const { status, sku, path, note } of rows) {
+      data.push(addRow(data.length + 1, [status, sku, path, note]));
+    }
+    return '<worksheet xmlns="' + main + '"><dimension ref="' + limits + '"/>' +
+      '<sheetViews><sheetView showGridLines="0" workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
+      '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="19"/><cols>' + columns + '</cols><sheetData>' +
+      data.join('') + '</sheetData><autoFilter ref="' + limits + '"/></worksheet>';
+  }
+
+  function styles() {
+    const font = (bold, color) => '<font>' + (bold ? '<b/>' : '') +
+      '<sz val="11"/><color rgb="FF' + color + '"/><name val="Calibri"/></font>';
+    const fill = color => '<fill><patternFill patternType="solid"><fgColor rgb="FF' +
+      color + '"/><bgColor indexed="64"/></patternFill></fill>';
+    const normal = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
+    const text = (fontId, fillId) =>
+      '<xf numFmtId="49" fontId="' + fontId + '" fillId="' + fillId +
+      '" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1">' +
+      '<alignment horizontal="left" vertical="center" indent="1" wrapText="1"/></xf>';
+    return '<styleSheet xmlns="' + main + '">' +
+      '<fonts count="2">' + font(false, '203841') + font(true, 'FFFFFF') + '</fonts>' +
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      fill('153C45') + fill('EFF6F5') + '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1">' + normal + '</cellStyleXfs>' +
+      '<cellXfs count="4">' + normal + text(1, 2) + text(0, 0) + text(0, 3) + '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function relations(links) {
+    return '<Relationships xmlns="' + ns + 'package/2006/relationships">' +
+      links.map(([type, target], i) => '<Relationship Id="rId' + (i + 1) + '" Type="' +
+        rel + '/' + type + '" Target="' + target + '"/>').join('') + '</Relationships>';
+  }
+  function build(rows) {
+    if (!Array.isArray(rows)) throw new TypeError('Expected an array of photo check rows.');
+    // At most two candidate SKUs per file, plus a row for each missing SKU.
+    if (rows.length > 30000) throw new RangeError('A report can contain up to 30,000 rows.');
+    const types = '<Types xmlns="' + ns + 'package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      [['workbook', 'sheet.main'], ['styles', 'styles'], ['worksheets/sheet1', 'worksheet']]
+        .map(([path, kind]) => '<Override PartName="/xl/' + path + '.xml" ContentType="' + mime + kind + '+xml"/>').join('') +
+      '</Types>';
+    const workbook = '<workbook xmlns="' + main + '" xmlns:r="' + rel + '">' +
+      '<bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      '<sheet name="Photo check" sheetId="1" r:id="rId1"/></sheets></workbook>';
+    return pack([
+      ['[Content_Types].xml', types],
+      ['_rels/.rels', relations([['officeDocument', 'xl/workbook.xml']])],
+      ['xl/workbook.xml', workbook],
+      ['xl/_rels/workbook.xml.rels', relations([['worksheet', 'worksheets/sheet1.xml'], ['styles', 'styles.xml']])],
+      ['xl/styles.xml', styles()],
+      ['xl/worksheets/sheet1.xml', sheet(rows)]
+    ]);
+  }
+  globalThis.SkuExcel = Object.freeze({ build });
+})();
+
+// Three small drawings belong to the example. No external photos or fonts.
+(() => {
+  'use strict';
+  function make(name, index) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 400;
+    const g = canvas.getContext('2d');
+    const gradient = (x, y, w, h, ...colors) => {
+      const shade = g.createLinearGradient(x, y, w, h);
+      colors.forEach((c, i) => shade.addColorStop(i / (colors.length - 1), c));
+      return shade;
+    };
+    const oval = (x, y, rx, ry, fill) => {
+      g.beginPath();
+      g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      g.fillStyle = fill;
+      g.fill();
+    };
+    const paint = (d, color) => {
+      g.fillStyle = color;
+      g.fill(new Path2D(d));
+    };
+    const bg = [['#ffeecc', '#efc99d'], ['#dee9ce', '#a8c6ae'], ['#ffe2d6', '#eda491']][index];
+    g.fillStyle = gradient(0, 0, 380, 395, ...bg);
+    g.fillRect(0, 0, 400, 400);
+    g.filter = 'blur(10px)';
+    oval(232, 320, 112, 16, '#512a112d');
+    g.filter = 'none';
+    if (index === 0) {
+      const ceramic = gradient(75, 120, 283, 135, '#5676c5', '#7c9ae4', '#3356a5', '#17396c');
+      g.lineWidth = 31;
+      g.strokeStyle = '#294b95';
+      g.stroke(new Path2D('M255 146 C375 97 363 274 248 251'));
+      paint('M76 118 L272 118 L266 275 Q261 326 172 326 Q85 326 82 275 Z', ceramic);
+      oval(174,118,98,28,'#a2b3e8');
+      oval(174,118,88,21,gradient(98,120,255,124,'#153475','#4365b4'));
+      oval(166,222,31,31,'#fee39a');
+    } else if (index === 1) {
+      paint('M187 219 C110 206 57 131 68 67 Q167 66 187 219', '#225d4b');
+      paint('M192 215 C249 90 325 112 348 120 Q303 214 192 215', '#316e49');
+      paint('M197 226 Q145 101 240 30 Q293 120 197 226', '#53864f');
+      paint('M179 222 Q144 145 45 172 Q96 231 179 222', '#6e9a51');
+      paint('M98 199 L304 199 L270 311 Q202 342 133 311Z', gradient(100,190,299,190,'#e8936d','#f6a07c','#ba573b','#903321'));
+      paint('M90 190 Q200 204 312 190 L309 225 Q200 242 93 225Z',gradient(92,185,305,185,'#feb397','#e38061','#a63f24'));
+    } else {
+      const enamel = gradient(120,270,267,300,'#ffb026','#fce57b','#ec8608');
+      oval(200,314,79,14,'#984709');
+      paint('M174 135 L226 135 L253 283 Q292 302 275 317 Q200 332 125 317 Q108 302 147 283Z',enamel);
+      paint('M56 178 C59 4 341 4 344 178 Q200 208 56 178',gradient(69,70,315,176,'#ffcf39','#fff188','#ffc023','#df6812'));
+      oval(200,178,144,14,'#fff4b7');
+      oval(158,95,24,9,'#fff8d177');
+    }
+    const binary = atob(canvas.toDataURL('image/png').split(',')[1]);
+    return new File([Uint8Array.from(binary, c => c.charCodeAt(0))], name, {type:'image/png'});
+  }
+  globalThis.examplePhotos = () => ['DSC_0481.png','DSC_0516.png','DSC_0632.png'].map(make);
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const pairs = $('pairs'), zip = $('zip'), xlsx = $('xlsx');
+  const example = 'MUG-08\tDSC_0481.png\n00192\tDSC_0516.png\nLAMP-12\tDSC_0632.png';
+  const urls = [];
+  let files = [], demo = false, current = null, page = 0, busy = false;
+  const limit = 8;
+  if (location.protocol === 'file:') $('offline').hidden = true;
+  function node(tag, value = '', cls = '') {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    if (cls) el.className = cls;
+    return el;
+  }
+  function message(value, warning = false) {
+    $('status').textContent = value;
+    $('status').classList.toggle('warn', warning);
+  }
+  function issue(value) {
+    $('error').textContent = value;
+    $('error').hidden = !value;
+  }
+  function clearImages() {
+    $('rows').replaceChildren();
+    while (urls.length) URL.revokeObjectURL(urls.pop());
+  }
+  function updateButtons() {
+    for (const id of ['sample','clear','files','choose','check','pairs']) $(id).disabled = busy;
+    xlsx.disabled = busy || !current;
+    zip.disabled = busy || !current || current.rows.some(r => r.reason);
+    zip.textContent = busy ? 'Packing photos…' : 'Download ZIP ↓';
+  }
+  function invalidate() {
+    current = null;
+    clearImages();
+    $('report').hidden = true;
+    $('extras').open = false;
+    $('unusedNames').replaceChildren();
+    $('badge').classList.toggle('demo', demo);
+    $('badge').textContent = demo ? 'Example' : 'Your files';
+    $('selection').textContent = demo ? '3 sample photos' : files.length ?
+      files.length + (files.length === 1 ? ' photo selected' : ' photos selected') : 'No files selected';
+    issue('');
+    message(!files.length ? 'Choose photos and paste the two matching columns.' :
+      'Check the pairs to preview the new filenames.');
+    updateButtons();
+  }
+  function showPage() {
+    clearImages();
+    const start = page * limit;
+    const data = current.rows.slice(start, start + limit);
+    for (const row of data) {
+      const el = node('li', '', 'entry');
+      const source = node('div', '', 'file');
+      const fallback = node('span', row.reason ? '!' : '·', 'tile');
+      if (row.file && /^image\/(jpeg|png|webp)$/i.test(row.file.type)) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.onerror = () => img.replaceWith(fallback);
+        const url = URL.createObjectURL(row.file);
+        urls.push(url);
+        img.src = url;
+        source.append(img);
+      } else source.append(fallback);
+      const label = node('span', row.source || 'No filename');
+      label.append(node('small', 'Row ' + row.line));
+      source.append(label);
+      const target = node('div', row.reason || row.target, row.reason ? 'result issue' : 'result');
+      if (row.reason && row.sku) target.append(node('small', row.sku));
+      el.append(source, target);
+      $('rows').append(el);
+    }
+    $('pages').hidden = current.rows.length <= limit;
+    $('prev').disabled = page === 0;
+    $('next').disabled = start + limit >= current.rows.length;
+    $('range').textContent = (start + 1) + '–' + (start + data.length) + ' of ' + current.rows.length;
+  }
+  function check() {
+    invalidate();
+    try {
+      if (pairs.value.length > 150000) throw Error('Use up to 200 rows and 150,000 characters.');
+      const plan = RenameKit.plan(pairs.value, files);
+      if (!plan.rows.length) throw Error('Paste a SKU and filename for each photo first.');
+      current = plan;
+      const errors = plan.rows.filter(r => r.reason).length;
+      const count = plan.rows.length;
+      message(errors ? 'Fix ' + errors + (errors === 1 ? ' row' : ' rows') + ' before downloading the ZIP.' :
+        count + (count === 1 ? ' name matched' : ' names matched') + ' · Verify each photo before saving', errors > 0);
+      $('extras').hidden = !plan.unused.length;
+      $('unused').textContent = plan.unused.length + ' selected but unused';
+      for (const name of plan.unused) $('unusedNames').append(node('li', name));
+      page = 0;
+      $('report').hidden = false;
+      showPage();
+    } catch (e) {
+      current = null;
+      message(e.message, true);
+    }
+    updateButtons();
+  }
+  function report() {
+    const rows = current.rows.map(r => ({
+      status: r.reason ? 'Check' : 'Matched', sku: r.sku,
+      path: r.target ? 'photos/' + r.target : r.source || '(missing)',
+      note: 'Row ' + r.line + ' · ' + (r.reason || 'Source: ' + r.source)
+    }));
+    // Keep unlisted files private even when the report is shared with the ZIP.
+    return SkuExcel.build(rows);
+  }
+  function save(blob, filename) {
+    const link = node('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function reset() {
+    demo = false;
+    $('files').value = '';
+    files = [];
+    pairs.value = '';
+    invalidate();
+  }
+  function load() {
+    if ((!demo && (files.length || pairs.value)) || (demo && pairs.value !== example)) {
+      if (!confirm('Replace the current list and file selection with three sample photos?')) return;
+    }
+    reset();
+    try {
+      files = examplePhotos();
+      pairs.value = example;
+      demo = true;
+      check();
+    } catch {
+      reset();
+      issue('The sample could not load. Choose your own files to start.');
+    }
+  }
+  $('prev').onclick = () => { page--; showPage(); };
+  $('next').onclick = () => { page++; showPage(); };
+  $('choose').onclick = () => $('files').click();
+  $('files').onchange = () => {
+    if (!$('files').files.length) return;
+    if (demo && pairs.value === example) pairs.value = '';
+    demo = false;
+    files = Array.from($('files').files);
+    $('files').value = '';
+    invalidate();
+    if (pairs.value.trim()) check();
+    else {
+      try { RenameKit.plan('', files); }
+      catch (e) { message(e.message, true); }
+      pairs.focus();
+    }
+  };
+  pairs.oninput = invalidate;
+  $('check').onclick = check;
+  $('clear').onclick = reset;
+  $('sample').onclick = load;
+  xlsx.onclick = () => {
+    issue('');
+    try {
+      save(new Blob([report()], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'Photo-map.xlsx');
+    } catch (e) { issue(e.message); }
+  };
+  zip.onclick = async () => {
+    if (busy || !current || zip.disabled) return;
+    busy = true;
+    issue('');
+    updateButtons();
+    try {
+      const archive = await RenameKit.archive(current, report());
+      save(archive, demo ? 'Sample-photos.zip' : 'SKU-photos.zip');
+    } catch (e) { issue(e.message); }
+    finally { busy = false; updateButtons(); }
+  };
+  load();
+})();
+</script>
+</body>
+</html>

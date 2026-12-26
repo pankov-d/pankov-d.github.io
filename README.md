@@ -10,6 +10,14 @@ Check a spreadsheet before importing a product catalog or sharing a class report
 | Calculate attendance and export a class report | `Lesson-Tally.html` |
 | Remove repeated or excluded numeric IDs and split a CSV | `ID-Sieve.html` |
 
+## Rename local photos from a spreadsheet
+
+[Open SKU Photo Rename](https://pankov-d.github.io/sku-rename/) and download the example ZIP to try it. Three sample pictures become `MUG-08.png`, `00192.png` and `LAMP-12.png`. The Excel report pairs the new paths with the original filenames.
+
+Choose your own photos and paste two columns without a header. Put the SKU first and the exact original filename second. Select **Check pairs**, confirm the photos, then **Download ZIP**. Duplicate codes and missing files must be fixed first. Use up to 200 JPG, PNG or WebP files totaling 64 MiB. Copies keep their original metadata, including any location data.
+
+The app runs locally. Choose **Save offline copy** to keep a standalone HTML file. It requires separate image files and a list of pairs. It cannot extract images from scanned pages.
+
 ## Find swapped product images by SKU
 
 [Try the supplier CSV walkthrough](https://pankov-d.github.io/catalog-check/). Merge two catalogs with different column orders, check five photo assignments and trace a missing image to its source line. The free offline kit includes the two tools, sample files, merged CSV and Excel report.
