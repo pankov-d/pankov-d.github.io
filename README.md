@@ -1,18 +1,19 @@
 # Offline Helpers
 
-Check a spreadsheet before importing a product catalog or sharing a class report. The three examples below open with fictional data. You can try the examples, download a report and save a standalone HTML copy for offline use. They run in your browser without an account or a file upload.
+Check a supplier catalog, rename product photos or prepare a class report. Each free tool opens with sample data. Your files stay in your browser. No sign-in required.
 
-**For offline use**, open [Releases](https://github.com/pankov-d/pankov-d.github.io/releases) and choose an HTML file under Assets. Open it in your desktop browser. Save your output before closing the tab.
+| Task | Try the example | Download for offline use |
+| --- | --- | --- |
+| Rename product photos using two spreadsheet columns | [SKU Photo Rename](https://pankov-d.github.io/sku-rename/) | [SKU-Photo-Rename.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/sku-photo-rename-v1.0.0/SKU-Photo-Rename.html) |
+| Check product codes against image filenames | [SKU Photo Check](https://pankov-d.github.io/sku-check/) | [SKU-Photo-Check.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/spreadsheet-tools-v1.0.0/SKU-Photo-Check.html) |
+| Calculate attendance and export a class report | [Lesson Tally](https://pankov-d.github.io/attendance/) | [Lesson-Tally.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/spreadsheet-tools-v1.0.0/Lesson-Tally.html) |
+| Remove repeated or excluded numeric IDs and split a CSV | [ID Sieve](https://pankov-d.github.io/id-sieve/) | [ID-Sieve.html](https://github.com/pankov-d/pankov-d.github.io/releases/download/spreadsheet-tools-v1.0.0/ID-Sieve.html) |
 
-| What you need to do | File |
-| --- | --- |
-| Check product codes against image filenames | `SKU-Photo-Check.html` |
-| Calculate attendance and export a class report | `Lesson-Tally.html` |
-| Remove repeated or excluded numeric IDs and split a CSV | `ID-Sieve.html` |
+Open a downloaded HTML file in your desktop browser. Save your output before closing the tab. Find version details in [Releases](https://github.com/pankov-d/pankov-d.github.io/releases).
 
 ## Rename local photos from a spreadsheet
 
-[Open SKU Photo Rename](https://pankov-d.github.io/sku-rename/) and download the example ZIP to try it. Three sample pictures become `MUG-08.png`, `00192.png` and `LAMP-12.png`. The Excel report pairs the new paths with the original filenames.
+[Open SKU Photo Rename](https://pankov-d.github.io/sku-rename/), select **Check pairs**, then **Download ZIP**. Three sample pictures become `MUG-08.png`, `00192.png` and `LAMP-12.png`. The Excel report pairs the new paths with the original filenames.
 
 Choose your own photos and paste two columns without a header. Put the SKU first and the exact original filename second. Select **Check pairs**, confirm the photos, then **Download ZIP**. Duplicate codes and missing files must be fixed first. Use up to 200 JPG, PNG or WebP files totaling 64 MiB. Copies keep their original metadata, including any location data.
 
@@ -60,4 +61,4 @@ Set **IDs per CSV** to 2. The ZIP contains three files with two, two and one ID 
 - [ClassRelay](https://pankov-d.github.io/offline-helpers/classes/) tracks enrollment and payment balances.
 - [Handoff Sheet](https://pankov-d.github.io/handoff-sheet/) turns an n8n workflow export into a printable setup guide.
 
-[Browse all thirteen free tools](https://pankov-d.github.io/). Some have optional paid editions.
+[Browse all 14 free tools](https://pankov-d.github.io/). Some have optional paid editions.
