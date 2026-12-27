@@ -30,6 +30,14 @@ h2{font-size:clamp(24px,2.4vw,31px);letter-spacing:-.037em;line-height:1.16}
 p,figcaption{color:var(--muted)}
 .hero p{margin:18px 0 23px;font-size:18px}
 .hero .kit{font-size:14px;margin:12px 0 0}
+.hero .help{margin:19px 0 0;font-size:16px}
+.help a{display:inline-block}
+.quote{padding:clamp(22px,4vw,42px) 5%;border-radius:14px;background:#172f35;color:#fff;margin:0 0 34px}
+.quote p{color:#e2eeec;margin:12px 0 21px;max-width:70ch}
+.quote .primary{background:#ffcb83;color:#172f35}
+.quote .primary:hover{background:#ffdda9}
+.quote .terms{font-size:14px;color:#c1dbd6;margin:13px 0 0}
+.quote a:focus-visible{outline-color:#fff}
 .primary{display:inline-block;background:var(--ink);color:white;border-radius:26px;padding:13px 20px;text-decoration:none}
 .primary:hover{background:var(--accent)}
 .actions{font-size:15px;gap:13px 22px}
@@ -62,6 +70,7 @@ aside p{margin:8px 0 14px;max-width:76ch}
 <p>Two suppliers sent CSVs with different column orders. Both cup photos are present, but each points to the wrong SKU. Merge the files and find the three rows to fix.</p>
 <div class="actions"><a class="primary" href="Catalog-Check.zip" download>Get the free offline kit ↓</a><a href="Photo-Check.xlsx" download>See the Excel report</a></div>
 <p class="kit">Unzip the kit and open START.html. Both tools run in a desktop browser without an account or uploads.</p>
+<p class="help">Prefer a reviewed spreadsheet? <a href="#review">See the $149 pilot ↓</a></p>
 </div>
 <figure>
 <table>
@@ -96,8 +105,15 @@ aside p{margin:8px 0 14px;max-width:76ch}
 <aside>
 <h2>More than two supplier files?</h2>
 <p>Free SheetStitch merges two files with up to 3,000 rows and 1 MiB total. SheetStitch Pro merges up to 40 files, 60,000 rows and 8 MiB total. It flags duplicate and conflicting rows for review. SKU Photo Check handles up to 10,000 pairs at a time in either workflow.</p>
-<a href="https://pankov-d.github.io/offline-helpers/#pro">Compare editions online · SheetStitch Pro $19 ↗</a>
+<div class="actions"><a href="https://infantskull.gumroad.com/l/sheetstitch-csv-merger?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">Get SheetStitch Pro · $19 once ↗</a><a href="https://pankov-d.github.io/offline-helpers/#pro">Compare editions</a></div>
 </aside>
+<section class="quote" id="review" aria-labelledby="review-title">
+<h2 id="review-title">Have us check one catalog · $149</h2>
+<p>Get a merged CSV with the source file and row for each item. A separate Excel report lists duplicate SKUs, conflicting values and missing or mismatched photo filenames so you can check them before import.</p>
+<p>The pilot covers up to three CSVs, 1,000 rows total and one shared SKU column. We compare filenames to SKUs. Image inspection, shop access and importing products are outside this scope.</p>
+<a class="primary" href="https://docs.google.com/forms/d/e/1FAIpQLSewJPm1UShCReZ8dWp_fH_zWPBvOjdCipl5GIeV2baIvSaG2Q/viewform?hl=en" target="_blank" rel="noopener noreferrer">Request a quote ↗</a>
+<p class="terms">Google Forms opens in a new tab. Tell us the file count and approximate row count. No files or login needed. Leave an email only if you want a reply. This request carries no charge or commitment.</p>
+</section>
 </main>
 <footer><span>Fictional data · Two free tools · No sign-in</span><a href="https://pankov-d.github.io/offline-helpers/">More tools online ↗</a></footer>
 </body>

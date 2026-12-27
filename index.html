@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Handoff Sheet for n8n and fourteen more free browser tools | Offline Helpers</title>
-<meta name="description" content="Create an n8n guide, rename product photos by SKU, track attendance or merge CSV files. Fifteen free tools in your browser. No uploads or sign-in.">
+<title>Check supplier catalogs, photos and stock by SKU | Offline Helpers</title>
+<meta name="description" content="Find swapped photos and missing filenames before importing supplier CSVs. See a sample Excel report or request a catalog check. Fifteen free browser tools.">
 <link rel="canonical" href="https://pankov-d.github.io/">
 <meta property="og:url" content="https://pankov-d.github.io/">
-<meta property="og:title" content="Handoff Sheet for n8n and fourteen more free browser tools">
+<meta property="og:title" content="Catch swapped product photos before you import a catalog">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://pankov-d.github.io/offline-helpers/preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2314313a' rx='10'/%3E%3Cpath d='M10 12h12v17H10z' fill='%23fbc16b' transform='rotate(-18 16 21)'/%3E%3Cpath d='M17 9h14v19H17z' fill='%23a4e7d0' transform='rotate(12 24 19)'/%3E%3C/svg%3E">
@@ -26,7 +26,7 @@ header{padding:24px 0;border-bottom:1px solid var(--rule)}
 header span,footer{font-size:15px;color:var(--soft)}
 .hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%;padding:clamp(44px,6.6vw,88px) 0}
 h1,h2,p{margin:0}
-h1{font-size:clamp(3.2rem,6.25vw,5.25rem);max-width:12ch;line-height:1.01;letter-spacing:-.065em;font-weight:680}
+h1{font-size:clamp(2.5rem,5.45vw,4.7rem);max-width:14ch;line-height:1.02;letter-spacing:-.056em;font-weight:680;text-wrap:balance}
 .intro{font-size:clamp(17px,1.52vw,20px);color:var(--soft);max-width:43ch;margin:22px 0 28px}
 nav{justify-content:start;flex-wrap:wrap;gap:20px;font-weight:630;font-size:16px}
 .open{display:block;color:white;text-decoration:none;background:var(--ink);padding:14px 22px;border-radius:26px}
@@ -38,7 +38,9 @@ nav{justify-content:start;flex-wrap:wrap;gap:20px;font-weight:630;font-size:16px
 .sample b{font-size:clamp(21px,2.1vw,28px);line-height:1.16;letter-spacing:-.035em}
 .sample p{font-size:14px;color:var(--soft);margin:4px 0 16px}
 .line{display:flex;align-items:baseline;gap:13px;border-top:1px solid var(--rule);padding:11px 0 4px;font-weight:620;font-size:16px}
-.line:before{content:"";width:13px;height:13px;border:1.8px solid var(--sea);display:block;border-radius:4px;flex-shrink:0;transform:translateY(2px)}
+.line:before{content:"!";width:18px;height:18px;text-align:center;line-height:18px;color:#85360b;background:#ffebcb;border-radius:50%;flex-shrink:0;font-size:13px;font-weight:800}
+.line.ok:before{content:"✓";color:var(--sea);background:#d7f4e9}
+.line.missing:before{content:"–";color:#a73525;background:#fbe2d9}
 small{font-size:14px;font-weight:450;color:var(--soft);display:block}
 h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.05em}
 .bar{flex-wrap:wrap;margin:8px 0 18px}
@@ -62,23 +64,24 @@ footer{margin-top:24px;border-top:1px solid var(--rule);padding:24px 0 42px;flex
 <main>
 <section class="hero">
 <div>
-<h1>Handoff Sheet for n8n</h1>
-<p class="intro">Turn one workflow export into a printable setup guide. Show your client which accounts to connect, where they’re used and what to test before launch.</p>
-<nav><a class="open" href="/handoff-sheet/">Open free tool</a><a href="/handoff-sheet/sample-guide.html">View sample guide</a></nav>
+<h1>Catch swapped product photos</h1>
+<p class="intro">Two cups have each other’s photos. A jar has none. See how to spot all three problems in two supplier files and trace them back to the original rows.</p>
+<nav><a class="open" href="/catalog-check/">Try the free example</a><a href="/catalog-check/#review">Get a catalog check · $149</a></nav>
 </div>
-<aside class="folio" aria-label="Excerpt from a two-workflow sample guide">
+<aside class="folio" aria-label="Three rows from the sample product photo report">
 <div class="sample">
-<b>Sales team handoff</b>
-<p>Sample guide · 2 workflows · 3 accounts</p>
-<div class="line"><div>Google Sheets<small>Log lead, update status, check unassigned leads</small></div></div>
-<div class="line"><div>Slack<small>Alert sales, post the daily digest</small></div></div>
-<div class="line"><div>Gmail<small>Send the welcome email</small></div></div>
+<b>Photo check</b>
+<p>Sample report · 5 products · 3 to review</p>
+<div class="line"><div>CUP-08<small>Check the assigned file, CUP-09.jpg</small></div></div>
+<div class="line missing"><div>JAR-22<small>Missing filename in B.csv, line 3</small></div></div>
+<div class="line ok"><div>00192<small>Matched to 00192.webp</small></div></div>
 </div>
 </aside>
 </section>
 <section>
 <div class="bar"><h2>More free tools</h2><a href="/offline-helpers/">Browse offline downloads</a></div>
 <ul>
+<li><a href="/handoff-sheet/">Handoff Sheet for n8n<span>Turn a workflow export into a printable setup guide</span></a></li>
 <li><a href="/order-check/">Order Check<span>Check stock and repeated SKUs before sending an order</span></a></li>
 <li><a href="/attendance/">Lesson Tally<span>Export an attendance report for Excel</span></a></li>
 <li><a href="/sku-check/">SKU Photo Check<span>Find missing photos in a product catalog</span></a></li>
@@ -96,7 +99,7 @@ footer{margin-top:24px;border-top:1px solid var(--rule);padding:24px 0 42px;flex
 <li><a href="/offline-helpers/stack/">Cut Stack Numbers<span>Generate numbers for a print run</span></a></li>
 <li><a href="/offline-helpers/tables/">Table Card Press<span>Print folded place cards</span></a></li>
 </ul>
-<p class="walk"><a href="/catalog-check/">Try a supplier catalog example →</a> Merge two CSVs and find swapped product photos before importing.</p>
+<p class="walk"><a href="/handoff-sheet/sample-guide.html">See a sample n8n handoff →</a> Show clients which accounts to connect and what to test before launch.</p>
 <p class="walk"><a href="/first-row/">Compare two Excel order lists →</a> See which rows to keep when order IDs repeat and quantities disagree.</p>
 </section>
 </main>
