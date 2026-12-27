@@ -30,6 +30,12 @@ Choose your own photos and paste two columns without a header. Put the SKU first
 
 The app runs locally. Choose **Save offline copy** to keep a standalone HTML file. It requires separate image files and a list of pairs. It cannot extract images from scanned pages.
 
+### Multiple photos for one SKU
+
+A brand and a store each choose three photos. [Compare the two lists in a sample CSV](https://pankov-d.github.io/sku-rename/sample-picks.csv). Only frames 0141 and 0143 have a 1 in both columns. The [filtered TXT](https://pankov-d.github.io/sku-rename/shared-originals.txt) lists the two RAW paths to edit. Both examples come from a fictional shoot in [PickLedger](https://pankov-d.github.io/offline-helpers/picks/). Matching one list is free. Comparing lists and exporting reports requires Pro ($19).
+
+Keep the frame names when exporting the edited JPGs. [Use the numbered pairs in SKU Photo Rename](https://pankov-d.github.io/sku-rename/#gallery) to make `00192-1.jpg` and `00192-2.jpg`. The catalog still has one product, `00192`.
+
 ## Find swapped product images by SKU
 
 [Try the supplier CSV walkthrough](https://pankov-d.github.io/catalog-check/). Merge two catalogs with different column orders, check five photo assignments and trace a missing image to its source line. The free offline kit includes the two tools, sample files, merged CSV and Excel report.
