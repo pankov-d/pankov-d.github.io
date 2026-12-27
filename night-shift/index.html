@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Small Hours · A podcast in three night shifts</title>
+<meta name="description" content="Meet the people who keep the city moving at night. Browse three fictional podcast episodes and read a short interview from each one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%232c2384'/%3E%3Cpath d='M21 5A11 11 0 1 0 25 20A13 13 0 0 1 21 5' fill='%23fbe46e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221a38;--paper:#f8f6ff;--line:#cbc7db;--purple:#5137ae;--note:#5c586b}
+html{scroll-behavior:smooth}
+body{margin:0 auto;width:min(1140px,91vw);background:var(--paper);color:var(--ink);font:17px/1.53 "Avenir Next","Trebuchet MS",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--purple)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #5531c5;outline-offset:5px}
+header,footer,.shelf,.nav,.topline,.actions{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:780;font-size:26px;letter-spacing:-.043em;text-decoration:none}
+.nav{font-size:15px;font-weight:620;gap:28px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+main{padding-top:2px}
+.hero{padding:clamp(28px,4vw,48px) 0;display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:6%}
+.art{width:100%;display:block;grid-column:2;grid-row:1;aspect-ratio:1.09;overflow:hidden;border-radius:4px;background:#28216e}
+.art svg{display:block;width:100%;height:100%}
+h1,h2,p{margin:0}
+h1{font-family:"Avenir Next",Arial,sans-serif;font-size:clamp(44px,5.25vw,77px);line-height:1;letter-spacing:-.043em;font-weight:720;text-wrap:balance;margin:22px 0}
+.lede{font-size:clamp(17px,1.52vw,20px);color:var(--note);max-width:41ch}
+.meta{display:flex;gap:11px;align-items:center;font-size:15px;font-weight:650}.ep{border-right:1px solid var(--line);padding-right:11px}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:27px;gap:18px}
+.cta{display:inline-flex;align-items:center;gap:11px;padding:13px 22px;background:var(--ink);color:white;text-decoration:none;border-radius:32px;font-size:16px;font-weight:650}
+.cta:hover{color:white;background:var(--purple)}
+.actions button{font-size:15px;background:none;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:9px}
+.shelf{margin-top:5px;padding:10px 0 16px}
+h2{font-size:clamp(25px,2.4vw,34px);line-height:1.16;letter-spacing:-.05em}
+.shelf small{color:var(--note)}
+ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+li a{padding:16px 3px;display:grid;grid-template-columns:72px 80px 1.65fr 1fr 30px;gap:clamp(12px,2vw,30px);align-items:center;border-bottom:1px solid var(--line);text-decoration:none}
+li a:hover{background:#eeebfc}li a[aria-current]{color:var(--purple)}
+.cover{display:block;aspect-ratio:1.09;width:72px;border-radius:2px}
+.number,.detail{font-size:15px;font-weight:510;color:var(--note)}
+li b{font-size:clamp(17px,1.75vw,25px);letter-spacing:-.032em;line-height:1.26}
+.arrow{font-size:25px;text-align:right}.number{font-variant-numeric:tabular-nums}
+article{max-width:685px;margin:64px auto 68px;scroll-margin-top:26px}
+article h2{margin-bottom:20px;font-size:clamp(29px,3.8vw,48px)}
+article p{font:21px/1.57 Georgia,serif;margin:10px 0 24px}
+article b{font-size:15px;font-weight:720;color:var(--purple)}
+article a{font-size:16px;font-weight:650}
+footer{align-items:flex-start;color:var(--note);font-size:14px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:0;padding-bottom:38px}
+footer p{max-width:65ch}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero{gap:4%}.actions{gap:8px;margin-top:18px}.cta{padding:11px 15px}.meta{font-size:14px}li a{grid-template-columns:60px 64px 1fr 24px}.detail{display:none}.cover{width:60px}h1{font-size:41px;margin:14px 0}}
+@media(max-width:680px){body{width:min(90%,500px)}header{padding:13px 0}.logo{font-size:22px;gap:6px}.nav{font-size:14px;gap:11px}.hero{grid-template-columns:1fr;gap:24px;padding-top:22px}.art{grid-column:1;grid-row:1;max-height:365px;aspect-ratio:1.33}.art svg{object-fit:cover}.text{grid-row:2}.shelf{margin-top:17px}.shelf small{font-size:13px}h1{font-size:clamp(36px,9vw,49px)}li a{grid-template-columns:48px 1fr 23px;gap:13px}.number{display:none}.cover{width:48px}.nav a:last-child{display:none}.actions button{font-size:14px}.cta{font-size:15px}article{margin:44px auto}article p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="logo" href="#top"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#372a92"/><path d="M22 6A14 14 0 1 0 33 23A15 15 0 0 1 22 6" fill="#ffe987"/><path d="M29 5L30 10L35 11L30 12L29 17L28 12L23 11L28 10Z" fill="#fff"/></svg>Small Hours</a>
+<nav class="nav"><a href="#episodes">Episodes</a><a href="#about">About the show</a></nav>
+</header>
+<main>
+<section class="hero" aria-label="Selected episode">
+<div class="art" id="art"></div>
+<div class="text">
+<div class="meta"><span class="ep" id="ep"></span><span id="guest"></span></div>
+<h1 id="title" tabindex="-1"></h1>
+<p class="lede" id="summary"></p>
+<div class="actions"><a class="cta" href="#excerpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="21" height="21" stroke-width="1.8" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21"/></svg>Read the interview</a><button type="button" id="share" aria-live="polite">Copy episode link</button></div>
+<p id="fallback" hidden></p>
+</div></section>
+<div class="shelf"><h2 id="episodes">The night shift</h2><small>3 conversations</small></div>
+<ol id="archive"></ol>
+<article id="excerpt" tabindex="-1" aria-label="Interview extract"></article>
+<noscript>Small Hours is an interactive podcast concept. Enable JavaScript to read the three fictional interviews.</noscript>
+</main>
+<footer id="about"><p>Small Hours follows people who work while their city sleeps. This fictional podcast site is a design sample. The interviews and illustrations were made with AI assistance. Text excerpts only.</p><a href="/">Offline Helpers</a></footer>
+<script>
+const shows=[
+{slug:'bakery',label:'03',time:'3:40 AM',name:'Mira, baker',title:'The first loaf of the morning',summary:'Long before the shutters go up, Mira listens to the crust crackle. She can tell when a loaf is ready for the shelf without looking at the clock.',alt:'A golden loaf lit by a bakery window under a crescent moon.',dialogue:[
+['Host','What do you hear when the first batch comes out?'],
+['Mira','It sounds like a handful of little sticks snapping. If you hold the tray still, you can hear one loaf start and then all the others answer it.'],
+['Host','Is that when you slice one?'],
+['Mira','I did once. The middle stuck to the knife. Now I put the kettle on and fill out the chalkboard. By the time the first bus goes past, I can cut a heel for my tea.']]},
+{slug:'tram',label:'02',time:'1:15 AM',name:'Sal, tram driver',title:'One last stop by the river',summary:'Sal drives an almost empty tram to the depot. On the way, three familiar faces and a footbridge tell him exactly where he is in the night.',alt:'A cream and orange tram crossing a blue bridge over dark water.',dialogue:[
+['Host','What makes the last run different?'],['Sal','People get on and sit together, right behind me. At noon they take every empty pair of seats they can find. At one, even strangers want a little company.'],
+['Host','Do you know their stops?'],['Sal','The kitchen crew gets off by the footbridge. Most nights they wave from the top of the steps. There’s a second where their shadows on the river are taller than the buildings.']]},
+{slug:'cinema',label:'01',time:'11:50 PM',name:'Jo, projectionist',title:'When the credits run out',summary:'The audience has gone home. Upstairs, Jo rewinds the last reel and checks the film for the small repairs left behind by other cinemas.',alt:'A pink projector throwing a fan of yellow light across a dark cinema.',dialogue:[
+['Host','Does a print tell you where it’s been?'],['Jo','There was a reel last week with a splice right through the sunrise. A tiny strip of tape, trimmed so perfectly I only spotted it with my fingers.'],
+['Host','Did you replace it?'],['Jo','It was holding. I wrote the frame number on the can so the next projectionist would know to check. That’s about as close as we get to meeting each other.']]}];
+const $=s=>document.querySelector(s),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function scene(i,thumb=false){
+ const bg=['#2b237e','#13395a','#541753'][i],sky=['#574ac1','#185c83','#933778'][i],warm=['#ff965b','#ff724c','#fb90ad'][i],sun='#ffe787',deep='#181039';
+ const star=(x,y,k)=>'<path fill="#fff1ba" transform="translate('+x+' '+y+') scale('+k+')" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/>';
+ let art='<rect width="600" height="550" fill="'+bg+'"/><circle cx="303" cy="289" r="215" fill="'+sky+'"/>'+
+ many(29,n=>star(25+(n*167)%548,44+((n*n*17)%264),.23+(n%4)*.11))+'<circle cx="453" cy="125" r="54" fill="'+sun+'"/><circle cx="472" cy="104" r="49" fill="'+bg+'"/>';
+ if(i!==2)art+=many(13,n=>{let h=64+(n*43)%137;return '<g transform="translate('+n*48+' '+(405-h)+')"><rect width="49" height="'+h+'" fill="'+(n%2?deep:'#271750')+'"/>'+many(6,j=>'<rect x="'+(10+j%2*17)+'" y="'+(12+Math.floor(j/2)*15)+'" width="8" height="8" fill="'+((n+j)%4?'#454198':sun)+'"/>')+'</g>'});
+ if(i===0)art+='<path d="M0 399H600V550H0Z" fill="#e86048"/><path d="M0 399H600L485 458H0Z" fill="#ffb571"/><path d="M0 40H600V75H0ZM64 40H86V405H64ZM510 40H532V405H510Z" fill="'+deep+'"/><path d="M0 0H600V86H0Z" fill="'+warm+'"/>'+many(10,n=>'<path d="M'+n*60+' 5h60v76a30 30 0 0 1 -60 0Z" fill="'+(n%2?'#ff8b67':'#ffce94')+'"/>')+
+ '<ellipse cx="278" cy="424" rx="217" ry="33" fill="#6a2149"/><g transform="rotate(-8,290,305)"><path d="M89 336C104 231 204 194 315 191C437 186 503 243 500 337C497 402 459 423 309 419Q85 424 89 336Z" fill="#b04527"/><path d="M90 328C102 236 209 177 329 184Q474 190 498 318C484 373 413 392 290 383C144 371 106 375 90 328Z" fill="#fd9e38"/><path d="M102 302Q141 205 285 190Q410 167 479 263Q429 228 369 223Q187 224 102 302Z" fill="#ffce73"/>'+
+ many(3,n=>'<path transform="translate('+(178+n*92)+' '+[235,207,206][n]+')" d="M0 0Q71 22 81 135Q9 118 0 0" fill="#ffe59e"/><path transform="translate('+(181+n*92)+' '+[238,210,209][n]+')" d="M0 0Q67 27 76 126Q54 62 0 0" fill="#8d3520"/>')+many(35,n=>'<ellipse transform="rotate(-27 '+(142+(n*29)%313)+' '+(277+(n*11)%83)+')" cx="'+(142+(n*29)%313)+'" cy="'+(277+(n*11)%83)+'" rx="2.3" ry="4.3" fill="#fff2b0"/>')+'</g>'+many(3,n=>'<path d="M'+(215+n*77)+' 185q-19 -13 0 -28t0 -31" stroke="#fff4cc" stroke-width="5" stroke-linecap="round" fill="none"/>');
+ if(i===1)art+='<rect y="395" width="600" height="155" fill="#267888"/>'+many(34,n=>'<rect x="'+((n*63)%590)+'" y="'+(411+n%8*15)+'" width="'+(12+4*(n%7))+'" height="4" fill="'+(n%3?'#143d59':sun)+'"/>')+'<path d="M0 354H600V550H535A105 116 0 0 0 325 550H273A105 116 0 0 0 63 550H0Z" fill="'+deep+'"/><path d="M0 354H600" stroke="'+sun+'" stroke-width="8"/><path d="M0 145H600M250 213L294 145L364 213" fill="none" stroke="'+deep+'" stroke-width="9"/><rect x="87" y="188" width="431" height="157" rx="25" fill="'+warm+'"/><rect x="91" y="201" width="423" height="89" rx="15" fill="#fff0b0"/>'+many(6,n=>'<rect x="'+(107+n*67)+'" y="214" width="51" height="59" rx="5" fill="#171c4c"/>')+'<circle cx="165" cy="341" r="17" fill="'+deep+'"/><circle cx="452" cy="341" r="17" fill="'+deep+'"/><path d="M90 315H513" stroke="#ffdda6" stroke-width="6"/>';
+ if(i===2)art+='<path d="M0 433H600V550H0Z" fill="'+deep+'"/><path d="M326 278L600 123V478L326 333Z" fill="#ffe8a6"/><path d="M332 319L600 398V471Z" fill="#ffc85b"/><rect x="76" y="238" width="250" height="160" rx="15" fill="'+warm+'"/><path d="M122 391H160V448H122ZM255 391H294V448H255ZM309 285H348V338H309Z" fill="'+deep+'"/>'+[128,279].map(x=>'<circle cx="'+x+'" cy="207" r="76" fill="'+deep+'"/><circle cx="'+x+'" cy="207" r="63" stroke="#ffb0ac" fill="none" stroke-width="7"/>'+many(5,n=>'<circle cx="'+(x+38*Math.cos(n*1.257))+'" cy="'+(207+38*Math.sin(n*1.257))+'" r="14" fill="#ec81a1"/>')).join('')+many(6,n=>'<rect x="'+(108+n*17)+'" y="315" width="7" height="47" fill="#812351"/>');
+ return '<svg viewBox="0 0 600 550" preserveAspectRatio="xMidYMid slice" '+(thumb?'aria-hidden="true" class="cover"':'role="img" aria-label="'+shows[i].alt+'"')+'>'+art+'</svg>';
+}
+const address=i=>'#show-'+shows[i].slug;
+$('#archive').innerHTML=shows.map((t,i)=>'<li><a href="'+address(i)+'">'+scene(i,true)+'<span class="number">'+t.time+'</span><b>'+t.title+'</b><span class="detail">'+t.name+'</span><span class="arrow" aria-hidden="true">↗</span></a></li>').join('');
+let index=-1;
+function render(first=false){
+ let i=shows.findIndex((t,k)=>location.hash===address(k));if(i<0){if(!first)return;i=0}
+ const s=shows[i];index=i;$('#art').innerHTML=scene(i);$('#ep').textContent='Episode '+s.label+' / '+s.time;$('#guest').textContent=s.name;$('#title').textContent=s.title;$('#summary').textContent=s.summary;document.title=s.title+' · Small Hours';
+ document.querySelectorAll('li a').forEach((a,k)=>{if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ $('#excerpt').innerHTML='<h2>From the interview</h2>'+s.dialogue.map(d=>'<b>'+d[0]+'</b><p>'+d[1]+'</p>').join('')+'<a href="'+address((i+1)%shows.length)+'">Read next · '+shows[(i+1)%shows.length].title+'</a>';
+ $('#share').textContent='Copy episode link';$('#fallback').hidden=true;
+ if(!first){$('#title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+render(true);
+window.addEventListener('hashchange',()=>render());
+$('#archive').addEventListener('click',e=>{if(e.target.closest('a')?.hash===location.hash){e.preventDefault();render()}});
+$('#share').addEventListener('click',async()=>{const addr=location.href.split('#')[0]+address(index);try{await navigator.clipboard.writeText(addr);$('#share').textContent='Link copied'}catch{$('#fallback').hidden=false;$('#fallback').style.overflowWrap='anywhere';$('#fallback').textContent=addr}});
+</script>
+</body></html>
