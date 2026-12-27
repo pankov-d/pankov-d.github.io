@@ -65,6 +65,14 @@ Open [Lesson Tally](https://pankov-d.github.io/attendance/) and find **L02** in 
 
 Choose **Sample CSV** for a template. Include the headers `Student`, `Lesson`, `Attendance` and `Engagement`. Record each absence explicitly. An excused lesson is excluded from both calculations. **Download Excel** saves a workbook with a summary and notes.
 
+### Why is class attendance 80% when one student attended 50% and the other 100%?
+
+In this [six-row register](https://pankov-d.github.io/attendance/three-lessons.csv), A01 attended one lesson out of two after an excused absence. B02 attended all three. Counting the five eligible records gives four attendances, or 80%. Averaging the two percentages gives each student equal weight and produces 75%.
+
+Open the CSV in [Lesson Tally](https://pankov-d.github.io/attendance/#excused-example). Compare row 4 in the [rated lessons workbook](https://pankov-d.github.io/attendance/rated-only.xlsx) and the [workbook counting one absence as zero](https://pankov-d.github.io/attendance/absence-zero.xlsx). Engagement changes from 4.00 to 3.20. Both workbooks use fictional student codes.
+
+For paid workshops, [check a student's outstanding balance in ClassRelay](https://pankov-d.github.io/offline-helpers/classes/#workshop-example). Two $60 payments cover half of a $240 seat. The free register handles one class of up to eight students per session. The optional $24 edition saves projects and exports payment and enrollment reports.
+
 ## Remove duplicate IDs and split a CSV
 
 Open [ID Sieve](https://pankov-d.github.io/id-sieve/). The example starts with eight rows. It keeps both `00123` and `123`, removes a second `00123`, excludes `00481` and flags `48X` as invalid. Select **Skipped** for the reasons and original line numbers.
