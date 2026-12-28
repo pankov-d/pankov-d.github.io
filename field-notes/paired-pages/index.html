@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>A bilingual chamber website · Scope B · Offline Helpers</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e27;--green:#006451;--sky:#c3e6ee;--gold:#ffcd50;--paper:#fffdf6;--rule:#c5cec5}
+body{margin:0;color:var(--ink);background:#e8ebe6;font:18px/1.49 "Avenir Next","Trebuchet MS",Arial,sans-serif}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+.sheet{width:min(1120px,96%);margin:24px auto;padding:clamp(23px,5.1vw,68px);background:var(--paper)}
+header,.top,footer,.fee{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header,.top,footer{font-weight:650;font-size:15px;line-height:1.35}
+header,.top{border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:38px}
+header b,.top b{letter-spacing:-.04em;font-size:21px}
+.hero,.pair,.split{display:grid;grid-template-columns:1.14fr 1fr;gap:5%;align-items:center}
+.hero{margin:12px 0 42px}
+.hero svg{display:block;width:100%;height:auto}
+h1,h2,.fee strong{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.02;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(45px,5.35vw,70px)}
+h2{font-size:clamp(39px,4.7vw,59px);max-width:22ch;margin-bottom:20px}
+h3{line-height:1.15;letter-spacing:-.028em;font-size:23px;margin-bottom:9px}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.39;max-width:53ch}
+.hero p{margin-top:24px}
+.over{font-size:13px;font-weight:760;text-transform:uppercase;letter-spacing:.1em;color:var(--green);display:block;margin-bottom:12px}
+.pair,.split{grid-template-columns:1fr 1fr;align-items:start}
+.pair{border-top:1px solid var(--green);border-bottom:1px solid var(--green);padding:24px 0;margin:20px 0}
+.pair h3{font-size:25px}
+.pair ol{list-style:none;padding:0;margin:14px 0 0}
+.pair li{margin-top:5px;font-weight:650;display:flex;gap:9px;align-items:baseline}
+.pair li span{color:var(--green)}
+.note,footer{font-size:15px;line-height:1.5}
+.split{margin:28px 0}
+.split p{margin-bottom:20px}
+.fee{border-top:1px solid var(--ink);padding-top:22px;margin-top:24px}
+.fee strong{font-size:clamp(48px,6vw,78px)}
+.fee b{font-size:17px}
+mark{background:var(--gold);color:var(--ink);padding:1px 5px}
+dl{margin:28px 0 36px}
+dl div{border-top:1px solid var(--rule);padding:18px 0;display:grid;grid-template-columns:28% 1fr;gap:4%}
+dl div:last-child{border-bottom:1px solid var(--rule)}
+dt{font-weight:730}
+dt span{font-size:15px;display:block;font-weight:520;color:var(--green)}
+footer{margin-top:26px;border-top:1px solid var(--rule);padding-top:16px}
+.refs{padding:0;list-style:none}
+.refs li{padding:13px 0;border-top:1px solid var(--rule)}
+a{font-weight:680;color:var(--green);text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:#8f2d13}
+a:focus-visible{outline:3px solid #884300;outline-offset:3px}
+@media(max-width:740px){
+ body{font-size:17px}.sheet{margin:10px auto;width:100%}.hero,.pair,.split{grid-template-columns:1fr;gap:24px}
+ .hero svg{max-width:425px;margin:auto}.hero{margin-bottom:32px}.split{gap:0}
+ header,.top{margin-bottom:25px}header b,.top b{font-size:19px}
+ dl div{grid-template-columns:1fr;gap:7px}dt span{display:inline;margin-left:10px}
+ .fee{gap:3px}.fee b{width:100%}h1{font-size:clamp(41px,10.6vw,61px)}
+}
+@page{size:letter;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:white;font-size:11pt;line-height:1.36}.sheet{margin:0;width:100%;padding:.4in .56in;break-after:page}.sheet:last-child{break-after:auto}
+ .hero{margin-bottom:26px}header,.top{margin-bottom:26px;padding-bottom:12px}.lead{font-size:14pt}
+ h1{font-size:39pt}h2{font-size:32pt}h3,.pair h3{font-size:14pt}.fee strong{font-size:39pt}
+ .note,footer{font-size:10pt}.split,.pair,dl{margin:14px 0}dl div{padding:10px 0}.refs li{padding:9px 0}
+ .fee,footer{margin-top:14px;padding-top:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="sheet">
+<header><b>Offline Helpers</b><span>Website proposal &nbsp; / &nbsp; Scope B &nbsp; · &nbsp; 01 of 03</span></header>
+<div class="hero">
+<div><span class="over">A bilingual chamber website</span>
+<h1>Two languages.<br>One clear next step.</h1>
+<p class="lead">A student who switches to Spanish halfway through a scholarship search should stay on the scholarship page, with the right application in reach.</p></div>
+<svg viewBox="0 0 400 386" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path fill="#bbe2eb" d="M0 0H400V386H0Z"/>
+<circle cx="306" cy="106" r="67" fill="#ffcc47"/>
+<path fill="#fffdf6" d="M0 52h24a22 22 0 0 1 43-2h10a13 13 0 0 1 13 13H0zm280 107h15a21 21 0 0 1 38 0h8a9 9 0 0 1 9 9h-70z"/>
+<path fill="#76ac9b" d="m0 232 84-68 100 48 78-36 138 60v150H0"/>
+<path fill="#3c8872" d="M0 268q60-22 135-23c145 0 182-62 265-57v198H0"/>
+<path fill="#17483c" d="M0 227q160 0 400 119v40H0"/>
+<path fill="#f3a761" d="M400 227c-29 34-217 40-114 80 40 14 94 24 114 44v35H271c-29-39-149-71-94-101 46-26 193-28 223-64"/>
+<path fill="#122f27" d="M0 340c81-35 188-5 258 46H0M337 282l20-59 20 59h-13v36h-12v-36zM18 275l23-72 23 72H48v38H35v-38z"/>
+<path fill="#112e27" d="M125 49h17v286h-17z"/>
+<path fill="#e4542c" d="M129 49h5v286h-5z"/>
+<g font-family="Arial,sans-serif" font-size="26" font-weight="700">
+<path fill="#123d34" d="M45 73h206l31 33-31 33H45z"/>
+<text x="64" y="115" fill="#fffdf6" letter-spacing="-.6">Scholarships</text>
+<path fill="#ffcd50" d="M45 148h146l31 33-31 33H45z"/>
+<text x="64" y="190" fill="#132f27">Becas</text>
+<g stroke-width="3" fill="none" stroke="#fffdf6"><path d="M232 106h22m-9-9 9 9-9 9"/></g>
+<path stroke-width="3" fill="none" stroke="#132f27" d="M170 181h22m-9-9 9 9-9 9"/>
+</g>
+</svg>
+</div>
+<h3>One decision before the form</h3>
+<p>Show the closing time once, then distinguish the two application links by level of study. Staff can close both together after the deadline.</p>
+<div class="pair">
+<div><span class="over">English</span><h3>Which application do I need?</h3>
+<ol><li><span>01</span> High school seniors and undergraduates</li><li><span>02</span> Graduate students</li></ol></div>
+<div lang="es"><span class="over">Español</span><h3>¿Qué solicitud me corresponde?</h3>
+<ol><li><span>01</span> Estudiantes de último año de secundaria o de pregrado</li><li><span>02</span> Estudiantes de posgrado</li></ol></div>
+</div>
+<p class="note">Illustrative wording for community review. This is a design study. It does not collect applications.</p>
+</section>
+<section class="sheet">
+<div class="top"><b>Offline Helpers</b><span>Delivery &nbsp; · &nbsp; 02 of 03</span></div>
+<h2>A site the staff can update.</h2>
+<p class="lead">An entrepreneur should see that help is confidential, free and available in Spanish before being asked to call. An event visitor should see who is hosting and where to register.</p>
+<dl>
+<div><dt>Listen and map<span>Week 1</span></dt><dd>Review the existing pages with staff and bilingual readers. Group tasks for business owners, members, students, leaders and partners. Keep pathways to government contracting, media, giving and community programs easy to find.</dd></div>
+<div><dt>Design together<span>Weeks 2–3</span></dt><dd>Apply the approved brand to real English and Spanish copy on small screens first. Test the longer labels with readers. Separate chamber events from member events and keep event submission with the member calendar.</dd></div>
+<div><dt>Build and migrate<span>Weeks 4–6</span></dt><dd>Six editable WordPress layouts covering the home page, service directory, program, calendar, story and standard page. Populate up to 12 paired pages, 24 language versions total. Link to existing applications, membership, giving and registration. Include redirects, page titles, a sitemap and consent-based analytics setup.</dd></div>
+<div><dt>Test and hand over<span>Weeks 7–8</span></dt><dd>Review keyboard navigation, focus, contrast, screen reader labels, language changes and mobile layouts against WCAG 2.2 AA criteria. Test external links, rehearse launch and train staff to publish an event in both languages. Include an editing guide and two weeks of defect support.</dd></div>
+</dl>
+<div class="fee"><strong>$6,400</strong><b>USD estimate for the website scope</b></div>
+<p style="margin-top:16px"><mark>Optional first step · $149</mark> One mobile scholarship layout in English and Spanish, with open and closed states and one revision. Allow two working days after copy approval. Included in the total if the full project proceeds.</p>
+<footer><span>Example schedule &nbsp; · &nbsp; January 25 – March 19, 2027</span><span>Subject to review and agreement</span></footer>
+</section>
+<section class="sheet">
+<div class="top"><b>Offline Helpers</b><span>People and handover &nbsp; · &nbsp; 03 of 03</span></div>
+<h2>One point of contact.</h2>
+<p class="lead">Offline Helpers is an independent web project. The proposed lead covers research, design, development, testing and handover remotely, with AI assistance. No subcontractors are proposed.</p>
+<div class="split">
+<div>
+<h3>What the chamber supplies</h3>
+<p>A staff lead, approved bilingual text, images with permissions, brand files, existing platform access and a small group of reviewers. A weekly review and consolidated feedback within two business days keep the schedule feasible.</p>
+<h3>What to budget separately</h3>
+<p>Identity work, translation, new photography, custom integrations, a formal accessibility audit and bulk archive migration are outside this estimate. Older stories can follow later.</p>
+</div>
+<div>
+<h3>Tools and recurring costs</h3>
+<p>Proposed tools are WordPress, its block editor and Polylang Free, subject to compatibility. Existing hosting, domain and external platform fees continue at the chamber’s rates. No new paid license or retainer is assumed. Ongoing maintenance is excluded.</p>
+<h3>Source and ownership</h3>
+<p>Proposed handoff includes admin control, editable design files, theme code and a site export. The chamber would own the approved custom work after final payment, subject to open-source and third-party licenses.</p>
+</div>
+</div>
+<h3>Three working samples</h3>
+<ul class="refs">
+<li><a href="/school-sample/">Kite Yard School</a> &nbsp; A family event in print and on a phone.</li>
+<li><a href="/night-shift/#show-tram">Small Hours</a> &nbsp; A browsable story archive with a link to each interview.</li>
+<li><a href="/pack-sample/">Foldwell</a> &nbsp; A product directory with an enquiry visitors can review before sharing.</li>
+</ul>
+<p class="note">These are original, AI-assisted demonstrations for fictional organizations. No client references are supplied.</p>
+<footer><span>28 December 2026</span><span>Scope, availability, fees and rights subject to agreement.</span></footer>
+</section>
+</main>
+</body>
+</html>
