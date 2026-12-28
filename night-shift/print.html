@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The last tram · A panel and a mug</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1240px,92%);color:#322123;background:#fbf6ed;font:17px/1.43 Arial,sans-serif}
+header,footer,.shelf,figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{font-size:14px;padding:20px 0}
+header{border-bottom:1px solid #ac9686}
+header b,figcaption b{font-size:17px}
+h1{font:normal clamp(52px,7vw,91px)/1.07 Georgia,serif;letter-spacing:-.05em;margin:0}
+em{color:#943d27}
+.shelf{margin:30px 0 24px;align-items:flex-end}
+p{margin:0;max-width:38ch}
+main{display:grid;grid-template-columns:58fr 42fr;gap:22px}
+figure{margin:0;min-width:0}
+.stage{display:grid;place-items:center;aspect-ratio:1.55;background:linear-gradient(125deg,#ecdac5,#e2c29f);overflow:hidden}
+.panel{width:85%;aspect-ratio:2;display:block;position:relative;box-shadow:1px 2px #4e3229,2px 4px #684a39,8px 14px 14px #5025104d,12px 30px 27px #6b3d2c40}
+.panel img{display:block;width:100%;height:auto}
+.panel:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffed30 0%,#fffff515 25%,#fff0 25.2%);border:1px solid #ffffee2b}
+.mug{background:linear-gradient(165deg,#c8c0b5,#f5ead7 70%);aspect-ratio:calc(1.55 * 42 / 58)}
+svg{width:100%;height:100%;display:block}
+figcaption{margin-top:11px;gap:6px;flex-wrap:wrap}
+figcaption span{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+figure p{margin-top:6px;max-width:50ch}
+footer{border-top:1px solid #ac9686;margin-top:30px;align-items:baseline;color:#5a4543}
+footer span{max-width:76ch}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:820px){body{font-size:16px;width:min(90%,590px)}header{font-size:13px}header b{font-size:15px}.shelf{display:grid;margin:25px 0 19px}.shelf p{max-width:50ch}main{grid-template-columns:1fr;gap:27px}.mug{aspect-ratio:1.36}footer{display:grid}}
+</style>
+<header><b>Small Hours</b><span>Merchandise study &nbsp; / &nbsp; 01</span></header>
+<div class="shelf"><h1>The last <em>tram.</em></h1><p>On a wall, the eye follows the bridge. On a mug, the two cars need to fit in one glance.</p></div>
+<main>
+<figure>
+<div class="stage"><div class="panel"><img src="last-tram.jpg" alt="A two-car tram crossing a long bridge in front of an amber moon." width="3200" height="1600"></div></div>
+<figcaption><b>Metal wall panel</b><span>01 &nbsp; / &nbsp; 2:1</span></figcaption>
+<p>The full skyline stays in the frame. The dark river below the arches gives the reflection room.</p>
+</figure>
+<figure>
+<div class="stage mug">
+<svg viewBox="0 0 540 430" role="img" aria-label="White ceramic mug. The tram and moon face the viewer with the handle on the right.">
+<defs>
+<linearGradient id="ceramic"><stop stop-color="#b5a595"/><stop offset=".13" stop-color="#f8f2e9"/><stop offset=".28" stop-color="#fff"/><stop offset=".68" stop-color="#f7f2eb"/><stop offset=".91" stop-color="#b6aea4"/><stop offset="1" stop-color="#eee2d4"/></linearGradient>
+<linearGradient id="shadow"><stop stop-color="#180907" stop-opacity=".76"/><stop offset=".11" stop-color="#2f170d" stop-opacity=".12"/><stop offset=".19" stop-color="white" stop-opacity=".14"/><stop offset=".36" stop-color="white" stop-opacity="0"/><stop offset=".69" stop-color="#190d07" stop-opacity=".03"/><stop offset=".92" stop-color="#190d07" stop-opacity=".62"/><stop offset="1" stop-color="#faf0db" stop-opacity=".09"/></linearGradient>
+<linearGradient id="ear" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#f4eee8"/><stop offset="1" stop-color="#a6998d"/></linearGradient>
+<filter id="blur" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="11"/></filter>
+<clipPath id="band"><path d="M92 88Q230 115 368 88L365 307Q230 333 95 307Z"/></clipPath>
+</defs>
+<ellipse cx="267" cy="374" rx="171" ry="15" fill="#573421" opacity=".35" filter="url(#blur)"/>
+<ellipse cx="230" cy="365" rx="121" ry="12" fill="#412617" opacity=".75" filter="url(#blur)"/>
+<path id="handle" d="M357 141C503 40 501 289 357 291" stroke="#a5998b" stroke-width="46" fill="none"/>
+
+<path d="M357 137C503 36 501 285 357 287" stroke="url(#ear)" stroke-width="43" fill="none"/>
+<path d="M90 59L94 340Q94 375 230 375Q366 375 366 340L370 59Z" fill="url(#ceramic)"/>
+<ellipse cx="230" cy="59" rx="140" ry="19" fill="white"/>
+<ellipse cx="230" cy="59" rx="131" ry="14" fill="#c6baac"/>
+<ellipse cx="234" cy="63" rx="109" ry="9" fill="#e1d9ce"/>
+<g clip-path="url(#band)"><image href="last-tram.jpg" x="-44" y="82" width="488" height="244" preserveAspectRatio="xMidYMid slice"/><rect x="90" y="78" width="280" height="251" fill="url(#shadow)"/></g>
+</svg></div>
+<figcaption><b>Ceramic mug</b><span>02 &nbsp; / &nbsp; Handle right</span></figcaption>
+<p>The long bridge wraps out of view. The lit windows stay together across the front, clear of the handle.</p>
+</figure>
+</main>
+<footer><span>Original fictional scene made with AI assistance. These are digital previews. Final sizing and margins depend on the printer’s template.</span><a href="index.html#show-tram">Explore Small Hours ↗</a></footer>
+</html>
+
