@@ -72,6 +72,7 @@ footer p{max-width:65ch}
 <p class="lede" id="summary"></p>
 <div class="actions"><a class="cta" href="#excerpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="21" height="21" stroke-width="1.8" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21"/></svg>Read the interview</a><button type="button" id="share" aria-live="polite">Copy episode link</button></div>
 <p id="fallback" hidden></p>
+<p id="stage" hidden style="margin-top:16px;font-size:15px"><a href="last-tram.jpg" target="_blank" rel="noopener noreferrer">View the last tram as a stage backdrop</a> · 2:1 JPEG</p>
 </div></section>
 <div class="shelf"><h2 id="episodes">The night shift</h2><small>3 conversations</small></div>
 <ol id="archive"></ol>
@@ -114,6 +115,7 @@ function render(first=false){
  const s=shows[i];index=i;$('#art').innerHTML=scene(i);$('#ep').textContent='Episode '+s.label+' / '+s.time;$('#guest').textContent=s.name;$('#title').textContent=s.title;$('#summary').textContent=s.summary;document.title=s.title+' · Small Hours';
  document.querySelectorAll('li a').forEach((a,k)=>{if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
  $('#excerpt').innerHTML='<h2>From the interview</h2>'+s.dialogue.map(d=>'<b>'+d[0]+'</b><p>'+d[1]+'</p>').join('')+'<a href="'+address((i+1)%shows.length)+'">Read next · '+shows[(i+1)%shows.length].title+'</a>';
+ $('#stage').hidden=s.slug!=='tram';
  $('#share').textContent='Copy episode link';$('#fallback').hidden=true;
  if(!first){$('#title').focus({preventScroll:true});window.scrollTo(0,0)}
 }
