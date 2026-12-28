@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Seven payments. How many students? · A SQL exercise</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131736;--paper:#fffefd;--bolt:#323fed;--acid:#d4fc5a}
+body{background:#e8e9f0;color:var(--ink);font:16px/1.4 Arial,Helvetica,sans-serif;margin:0 auto;width:min(1440px,94%)}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;margin:clamp(20px,4vw,60px) auto}
+h1,p{margin:0}h1{font-size:clamp(20px,2.4vw,36px);line-height:1.04;letter-spacing:-.05em}
+header p,footer{font-size:14px}a{color:inherit;text-underline-offset:3px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.45vw,22px)}
+article{container-type:inline-size}
+section{display:flex;flex-direction:column;aspect-ratio:4/5;padding:6cqw;color:var(--paper);background:var(--bolt)}
+.deck{font:700 3.45cqw/1.16 'Courier New',monospace;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between}
+.deck span:first-child{display:flex;align-items:center;gap:2.2cqw}
+.deck span:first-child:before{content:'';width:4cqw;height:4cqw;display:block;background:currentColor;border-radius:4cqw}
+h2{font-size:9.1cqw;line-height:.98;letter-spacing:-.055em;margin:7cqw 0 0}
+section p{font-size:4.7cqw;line-height:1.14;letter-spacing:-.026em}
+section p:last-child{margin-top:auto}
+.cover .deck,.cover h2 span,.answer .deck,.answer h2 span{color:var(--acid)}
+.cover h2{font-size:12cqw;line-height:.985}
+svg{display:block;width:100%;margin-top:7cqw}
+.list{background:var(--paper);color:var(--ink)}
+.list .deck{color:var(--bolt)}
+table{width:100%;border-collapse:collapse;font:700 4.65cqw/1.27 'Courier New',monospace;margin-top:4.5cqw;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:.26cqw solid #ccd0e1;padding:.8cqw 1cqw}
+th{font-size:3.85cqw;color:#494f76}
+td:first-child,th:first-child{text-align:left}
+mark{background:var(--acid);color:inherit;padding:0 1.35cqw;border-radius:.9cqw}
+mark.second{background:#d5ddff}
+.answer{background:var(--ink)}
+pre{background:#252b55;padding:4cqw 3cqw;font:5.25cqw/1.25 'Courier New',monospace;margin:5cqw 0 0}
+pre b{color:var(--acid);font-weight:normal}
+pre i{color:#ffbfb1;font-style:normal}
+@media(max-width:939px){body{width:min(94%,500px)}main{grid-template-columns:1fr;gap:18px}}
+@media print{body{width:100%;print-color-adjust:exact}header,footer{display:none}main{display:block}article{break-inside:avoid;break-after:page}}
+</style>
+</head>
+<body>
+<header><h1>One SQL question</h1><p>Three slides for a beginner’s lesson · 4 × 5</p></header>
+<main>
+<article><section class="cover">
+<div class="deck"><span>SQL / Count</span><span>01 / 03</span></div>
+<h2><span>Seven<br>payments.</span><br>How many<br>students?</h2>
+<svg viewBox="0 0 350 108" aria-hidden="true">
+<g fill="#fffefd">
+<rect x="1" width="46" height="108" rx="5"/><rect x="51" width="46" height="108" rx="5"/>
+<rect x="101" width="46" height="108" rx="5"/><rect x="151" width="46" height="108" rx="5"/>
+<rect x="201" width="46" height="108" rx="5"/><rect x="251" width="46" height="108" rx="5"/>
+<rect x="301" width="46" height="108" rx="5"/>
+</g>
+<g fill="#131736">
+<rect x="35" width="28" height="65" rx="3"/><rect x="85" width="28" height="65" rx="3"/>
+<rect x="185" width="28" height="65" rx="3"/><rect x="235" width="28" height="65" rx="3"/>
+<rect x="285" width="28" height="65" rx="3"/>
+</g>
+</svg>
+<p>One piano workshop. Each student has a unique code. Look for repeats&nbsp;→</p>
+</section></article>
+<article><section class="list">
+<div class="deck"><span>SQL / Count</span><span>02 / 03</span></div>
+<h2>One row per<br>payment.</h2>
+<table aria-label="Payments for the piano workshop">
+<thead><tr><th>student_code</th><th>amount</th></tr></thead>
+<tbody>
+<tr><td><mark>FINCH</mark></td><td>60</td></tr>
+<tr><td><mark>FINCH</mark></td><td>60</td></tr>
+<tr><td>HERON</td><td>240</td></tr>
+<tr><td>LARK</td><td>80</td></tr>
+<tr><td><mark class="second">TERN</mark></td><td>100</td></tr>
+<tr><td><mark class="second">TERN</mark></td><td>140</td></tr>
+<tr><td>WREN</td><td>120</td></tr>
+</tbody>
+</table>
+<p>FINCH and TERN each paid twice. Which column should we count?</p>
+</section></article>
+<article><section class="answer">
+<div class="deck"><span>SQL / Count</span><span>03 / 03</span></div>
+<h2>7 payments.<br><span>5 students.</span></h2>
+<pre><b>SELECT</b>
+  COUNT(*) <b>AS</b> payments,
+  COUNT(<b>DISTINCT</b>
+    student_code
+  ) <b>AS</b> students
+<b>FROM</b> payments
+<b>WHERE</b>
+  class_code = <i>'PIANO'</i>;</pre>
+<p>COUNT(*) counts every row. DISTINCT inside COUNT counts each non-null code once.</p>
+</section></article>
+</main>
+<footer><span>Fictional workshop · AI-assisted design and copy by the maker of ClassRelay</span><a href="https://pankov-d.github.io/offline-helpers/classes/?example=piano">Open the ClassRelay piano example ↗</a></footer>
+</body>
+</html>
