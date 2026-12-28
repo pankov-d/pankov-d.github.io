@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="Compare wholesale packaging by shape and size, then save an enquiry for the selected item. Interactive concept for a fictional supplier.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;form-action 'none';base-uri 'none'">
+<title>Foldwell Supply · Wholesale paper packaging</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23185741' d='M1 1H31L17 16L31 31H1Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b32;--body:#425b51;--paper:#fbfbf6;--rule:#c9d2c7;--green:#19523e;--lime:#d8ef82}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.48 "Helvetica Neue",Arial,sans-serif}
+header,main,footer{width:min(90%,1170px);margin:auto}
+header,footer,.brand,.filters,.line,.tabs,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:21px 0}.brand{justify-content:flex-start;gap:10px;font-size:27px;font-weight:780;letter-spacing:-.055em;line-height:1}.brand small{font-size:15px;font-weight:500;letter-spacing:0;border-left:1px solid var(--rule);padding:4px 13px;margin-left:4px}
+a{color:inherit;text-underline-offset:4px}header a{font-size:15px;font-weight:550}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2e5ccc;outline-offset:3px}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+.filters{border-top:1px solid var(--rule);padding:28px 0 25px;align-items:end;flex-wrap:wrap}
+h1{font-size:clamp(35px,4.2vw,58px);letter-spacing:-.045em;line-height:1.04;font-weight:540}
+.tabs{gap:4px;background:#e8ede1;padding:4px;border-radius:4px}
+.tabs button{background:transparent;border:0;border-radius:3px;padding:10px 18px;font-size:15px;font-weight:550}
+.tabs button[aria-pressed=true]{background:var(--green);color:white}
+main{padding-bottom:30px}
+.product{display:grid;grid-template-columns:1.04fr 1fr;gap:6.5%;align-items:center}
+figure{background:#e8eada;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:3px}
+#art{width:100%}figure svg{width:100%;height:auto;display:block}
+figcaption{position:absolute;bottom:15px;left:20px;font-size:13px;font-weight:500;color:#384b3b}
+.line{font-size:15px;color:var(--body);padding:10px 0 14px}
+h2{font-size:clamp(35px,4vw,56px);font-weight:550;letter-spacing:-.045em;line-height:1.03}
+#description{font-size:18px;margin:17px 0 20px;color:var(--body);max-width:45ch}
+dl>div{display:grid;grid-template-columns:36% auto;border-top:1px solid var(--rule);padding:10px 0;gap:9px;font-size:16px}
+dt{color:var(--body)}dd{font-weight:550}
+.controls{margin:18px 0;align-items:start;gap:16px}
+label{display:grid;gap:5px;font-weight:540;font-size:15px;flex:1}
+input,select{width:100%;min-width:0;background:white;min-height:44px;border:1px solid #aebcb1;border-radius:3px;padding:9px;font-size:16px}
+label:last-child{flex:.75;min-width:100px}
+.primary{border:0;background:var(--green);color:white;border-radius:3px;padding:15px 20px;text-align:center;width:100%;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.primary span{color:var(--lime)}
+.primary:hover{background:#143f2c}
+.note,footer{color:var(--body);font-size:14px}.note{margin:11px 0 8px}
+footer{padding:20px 0 34px;border-top:1px solid var(--rule);align-items:flex-start;flex-wrap:wrap}
+footer p{max-width:74ch}
+dialog{background:var(--paper);color:var(--ink);width:min(92%,540px);padding:28px;border:0;border-radius:6px;max-height:92dvh}
+dialog::backdrop{background:rgba(11,35,23,.68)}
+dialog h3{font-size:29px;letter-spacing:-.05em;line-height:1.1}
+dialog textarea{display:block;width:100%;resize:vertical;max-height:47dvh;border:1px solid var(--rule);background:#f2f5ee;padding:15px;margin:20px 0;font-family:inherit;font-size:16px;line-height:1.45;color:var(--ink)}
+.close{background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding:5px 0 5px 10px}
+@media(max-width:890px){.product{gap:4%}.filters{padding:22px 0}.tabs button{padding:9px 13px}#description{font-size:16px;margin:12px 0 16px}.controls{gap:10px}dl>div{font-size:15px}}
+@media(max-width:715px){header{padding:18px 0}.brand small{display:none}.brand{font-size:23px}.product{grid-template-columns:1fr;gap:13px}header,main,footer{width:min(90%,500px)}.filters{align-items:start;gap:19px}.tabs{width:100%}.tabs button{flex:1;padding:9px 6px;font-size:14px}figure svg{width:100%;height:clamp(248px,71vw,343px)}figcaption{font-size:12px;bottom:8px;left:12px}.line{padding-bottom:9px}dialog{padding:19px}.controls{flex-wrap:wrap}.primary{padding:14px}.controls label:first-child{min-width:141px}}
+@media(max-width:360px){header a{font-size:13px}.brand{font-size:21px}.brand svg{width:29px}.tabs{gap:2px}.tabs button{font-size:13px}.line{gap:7px}dialog h3{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#185741" d="M1 1H35L19 18L35 35H1Z"/><path fill="#b0d05c" d="M1 1L19 18L1 35Z"/></svg>Foldwell<small>Supply</small></div><a href="#demo">About this demo</a></header>
+<main>
+<div class="filters"><h1>Paper packaging</h1>
+<div class="tabs" role="group" aria-label="Packaging format"><button aria-pressed="true">Pouches</button><button aria-pressed="false">Cartons</button><button aria-pressed="false">Sacks</button></div></div>
+<section class="product">
+<figure><div id="art"></div><figcaption>Sample artwork / Front view</figcaption></figure>
+<div>
+<div class="line"><span id="sku"></span><span>Trade catalogue</span></div>
+<div aria-live="polite"><h2 id="name"></h2><p id="description"></p></div>
+<dl><div><dt>Material</dt><dd id="material"></dd></div><div><dt>Finish</dt><dd id="finish"></dd></div><div><dt>Size in mm</dt><dd id="dimensions"></dd></div></dl>
+<form id="request">
+<div class="controls"><label>Format<select id="size" required></select></label><label>Units<input id="qty" type="number" min="1" max="1000000" step="1" value="500" inputmode="numeric" required></label></div>
+<button class="primary" type="submit">Prepare dealer enquiry <span aria-hidden="true">↗</span></button>
+</form>
+<p class="note">Preview a request or save it as a text file. Nothing is sent.</p>
+</div>
+</section>
+</main>
+<footer id="demo"><p>Foldwell is a fictional supplier. This working design sample uses illustrative specifications and AI-assisted graphics. No products are sold here.</p><a href="/catalog-check/">Check a supplier CSV</a></footer>
+<dialog id="dialog" aria-labelledby="modalName">
+<div class="line"><h3 id="modalName">Dealer enquiry</h3><button class="close" type="button" id="close">Close</button></div>
+<textarea id="message" rows="11" readonly aria-label="Enquiry preview"></textarea>
+<button id="save" class="primary">Save enquiry <span>TXT ↓</span></button>
+<p class="note">The file stays on this device. No order has been placed.</p>
+</dialog>
+<script>
+const data=[
+{kind:'pouches',name:'Stand-up pouch',description:'A wide base keeps the pack upright on a shop shelf. The resealable top makes it easy to open and close between uses.',material:'Kraft paper laminate',finish:'Matte, two ink colours',code:'SP',sizes:['110 × 165 × 60','150 × 220 × 80','190 × 280 × 90'],ink:'#153f36',paper:'#d7aa70',accent:'#d8eb87',scene:'#e8eada'},
+{kind:'cartons',name:'Folding carton',description:'A straight-sided carton with a tuck-in lid. The broad front panel leaves room for a product name and a clear range identifier.',material:'Folding boxboard',finish:'Uncoated, two ink colours',code:'FC',sizes:['75 × 120 × 35','110 × 180 × 55','150 × 240 × 80'],ink:'#293e6e',paper:'#f3ede1',accent:'#fea062',scene:'#e1e9f1'},
+{kind:'sacks',name:'Block-bottom sack',description:'A flat base and reinforced top seam for a larger pack. Side folds open out as the sack fills and fold flat for storage.',material:'Multiwall kraft paper',finish:'Uncoated, stitched top',code:'BS',sizes:['260 × 420 × 95','330 × 535 × 120','410 × 630 × 160'],ink:'#682d28',paper:'#dec38d',accent:'#f59d57',scene:'#f2e7db'}
+];
+const $=q=>document.querySelector(q),btns=[...document.querySelectorAll('.tabs button')];let current;
+function pack(n,d){
+ const shapes=['M162 86L423 86Q403 216 414 316L435 454L407 475L174 475L144 454L164 316Q175 207 162 86Z','M169 93H416V477H169Z','M148 96L433 96Q417 139 437 197L449 439L430 476H150L130 439L141 195Q158 133 148 96Z'];
+ let v='<svg viewBox="0 0 580 554" role="img" aria-label="Illustration of the '+d.name+'"><defs><linearGradient id="tint"><stop stop-color="#1b1002" stop-opacity=".24"/><stop offset=".09" stop-color="#fff" stop-opacity=".13"/><stop offset=".26" stop-color="#fff" stop-opacity=".24"/><stop offset=".78" stop-color="#fff" stop-opacity="0"/><stop offset=".94" stop-color="#402404" stop-opacity=".13"/><stop offset="1" stop-color="#efd599" stop-opacity=".18"/></linearGradient><clipPath id="pack"><path d="'+shapes[n]+'"/></clipPath><filter id="blur"><feGaussianBlur stdDeviation="11"/></filter></defs>';
+ v+='<ellipse cx="315" cy="484" rx="163" ry="14" fill="#192b20" opacity=".23" filter="url(#blur)"/>';
+ if(n===1)v+='<path d="M416 93L455 78V455L416 477Z" fill="#bcb8a7"/><path d="M169 93L207 78H455L416 93Z" fill="#fefcf3"/>';
+ v+='<g clip-path="url(#pack)"><path d="'+shapes[n]+'" fill="'+d.paper+'"/><rect x="98" y="215" width="370" height="208" fill="'+d.ink+'"/><circle cx="294" cy="295" r="52" fill="'+d.accent+'"/>';
+ for(let k=0;k<8;k++)v+='<path d="M103 '+(322+k*17)+'Q204 '+(290+k*19)+' 299 '+(354+k*13)+'T490 '+(288+k*14)+'" stroke="'+d.paper+'" stroke-width="8" fill="none"/>';
+ v+='<g fill="'+d.ink+'" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif"><text x="291" y="170" font-size="35" font-weight="700" letter-spacing="-2">Foldwell</text><text x="291" y="193" font-size="12" font-weight="600" letter-spacing="3">PAPER SUPPLY</text><text x="291" y="452" font-size="14" letter-spacing="2">'+d.code+' / '+String(n+1).padStart(2,'0')+'</text></g>';
+ if(n!==1)v+='<path d="M115 113H467M115 118H467" stroke="#483016" opacity=".35" stroke-width="2" '+(n===2?'stroke-dasharray="7 4"':'')+'/><path d="M139 440L162 411V252L184 443L150 480M435 424L408 380L408 295L395 454L443 467" opacity=".15" fill="#543402"/><path fill="url(#tint)" d="'+shapes[n]+'"/>';
+ return v+'</g></svg>';
+}
+function changeSize(){
+ const d=data[current],k=$('#size').selectedIndex;
+ $('#dimensions').textContent=d.sizes[k];$('#sku').textContent='Item '+d.code+'–'+['S','M','L'][k];
+}
+function choose(n){
+ current=n;const d=data[n];btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ ['name','description','material','finish'].forEach(id=>$('#'+id).textContent=d[id]);
+ $('#art').innerHTML=pack(n,d);$('figure').style.background=d.scene;
+ $('#size').replaceChildren(...['Small','Medium','Large'].map((l,i)=>new Option(l,String(i))));
+ $('#size').selectedIndex=1;changeSize();document.title=d.name+' · Foldwell Supply';
+}
+btns.forEach((btn,i)=>btn.addEventListener('click',()=>{choose(i);history.replaceState(null,'','#'+data[i].kind)}));
+$('#size').addEventListener('change',changeSize);
+$('#request').addEventListener('submit',e=>{
+ e.preventDefault();const d=data[current];
+ $('#message').value=['Sample trade enquiry','','Please quote '+Number($('#qty').value).toLocaleString('en-US')+' units of the '+d.name.toLowerCase()+' ('+$('#sku').textContent+').','',d.material, $('#dimensions').textContent+' mm',d.finish,'','Please include your minimum order, lead time and dealer pricing.'].join('\n');
+ $('#dialog').showModal()
+});
+$('#close').onclick=()=>$('#dialog').close();
+$('#save').onclick=()=>{const url=URL.createObjectURL(new Blob([$('#message').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Enquiry-'+data[current].code+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+choose(Math.max(0,data.findIndex(d=>location.hash==='#'+d.kind)));
+</script>
+</body></html>
