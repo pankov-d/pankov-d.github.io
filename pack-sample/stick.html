@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Half Past Lime · A label at two sizes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 4vw 32px;max-width:1280px;background:#faf9f2;color:#233626;font:16px/1.45 Helvetica,Arial,sans-serif}
+header,footer,.row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+header,footer{font-size:14px}
+header{margin-bottom:20px} header b{letter-spacing:-.03em;font-size:19px}
+svg{display:block;width:100%;height:auto;overflow:hidden}
+.defs{position:absolute;width:0;height:0}
+.row{align-items:center;margin:26px 0 30px}
+.row svg{width:26%;max-width:265px}
+.row div{width:48%}
+.row .small{width:112px;margin:0 auto}
+.row .small svg{width:100%}
+h1{font:normal clamp(31px,4.2vw,52px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0 0 14px}
+p{max-width:41ch;margin:0}
+figure{margin:0}
+figcaption{font-size:12px;margin:7px 0 0;text-align:center}
+footer{border-top:1px solid #bec7b7;padding-top:13px;font-size:13px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:650px){body{padding:16px 4vw}header{font-size:12px;margin-bottom:12px}header b{font-size:16px}.row{flex-wrap:wrap;margin:23px 0}.row div{width:100%}.row svg{width:51%}.row .small{margin:auto}footer{display:block}footer a{display:inline-block;margin-top:8px}}
+</style>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="segment"><path d="M8 -8Q0 -12 1 -21L5 -83Q6 -97 20 -94Q39 -90 54 -79Q64 -72 56 -63L20 -13Q14 -4 8 -8" fill="currentColor"/></g>
+<g id="slice"><circle r="113" fill="#204839"/><circle r="106" fill="#fff7df"/>
+<use href="#segment"/><use href="#segment" transform="rotate(45)"/><use href="#segment" transform="rotate(90)"/><use href="#segment" transform="rotate(135)"/><use href="#segment" transform="rotate(180)"/><use href="#segment" transform="rotate(225)"/><use href="#segment" transform="rotate(270)"/><use href="#segment" transform="rotate(315)"/></g>
+<linearGradient id="tint"><stop stop-color="#221222" stop-opacity=".38"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".19"/><stop offset=".48" stop-color="#ffffff" stop-opacity=".02"/><stop offset=".83" stop-color="#35110d" stop-opacity=".12"/><stop offset="1" stop-color="#29101b" stop-opacity=".42"/></linearGradient>
+<filter id="soft" x="-80%" y="-200%" width="260%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+<g id="label">
+<rect width="228" height="282" fill="#dbfb64"/>
+<g text-anchor="middle" fill="#183c30">
+<text x="114" y="35" font-size="15" font-weight="700" letter-spacing="3">HALF PAST</text>
+<text x="108" y="110" font-size="94" font-family="Georgia,serif" font-style="italic" letter-spacing="-8">Lime</text>
+<use href="#slice" transform="translate(114 175) scale(.43) rotate(9)" color="#88b83a"/>
+<text x="114" y="250" font-size="17" font-weight="700">Stick deodorant</text>
+<text x="114" y="271" font-size="13" letter-spacing="2">LIME  /  65 g</text></g></g>
+<g id="stick">
+<rect width="228" height="475" rx="38" fill="#f3eddd"/>
+<path d="M0 130H228M0 414H228" stroke="#978678" stroke-width="3"/>
+<use href="#label" y="131"/>
+<rect width="228" height="475" rx="38" fill="url(#tint)"/>
+<path d="M22 51Q22 21 55 21" stroke="white" opacity=".6" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+</defs></svg>
+<header><b>Packaging studies</b><span>02 &nbsp; / &nbsp; Personal care</span></header>
+<main>
+<svg viewBox="0 0 1120 600" role="img" aria-label="Launch banner. Half Past Lime stick deodorant with an oversized slice of lime on a lavender background.">
+<rect width="1120" height="600" fill="#d9cbfa"/>
+<use href="#slice" transform="translate(1090 499) rotate(4) scale(2.94)" color="#b4db43"/>
+<g fill="#1c382d">
+<text x="63" y="93" font-size="27" letter-spacing="4">HALF PAST LIME</text>
+<g font-family="Georgia,serif" font-size="132" letter-spacing="-5"><text x="55" y="268">A twist</text><text x="55" y="399">of <tspan font-style="italic">lime.</tspan></text></g>
+<text x="63" y="519" font-size="32">Stick deodorant &nbsp; · &nbsp; 65 g</text></g>
+<g transform="translate(695 34) rotate(12 114 237) scale(1.09)">
+<rect x="28" y="26" width="233" height="484" rx="52" fill="#302440" opacity=".32" filter="url(#soft)"/>
+<use href="#stick"/></g>
+</svg>
+<div class="row"><div><h1>Can you spot the scent?</h1>
+<p>On the label, a lime slice fits under the name. In the banner it fills the corner. At 112 pixels wide, the name and the slice still do the work.</p></div>
+<svg viewBox="0 0 228 282" role="img" aria-label="Flat front label, lime green with a citrus wheel"><use href="#label"/></svg>
+<figure class="small"><svg viewBox="0 0 200 260" role="img" aria-label="Shop thumbnail of the stick"><rect width="200" height="260" fill="#d9cbfa"/><use href="#stick" transform="translate(45 16) scale(.48)"/></svg><figcaption>112 px thumbnail</figcaption></figure></div>
+</main>
+<footer><span>Fictional product · AI-assisted vector study. Concept only, without production artwork.</span> <a href="./">Paper packaging study ↗</a></footer>
+</html>
